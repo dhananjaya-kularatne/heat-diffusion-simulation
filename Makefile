@@ -1,0 +1,58 @@
+# SE3082 Assignment 03 - top-level build
+# Targets degrade gracefully: `make all` builds whatever this machine supports.
+
+CC      ?= cc
+MPICC   ?= mpicc
+NVCC      ?= nvcc
+# Graders override this to match the marking GPU. 'native' = this machine.
+CUDA_ARCH ?= native
+CFLAGS  ?= -O2 -Wall
+OMPFLAG ?= -fopenmp
+N       ?= 1000000
+BUILD   := build
+
+.PHONY: all serial openmp mpi cuda check clean dirs
+
+all: dirs
+	@$(MAKE) serial
+	@command -v $(CC)    >/dev/null && $(MAKE) openmp || echo "skip openmp"
+	@command -v $(MPICC) >/dev/null && $(MAKE) mpi    || echo "skip mpi (no mpicc)"
+	@command -v $(NVCC)  >/dev/null && $(MAKE) cuda   || echo "skip cuda (no nvcc)"
+
+dirs:
+	@mkdir -p $(BUILD) results
+
+serial: dirs
+	$(CC) $(CFLAGS) src/serial/main.c -o $(BUILD)/serial -lm
+
+openmp: dirs
+	$(CC) $(CFLAGS) $(OMPFLAG) src/openmp/main.c -o $(BUILD)/openmp -lm
+
+mpi: dirs
+	$(MPICC) $(CFLAGS) src/mpi/main.c -o $(BUILD)/mpi -lm
+
+cuda: dirs
+	$(NVCC) -O2 -arch=$(CUDA_ARCH) src/cuda/main.cu -o $(BUILD)/cuda
+
+# Every implementation must reproduce the serial checksum.
+check: dirs
+	@echo "== correctness check (n=$(N)) =="
+	@./$(BUILD)/serial $(N) 2>/dev/null | awk '{print $$3}' > $(BUILD)/.ref
+	@echo "serial reference: $$(cat $(BUILD)/.ref)"
+	@fail=0; \
+	for impl in openmp cuda; do \
+	if [ -x $(BUILD)/$$impl ]; then \
+	got=$$(./$(BUILD)/$$impl $(N) 2>/dev/null | awk '{print $$3}'); \
+	if [ "$$got" = "$$(cat $(BUILD)/.ref)" ]; then echo "  PASS $$impl"; \
+	    else echo "  FAIL $$impl (got $$got)"; fail=1; fi; \
+	  else echo "  SKIP $$impl (not built)"; fi; \
+	done; \
+	if [ -x $(BUILD)/mpi ]; then \
+	got=$$(mpirun --oversubscribe -np 4 ./$(BUILD)/mpi $(N) 2>/dev/null | awk '{print $$3}'); \
+	if [ "$$got" = "$$(cat $(BUILD)/.ref)" ]; then echo "  PASS mpi"; \
+	  else echo "  FAIL mpi (got $$got)"; fail=1; fi; \
+	else echo "  SKIP mpi (not built)"; fi; \
+	exit $$fail
+
+clean:
+	rm -rf $(BUILD)

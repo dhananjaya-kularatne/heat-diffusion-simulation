@@ -1,0 +1,68 @@
+# SE3082 Assignment 03 - automated structure and build check.
+# This runs on every push. A red X means the markers' pre-screen will also fail.
+# Fix it before the deadline - it is free feedback.
+name: build-check
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install toolchain
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq build-essential mpich
+
+      - name: Required files present
+        run: |
+          missing=0
+          for f in STUDENT.md PROPOSAL.md DEVLOG.md AI_USAGE.md \
+                   src/serial/main.c src/openmp/main.c src/mpi/main.c src/cuda/main.cu; do
+            if [ ! -f "$f" ]; then echo "::error::missing $f"; missing=1; fi
+          done
+          exit $missing
+
+      - name: STUDENT.md filled in
+        run: |
+          if ! grep -qiE '\*\*Index number:\*\*[[:space:]]*[A-Za-z0-9]' STUDENT.md; then
+            echo "::error::STUDENT.md has no index number"; exit 1
+          fi
+
+      - name: Portability check (code is marked on an ARM64 machine)
+        run: |
+          if grep -rnE 'immintrin\.h|__m256|_mm256_|march=native' src/ 2>/dev/null; then
+            echo "::error::x86-only code found. Your submission is compiled on an"
+            echo "::error::ARM64 machine (DGX Spark) and this will not build there."
+            exit 1
+          fi
+          echo "no x86-specific code found"
+
+      - name: CUDA source is committed (a notebook is not enough)
+        run: |
+          if [ ! -s src/cuda/main.cu ]; then
+            echo "::error::src/cuda/main.cu is missing or empty."
+            echo "::error::If you developed on Colab, copy your kernel into this file."
+            exit 1
+          fi
+          echo "src/cuda/main.cu present ($(wc -c < src/cuda/main.cu) bytes)"
+
+      - name: Build serial, OpenMP, MPI
+        run: |
+          make serial
+          make openmp
+          make mpi
+
+      - name: Correctness against serial baseline
+        run: make check N=200000
+
+      - name: CUDA compiles (syntax only, no GPU on the runner)
+        continue-on-error: true
+        run: |
+          echo "No GPU on CI runners - CUDA is checked at the viva, not here."
+          echo "Make sure 'make cuda' works on Colab or your own machine."

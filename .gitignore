@@ -1,0 +1,9 @@
+build/
+*.o
+*.out
+results/bench.log
+__pycache__/
+.venv/
+.DS_Store
+.vscode/
+.idea/
