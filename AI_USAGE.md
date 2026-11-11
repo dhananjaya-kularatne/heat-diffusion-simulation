@@ -1,26 +1,18 @@
 # AI Usage Declaration
 
-AI assistance **is permitted** on this assignment. It must be declared here.
-Leaving this file empty is itself a declaration that you used none.
+| Date | Tool | Request summary | Assistance used |
+|---|---|---|---|
+| 2026-11-11 | OpenAI ChatGPT/Codex | Explain Assignment 03 requirements, identify the domain for IT24103431, suggest a suitable algorithm, and guide repository setup. | Assignment interpretation, the heat-diffusion proposal, planning and setup documentation. |
+| 2026-11-11 | OpenAI ChatGPT/Codex | Continue preparation of the proposed serial baseline after checking the compiler and running the supplied example. | Implementation of the 2-D serial solver, Python reference tests, and assistance with proposal wording and technical documentation. |
 
-For each use, record the tool, the prompt (or a faithful summary), and — most
-importantly — **what you changed about the output and why**.
+## Student contributions
 
----
+- Supplied the assignment brief, student details and issued repository URL, selected the workspace location, and opened the project in VS Code.
+- Ran the repository setup commands and pushed the initial setup records.
+- Started Ubuntu under WSL, checked GCC and Make, and compiled and ran the original serial example.
+- Independently rebuilt and ran the 2-D baseline with n=1024, confirmed checksum 30791.036858, and ran all four test groups successfully.
+- Pushed the serial/proposal milestone and reviewed the proposal.
 
-| # | Date | Tool | What I asked | What I did with the answer |
-|---|------|------|--------------|----------------------------|
-| 1 | 2026-11-11 | OpenAI ChatGPT/Codex | Explain the assignment requirements, suggest a suitable Domain 1 project, and guide repository setup. | Used the guidance during repository setup. AI assisted with assignment interpretation, a proposed heat-diffusion project, proposal/planning drafts, and initial setup documentation. My own setup contributions are listed below. The proposal still needs review and approval; implementation and testing are pending. |
+## Reflection
 
----
-
-## My contributions so far
-
-- Supplied the assignment brief, my student number and my name.
-- Provided the course-issued GitHub repository URL for this assignment.
-- Chose the repository location directly on the C drive and opened the local repository in VS Code.
-
-## Reflection (required if you used AI at all, 100–150 words)
-
-_Where did the AI get it wrong, or give you something you had to fix? What did you
-have to understand yourself in order to use its output?_
+Not yet completed.

@@ -1,20 +1,13 @@
 # Development Log
 
-One short entry per working session. This is marked — it is the written half of the
-evidence that the work is yours. Record dead ends: they score, they do not lose marks.
+## 2026-11-11 - Repository setup and serial baseline
 
----
+**Work completed:** Set up the issued course repository and student details. Derived Domain 1 from the rightmost digit of IT24103431. Developed the proposed 2-D heat-diffusion baseline and reference tests with AI assistance, and prepared PROPOSAL.md. The input-cell count is preserved through an integer-factor rectangular grid layout.
 
-### YYYY-MM-DD — <what you set out to do>
-**Did:**
-**Worked:**
-**Did not work:**
-**Next:**
+**Verification:** The original serial skeleton compiled and produced checksum 49775.842925 for n=1024. The replacement 2-D baseline compiled without warnings and produced checksum 30791.036858 for n=1024 and 9589310.345386 for n=200000. All four reference-test groups passed, including full-grid comparisons, boundary preservation, iteration parity, initialization and invalid inputs. The student independently rebuilt and ran the n=1024 case and all four test groups, then reviewed the proposal after pushing the baseline milestone.
 
----
+**Environment:** Ubuntu 24.04.3 LTS under WSL 2; GCC 13.3.0; GNU Make 4.3. Compiler tools were available inside Ubuntu despite being absent from the Windows PowerShell PATH.
 
-### 2026-11-11 - Repository setup and template inspection
-**Did:** With declared AI assistance, cloned the course-issued se3082-july/se3082-a3-IT24103431 repository, read the README, proposal, Makefile, serial skeleton, benchmark harness and CI workflow, and filled student details. Derived Domain 1 from the rightmost digit 1. Proposed 2-D heat diffusion; approval is pending.
-**Worked:** The local clone completed and the supplied files were inspected. Documentation changes were checked against the known name and student number.
-**Did not work:** The GitHub connector could not read the private repository; cloning with local Git succeeded. No make, C compiler, MPI compiler or CUDA compiler was found on the current PowerShell PATH, so the serial skeleton and make check have not been run. The Makefile uses N=1000000, the benchmark harness uses N=4000000, and the assigned problem size is not stated in STUDENT.md.
-**Next:** Review these setup edits, establish a supported build environment, confirm the assigned size, implement and test the proposed serial baseline in this repository, and complete the proposal before requesting approval. Record future code assistance and verification honestly.
+**Issues encountered:** Bash line-continuation syntax caused Git staging errors when used in PowerShell. Separate PowerShell commands resolved the issue. The Makefile and benchmark script use different default sizes, so the evaluation workload needs coordinator confirmation.
+
+**Project status:** Algorithm approval, benchmark-size confirmation and parallel implementation are outstanding. Full performance measurements have not yet been collected.

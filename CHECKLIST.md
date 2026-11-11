@@ -3,7 +3,7 @@
 Tick every box before 27 November 2026. The automated pre-screen checks the starred ones.
 
 ## Code
-- [ ] * `make serial` builds
+- [x] * `make serial` builds
 - [ ] * `make openmp` builds
 - [ ] * `make mpi` builds
 - [ ] `make cuda` builds (on Colab if you have no GPU)

@@ -1,185 +1,75 @@
-# SE3082 – Assignment 03: Parallelising an Algorithm (OpenMP · MPI · CUDA)
+# SE3082 Assignment 03 - 2-D Heat Diffusion
 
-**Your own copy of this template (created in step 0 below) is your submission.** Everything
-is marked from what is in that repository and from its commit history. Do not email code,
-do not upload ZIPs.
-
----
-
-## Student details (fill this in first)
-
-Replace each `_____` below, then commit and push. Use the same details in `STUDENT.md`.
-
-| Field | Your entry |
+| Field | Value |
 |---|---|
-| **Student ID** (index number, e.g. IT24999938) | IT24103431 |
-| **Name** (full name) | Kularatne R.A.D |
-| **Project category** (your domain number and name, e.g. 3 – Signal and Image Processing) | 1 - Physics Simulation and Computational Modelling |
-| **Project name** (the algorithm you are parallelising, e.g. 2-D Convolution with a Gaussian Kernel) | 2-D Heat Diffusion Using a Jacobi Stencil (proposed; awaiting approval) |
+| Student ID | IT24103431 |
+| Name | Kularatne R.A.D |
+| Project category | 1 - Physics Simulation and Computational Modelling |
+| Project name | 2-D Heat Diffusion Using a Jacobi Stencil |
 
-Your project category is fixed by your student ID: read it from right to left and the
-first digit between 1 and 6 is your domain number (skip 0, 7, 8 and 9). See the brief.
+## Project status
 
----
+The proposed serial baseline is implemented and tested. Algorithm approval and confirmation of the benchmark size are outstanding. The OpenMP, MPI and CUDA implementations currently contain the supplied template code.
 
-## 0. Get your own repository
+## Serial model
 
-This repository is a **template**. Do not work in it, clone it or fork it. Your own private
-copy, `se3082-a3-<StudentID>`, is created for you **inside the course organisation
-`se3082-july`**, and that copy is your submission.
+The input n is the exact number of interior grid cells. The largest factor of n no greater than sqrt(n) gives the row count; columns equal n/rows. For example, n=1024 gives a 32 x 32 interior, n=200000 gives 400 x 500, and n=1000000 gives 1000 x 1000. Prime counts give a one-row interior.
 
-1. Open **https://github.com/se3082-july/start-here** and follow the instructions there:
-   enter your student ID on the request form and click **Create**.
-2. Within about a minute you will get an invitation email. Accept it, or open
-   `https://github.com/se3082-july/se3082-a3-<StudentID>/invitations` and click
-   **Accept invitation**.
-3. Clone **your** repository, not the template:
+The model uses double precision, 100 time steps, fixed zero-valued boundaries, and initial interior temperatures equal to global row-major index modulo 100. Two buffers separate successive time steps. The update uses a dimensionless diffusion coefficient of 0.125. The checksum is accumulated in row-major order. Mathematical and technical references are listed in PROPOSAL.md.
+
+## Build and run
+
+The project uses the supplied Makefile. The verified environment is Ubuntu 24.04.3 LTS under WSL 2, GCC 13.3.0 and GNU Make 4.3.
 
 ```bash
-git clone https://github.com/se3082-july/se3082-a3-<StudentID>.git
-cd se3082-a3-<StudentID>
-
-# confirm the serial skeleton builds
-make serial && ./build/serial 1024
-
-# fill in the Student details table above and STUDENT.md, then make your first commit
-git add README.md STUDENT.md
-git commit -m "Add student details"
-git push
+make serial
+./build/serial 1024
 ```
 
-Rules:
+Expected serial result:
 
-- Request **once** only. If nothing arrives within 10 minutes, or you entered the wrong
-  student ID, contact the module coordinator.
-- Work submitted from any other repository (your personal account, a fork, a copy elsewhere)
-  **will not be marked**.
-- You have write access: you can commit and push, but you cannot delete the repository,
-  make it public or add collaborators. This is an individual assignment.
-- Make your first commit today, not on the deadline. A repository whose first commit is
-  dated the day before the deadline is treated as a process failure (see the brief,
-  Part D).
+```text
+serial checksum 30791.036858
+```
 
----
-
-## 1. What you must deliver
-
-| # | Deliverable | Where it lives |
-|---|---|---|
-| 1 | Proposal (Phase 1) | `PROPOSAL.md` |
-| 2 | Serial baseline | `src/serial/` |
-| 3 | OpenMP implementation | `src/openmp/` |
-| 4 | MPI implementation | `src/mpi/` |
-| 5 | CUDA implementation | `src/cuda/` |
-| 6 | Benchmark results | `results/*.csv` |
-| 7 | Graphs | `results/*.png` |
-| 8 | Report | `docs/REPORT.md` (or `docs/REPORT.pdf`) |
-| 9 | Development log | `DEVLOG.md` |
-| 10 | AI usage declaration | `AI_USAGE.md` |
-| 11 | Demo / viva video link | `STUDENT.md` |
-
-Nothing else is required. Do not restructure the directories — the automated
-marking script looks for these exact paths and a missing path scores zero for
-that component.
-
----
-
-## 2. Building
+Other Makefile targets are:
 
 ```bash
-make serial     # cc  -O2
-make openmp     # cc  -O2 -fopenmp
-make mpi        # mpicc -O2
-make cuda       # nvcc -O2 -arch=native  (override: make cuda CUDA_ARCH=sm_75)
-make all        # everything available on this machine
-make clean
+make openmp
+make mpi
+make cuda
+make all
 ```
 
-If you have no local NVIDIA GPU, use **Google Colab** (free T4) for the CUDA part and
-say so in your report. AWS is not permitted. See section 3 for the Colab rules.
+OpenMP requires compiler OpenMP support, MPI requires mpicc, and CUDA requires nvcc and a compatible NVIDIA GPU. CUDA_ARCH can be overridden for the target GPU, for example make cuda CUDA_ARCH=sm_75. The course marking platform is ARM64; source code uses portable C and avoids x86-specific intrinsics.
 
-### How your work is verified
-
-After the deadline every repository is compiled and run centrally on an NVIDIA
-DGX Spark. Two things follow from that:
-
-- **It is an ARM64 machine (aarch64), not x86.** Code that only builds on x86 will
-  score zero for correctness. Do not use `-march=native`, `<immintrin.h>`, or AVX
-  intrinsics. Plain C with OpenMP, MPI and CUDA is portable and will be fine.
-- **Only correctness is checked centrally, never speed.** Your performance numbers
-  come from *your* hardware and belong in your report. The marking machine has
-  unified memory and a different bandwidth profile, so its timings would be
-  meaningless for your analysis.
-
----
-
-## 3. If you develop CUDA on Google Colab
-
-Colab is a **development environment, not a submission format**. Whatever you do
-there, the repository must contain `src/cuda/main.cu` as a normal source file.
-
-In Colab, write your kernel out to a file and build it:
-
-```python
-%%writefile main.cu
-#include <cstdio>
-// ... your kernel ...
-```
-
-```python
-!nvcc -O2 main.cu -o cuda && ./cuda 1000000 256
-```
-
-Then copy that `.cu` content into `src/cuda/main.cu` in your clone, commit and push.
-
-- You may also commit the notebook (e.g. `notebooks/cuda_colab.ipynb`) as supporting
-  evidence. That is welcome, but it does **not** replace the `.cu` file.
-- Keep your CUDA timings from Colab for your report, and state clearly in Part C
-  that the CUDA results were measured on a Colab T4 while OpenMP and MPI were
-  measured on your own machine. Mixed environments are fine *if you say so*.
-- A repository containing only a notebook and no `.cu` file is a submission-
-  requirements breach. The markers can usually recover the source, but it will be
-  raised at your viva.
-
-## 4. Running the benchmarks
+## Validation
 
 ```bash
-bash bench/run_benchmarks.sh       # writes results/*.csv
-python3 bench/plot_results.py      # writes results/*.png
+python3 tests/test_serial.py
 ```
 
-`run_benchmarks.sh` sweeps thread counts, process counts and CUDA block sizes for you
-and records wall-clock time in CSV. **You still have to interpret the numbers** — the
-script does not write your analysis.
+The serial test suite checks complete fields against a separate Python reference, a hand-calculated cell, fixed boundaries, zero/odd/even iteration counts, square and non-square inputs, initialization, checksum output and invalid-input rejection. All four test groups passed. Test binaries run in temporary directories and do not append to the benchmark CSV.
 
----
-
-## 5. Correctness
-
-Every implementation must reproduce the serial baseline's output.
+The supplied cross-implementation check is:
 
 ```bash
-make check     # runs all built targets and diffs against serial output
+make check
 ```
 
-`make check` must pass before you submit. The automated pre-screen runs exactly this.
+Cross-implementation correctness is not complete while the parallel files still contain their original template algorithms.
 
----
+## Performance evaluation
 
-## 6. Commit discipline (this is marked)
+```bash
+bash bench/run_benchmarks.sh
+python3 bench/plot_results.py
+```
 
-- Commit **small and often** — a commit per working change, not one giant dump.
-- Write real messages: `Add shared-memory tiling to OpenMP kernel`, not `update`.
-- Expect **at least 15 meaningful commits spread over at least 10 distinct days**.
-- Never force-push or rewrite history on `main`.
-- Record what you tried, including what failed, in `DEVLOG.md`.
+The proposed benchmark workload is n=4000000 interior cells (2000 x 2000), with 100 time steps, subject to coordinator confirmation. The supplied Makefile and benchmark script have different default sizes.
 
-Your commit graph is evidence of your process. It is read during marking.
+The serial timing interval includes shape selection, allocation, initialization, stencil updates, checksum accumulation and deallocation. Full performance measurements and comparative graphs have not yet been collected.
 
----
+## Submission files
 
-## 7. Honesty
-
-AI assistance is permitted and must be declared in `AI_USAGE.md` — the tool, what you
-asked it, and what you did with the answer. Undeclared AI use, or code you cannot
-explain in the viva, is an academic integrity matter.
+Student information is recorded in STUDENT.md, the algorithm proposal in PROPOSAL.md, development sessions in DEVLOG.md, and AI assistance in AI_USAGE.md. Source code is under src/. Final benchmark data and graphs belong in results/, and the report belongs in docs/.
