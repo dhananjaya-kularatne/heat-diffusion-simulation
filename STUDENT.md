@@ -1,10 +1,10 @@
 # Student Details
 
-- **Full name:**
-- **Index number:**
-- **Chosen algorithm (project name):**
-- **Problem domain (project category):**
-- **Assigned problem size:**
+- **Full name:** Kularatne R.A.D
+- **Index number:** IT24103431
+- **Chosen algorithm (project name):** 2-D Heat Diffusion Using a Jacobi Stencil (proposed; awaiting approval)
+- **Problem domain (project category):** 1 - Physics Simulation and Computational Modelling (rightmost digit: 1)
+- **Assigned problem size:** Pending confirmation; the supplied scripts use different default sizes.
 - **Demo / viva video link:**  _(unlisted YouTube or OneDrive link)_
 
 ## Environment used

@@ -12,10 +12,10 @@ Replace each `_____` below, then commit and push. Use the same details in `STUDE
 
 | Field | Your entry |
 |---|---|
-| **Student ID** (index number, e.g. IT24999938) | _____ |
-| **Name** (full name) | _____ |
-| **Project category** (your domain number and name, e.g. 3 – Signal and Image Processing) | _____ |
-| **Project name** (the algorithm you are parallelising, e.g. 2-D Convolution with a Gaussian Kernel) | _____ |
+| **Student ID** (index number, e.g. IT24999938) | IT24103431 |
+| **Name** (full name) | Kularatne R.A.D |
+| **Project category** (your domain number and name, e.g. 3 – Signal and Image Processing) | 1 - Physics Simulation and Computational Modelling |
+| **Project name** (the algorithm you are parallelising, e.g. 2-D Convolution with a Gaussian Kernel) | 2-D Heat Diffusion Using a Jacobi Stencil (proposed; awaiting approval) |
 
 Your project category is fixed by your student ID: read it from right to left and the
 first digit between 1 and 6 is your domain number (skip 0, 7, 8 and 9). See the brief.
