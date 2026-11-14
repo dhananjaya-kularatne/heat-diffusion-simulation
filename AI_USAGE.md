@@ -4,6 +4,7 @@
 |---|---|---|---|
 | 2026-11-11 | OpenAI ChatGPT/Codex | Explain Assignment 03 requirements, identify the domain for IT24103431, suggest a suitable algorithm, and guide repository setup. | Assignment interpretation, the heat-diffusion proposal, planning and setup documentation. |
 | 2026-11-11 | OpenAI ChatGPT/Codex | Continue preparation of the proposed serial baseline after checking the compiler and running the supplied example. | Implementation of the 2-D serial solver, Python reference tests, and assistance with proposal wording and technical documentation. |
+| 2026-11-14 | OpenAI ChatGPT/Codex | Heat-model refactoring and verification. | Shared grid setup, stencil helpers and serial reference checks. |
 
 ## Student contributions
 
