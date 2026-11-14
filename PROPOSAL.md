@@ -1,6 +1,6 @@
 # Phase 1 - Algorithm Proposal
 
-Due: **17 November 2026**. Status: **awaiting algorithm approval**.
+Due: **17 November 2026**. Submitted by email: **11 November 2026**. Status: **approved** (student confirmed the lecturer's reply, "APPROVE", on 14 November 2026).
 
 | Field | Value |
 |---|---|

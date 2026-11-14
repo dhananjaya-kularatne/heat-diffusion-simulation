@@ -11,3 +11,11 @@
 **Issues encountered:** Bash line-continuation syntax caused Git staging errors when used in PowerShell. Separate PowerShell commands resolved the issue. The Makefile and benchmark script use different default sizes, so the evaluation workload needs coordinator confirmation.
 
 **Project status:** Algorithm approval, benchmark-size confirmation and parallel implementation are outstanding. Full performance measurements have not yet been collected.
+
+**Proposal submission:** The student confirmed sending the proposal email to nuwan.k@sliit.lk on 11 November 2026, requesting algorithm approval and benchmark-size confirmation. A response has not yet been received.
+
+## 2026-11-14 - Approval confirmation
+
+**Approval:** The student confirmed receiving the lecturer's reply, "APPROVE". The algorithm is approved. The reply did not explicitly state a benchmark size; n=4000000 and 100 steps remain the proposed evaluation workload.
+
+**Verification:** Re-ran python3 tests/test_serial.py before making further code changes; all four test groups passed.

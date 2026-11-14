@@ -2,7 +2,7 @@
 
 - **Full name:** Kularatne R.A.D
 - **Index number:** IT24103431
-- **Chosen algorithm (project name):** 2-D Heat Diffusion Using a Jacobi Stencil (proposed; awaiting approval)
+- **Chosen algorithm (project name):** 2-D Heat Diffusion Using a Jacobi Stencil (approved)
 - **Problem domain (project category):** 1 - Physics Simulation and Computational Modelling (rightmost digit: 1)
 - **Assigned problem size:** Awaiting coordinator confirmation; proposed n=4000000 interior cells (2000 x 2000), 100 time steps.
 - **Demo / viva video link:**  Not recorded.

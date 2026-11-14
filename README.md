@@ -9,7 +9,7 @@
 
 ## Project status
 
-The proposed serial baseline is implemented and tested. Algorithm approval and confirmation of the benchmark size are outstanding. The OpenMP, MPI and CUDA implementations currently contain the supplied template code.
+The algorithm is approved, as confirmed by the student on 14 November 2026. The serial baseline is implemented and tested. The approval reply did not explicitly specify a benchmark size. The OpenMP, MPI and CUDA implementations currently contain the supplied template code.
 
 ## Serial model
 

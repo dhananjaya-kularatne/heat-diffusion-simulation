@@ -11,7 +11,7 @@
 - Ran the repository setup commands and pushed the initial setup records.
 - Started Ubuntu under WSL, checked GCC and Make, and compiled and ran the original serial example.
 - Independently rebuilt and ran the 2-D baseline with n=1024, confirmed checksum 30791.036858, and ran all four test groups successfully.
-- Pushed the serial/proposal milestone and reviewed the proposal.
+- Pushed the serial/proposal milestone, reviewed the proposal, sent the proposal email on 11 November 2026, and reported the lecturer's approval on 14 November 2026.
 
 ## Reflection
 
