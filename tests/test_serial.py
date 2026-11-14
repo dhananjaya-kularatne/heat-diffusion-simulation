@@ -32,16 +32,24 @@ def reference(grid, steps):
 
 
 class SerialHeatTests(unittest.TestCase):
+    source = SOURCE
+    tag = "serial"
+    extra_flags = []
+    extra_evolve_arguments = ""
+    runtime_env = {}
+
     @classmethod
     def setUpClass(cls):
-        cls.temp = tempfile.TemporaryDirectory(prefix="se3082-serial-")
+        cls.temp = tempfile.TemporaryDirectory(prefix=f"se3082-{cls.tag}-")
         cls.work = Path(cls.temp.name)
-        cls.cli = cls.work / "serial"
+        cls.cli = cls.work / cls.tag
+        cls.env = os.environ.copy()
+        cls.env.update(cls.runtime_env)
         cls.runner = cls.work / "grid_runner"
         compiler = shlex.split(os.environ.get("CC", "cc"))
         flags = ["-std=c11", "-D_POSIX_C_SOURCE=200809L", "-O2",
-                 "-Wall", "-Wextra", "-Werror", "-ffp-contract=off"]
-        subprocess.run(compiler + flags + [str(SOURCE), "-lm", "-o", str(cls.cli)],
+                 "-Wall", "-Wextra", "-Werror", "-ffp-contract=off"] + cls.extra_flags
+        subprocess.run(compiler + flags + [str(cls.source), "-lm", "-o", str(cls.cli)],
                        check=True)
         # Include the implementation privately to inspect every output cell;
         # the production CLI and its one-line checksum format stay unchanged.
@@ -61,12 +69,12 @@ int main(void) {
         if (scanf("%lf", &a[i]) != 1) { free(a); free(b); return 4; }
         b[i] = a[i];
     }
-    double *final = heat_evolve(a, b, rows, cols, steps);
+    double *final = heat_evolve(a, b, rows, cols, stepsEVOLVE_EXTRA);
     for (size_t i = 0; i < count; ++i) printf("%.17g\\n", final[i]);
     free(a); free(b);
     return 0;
 }
-'''.replace("SOURCE_PATH", SOURCE.as_posix()), encoding="utf-8")
+'''.replace("SOURCE_PATH", cls.source.as_posix()).replace("EVOLVE_EXTRA", cls.extra_evolve_arguments), encoding="utf-8")
         subprocess.run(compiler + flags + [str(wrapper), "-lm", "-o", str(cls.runner)],
                        check=True)
 
@@ -79,7 +87,7 @@ int main(void) {
         data = f"{rows} {cols} {steps}\n" + " ".join(
             str(value) for row in grid for value in row)
         result = subprocess.run([str(self.runner)], input=data, text=True,
-                                capture_output=True, check=True, cwd=self.work)
+                                capture_output=True, check=True, cwd=self.work, env=self.env, timeout=30)
         values = list(map(float, result.stdout.split()))
         self.assertEqual(len(values), (rows + 2) * (cols + 2))
         return [values[r*(cols+2):(r+1)*(cols+2)] for r in range(rows+2)]
@@ -121,9 +129,9 @@ int main(void) {
                 final = reference(grid, 100)
                 expected = sum(value for row in final[1:-1] for value in row[1:-1])
                 run = subprocess.run([str(self.cli), str(n)], text=True,
-                                     capture_output=True, check=True, cwd=self.work)
+                                     capture_output=True, check=True, cwd=self.work, env=self.env, timeout=30)
                 words = run.stdout.split()
-                self.assertEqual(words[:2], ["serial", "checksum"])
+                self.assertEqual(words[:2], [self.tag, "checksum"])
                 self.assertEqual(len(words), 3)
                 self.assertEqual(len(run.stdout.splitlines()), 1)
                 self.assertLessEqual(abs(float(words[2])-expected), 0.5001e-6)
@@ -133,7 +141,7 @@ int main(void) {
                      ["999999999999999999999999999999"], ["4", "extra"]]:
             with self.subTest(args=args):
                 run = subprocess.run([str(self.cli)] + args, text=True,
-                                     capture_output=True, cwd=self.work)
+                                     capture_output=True, cwd=self.work, env=self.env, timeout=30)
                 self.assertNotEqual(run.returncode, 0)
                 self.assertEqual(run.stdout, "")
                 self.assertTrue(run.stderr)

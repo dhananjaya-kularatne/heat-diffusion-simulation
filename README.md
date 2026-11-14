@@ -9,7 +9,7 @@
 
 ## Project status
 
-The algorithm is approved, as confirmed by the student on 14 November 2026. The serial baseline is implemented and tested. The approval reply did not explicitly specify a benchmark size. The OpenMP, MPI and CUDA implementations currently contain the supplied template code.
+The algorithm is approved, as confirmed by the student on 14 November 2026. The serial baseline is implemented and tested. The approval reply did not explicitly specify a benchmark size. The OpenMP solver is implemented and validated; MPI and CUDA still contain the supplied template code.
 
 ## Serial model
 
@@ -47,6 +47,7 @@ OpenMP requires compiler OpenMP support, MPI requires mpicc, and CUDA requires n
 
 ```bash
 python3 tests/test_serial.py
+python3 tests/test_openmp.py
 ```
 
 The serial test suite checks complete fields against a separate Python reference, a hand-calculated cell, fixed boundaries, zero/odd/even iteration counts, square and non-square inputs, initialization, checksum output and invalid-input rejection. All four test groups passed. Test binaries run in temporary directories and do not append to the benchmark CSV.
@@ -57,7 +58,20 @@ The supplied cross-implementation check is:
 make check
 ```
 
-Cross-implementation correctness is not complete while the parallel files still contain their original template algorithms.
+The supplied checker passes for the built serial and OpenMP executables at n=200000. MPI and CUDA are not yet validated, so full cross-implementation correctness is incomplete.
+
+## OpenMP implementation
+
+```bash
+make openmp
+OMP_NUM_THREADS=4 ./build/openmp 1024
+```
+
+Expected output: openmp checksum 30791.036858.
+
+One persistent team updates statically assigned row ranges. The worksharing-loop barrier completes all writes before a single thread swaps the buffers; the single-region barrier makes the new pointers visible before the next step. Initialization and the row-major checksum remain serial. The reported configuration records the actual team size, including when runtime limits reduce the requested count.
+
+All 22 OpenMP tests passed. Coverage includes full-field reference checks at 1, 2, 4, 8 and 16 threads; odd/even step counts; non-square and prime inputs; invalid inputs; exact serial-checksum agreement through n=1000000; and actual-team reporting under a thread limit. These checks are correctness verification, not a performance evaluation.
 
 ## Performance evaluation
 

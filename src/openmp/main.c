@@ -1,53 +1,55 @@
-/* SE3082 Assignment 03 - OpenMP IMPLEMENTATION
- *
- * Thread count comes from OMP_NUM_THREADS so the benchmark script can sweep it.
- * Your parallelisation must produce the SAME checksum as the serial baseline.
- *
- * Things the marker will ask you about:
- *   - which loop you parallelised and why that one
- *   - your scheduling choice (static / dynamic / guided) and the evidence for it
- *   - how you avoided false sharing on the boundary elements
- */
-#include "../common.h"
+/* OpenMP 2-D heat diffusion: static row ownership in one persistent team. */
+#include "../heat.h"
 #include <omp.h>
-#include <string.h>
 
-#define STEPS 100
+static double *heat_evolve(double *cur, double *next, size_t rows,
+                           size_t cols, unsigned steps, int *team_size) {
+    const size_t stride = cols + 2;
 
-static double compute(long n) {
-    double *cur  = malloc((size_t)n * sizeof(double));
-    double *next = malloc((size_t)n * sizeof(double));
-    if (!cur || !next) { fprintf(stderr, "alloc failed\n"); exit(1); }
+    #pragma omp parallel default(none) shared(cur, next, rows, cols, steps, stride, team_size)
+    {
+        #pragma omp single
+        {
+            /* Record the real team, which may be smaller than requested. */
+            if (team_size != NULL) *team_size = omp_get_num_threads();
+        }
 
-    /* First-touch initialisation: allocate pages on the thread that will use
-       them. On a NUMA machine this alone is worth a large fraction of your
-       speedup - explain why in your report. */
-    #pragma omp parallel for schedule(static)
-    for (long i = 0; i < n; i++) cur[i] = (double)(i % 100);
-
-    for (int s = 0; s < STEPS; s++) {
-        #pragma omp parallel for schedule(static)
-        for (long i = 1; i < n - 1; i++)
-            next[i] = 0.25 * cur[i - 1] + 0.5 * cur[i] + 0.25 * cur[i + 1];
-        next[0] = cur[0];
-        next[n - 1] = cur[n - 1];
-        double *t = cur; cur = next; next = t;
+        for (unsigned step = 0; step < steps; ++step) {
+            #pragma omp for schedule(static)
+            for (size_t r = 1; r <= rows; ++r) {
+                for (size_t c = 1; c <= cols; ++c) {
+                    const size_t i = r * stride + c;
+                    next[i] = heat_cell(cur, i, stride);
+                }
+            }
+            /* The for-loop barrier completes every write before the swap. */
+            #pragma omp single
+            {
+                double *tmp = cur;
+                cur = next;
+                next = tmp;
+            }
+            /* The single-region barrier publishes the swap to the team. */
+        }
     }
+    return cur;
+}
 
-    double sum = 0.0;
-    #pragma omp parallel for reduction(+:sum)
-    for (long i = 0; i < n; i++) sum += cur[i];
-
-    free(cur); free(next);
+static double compute(long n, int *team_size) {
+    HeatGrid grid = heat_grid_create(n);
+    heat_grid_initialize(&grid);
+    const double *final = heat_evolve(grid.first, grid.second, grid.rows,
+                                     grid.cols, HEAT_STEPS, team_size);
+    double sum = heat_checksum(final, grid.rows, grid.cols);
+    heat_grid_destroy(&grid);
     return sum;
 }
 
 int main(int argc, char **argv) {
-    long n = (argc > 1) ? atol(argv[1]) : 1000000;
-    int threads = omp_get_max_threads();
-
+    long n = heat_read_n(argc, argv);
+    int threads = 1;
     double t0 = timer_now();
-    double checksum = compute(n);
+    double checksum = compute(n, &threads);
     double elapsed = timer_now() - t0;
 
     write_result("openmp", checksum);
