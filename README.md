@@ -9,7 +9,7 @@
 
 ## Project status
 
-The algorithm is approved, as confirmed by the student on 14 November 2026. The serial baseline is implemented and tested. The approval reply did not explicitly specify a benchmark size. The OpenMP solver is implemented and validated; MPI and CUDA still contain the supplied template code.
+The algorithm is approved, as confirmed by the student on 14 November 2026. The serial baseline is implemented and tested. The approval reply did not explicitly specify a benchmark size. The OpenMP solver and MPI baseline are implemented and tested. CUDA still contains the supplied template code.
 
 ## Serial model
 
@@ -48,6 +48,7 @@ OpenMP requires compiler OpenMP support, MPI requires mpicc, and CUDA requires n
 ```bash
 python3 tests/test_serial.py
 python3 tests/test_openmp.py
+python3 tests/test_mpi.py
 ```
 
 The serial test suite checks complete fields against a separate Python reference, a hand-calculated cell, fixed boundaries, zero/odd/even iteration counts, square and non-square inputs, initialization, checksum output and invalid-input rejection. All four test groups passed. Test binaries run in temporary directories and do not append to the benchmark CSV.
@@ -58,7 +59,7 @@ The supplied cross-implementation check is:
 make check
 ```
 
-The supplied checker passes for the built serial and OpenMP executables at n=200000. MPI and CUDA are not yet validated, so full cross-implementation correctness is incomplete.
+The supplied checker passes for the built serial, OpenMP and MPI executables at n=200000. CUDA is not yet validated, so full cross-implementation correctness is incomplete.
 
 ## OpenMP implementation
 
@@ -72,6 +73,22 @@ Expected output: openmp checksum 30791.036858.
 One persistent team updates statically assigned row ranges. The worksharing-loop barrier completes all writes before a single thread swaps the buffers; the single-region barrier makes the new pointers visible before the next step. Initialization and the row-major checksum remain serial. The reported configuration records the actual team size, including when runtime limits reduce the requested count.
 
 All 22 OpenMP tests passed. Coverage includes full-field reference checks at 1, 2, 4, 8 and 16 threads; odd/even step counts; non-square and prime inputs; invalid inputs; exact serial-checksum agreement through n=1000000; and actual-team reporting under a thread limit. These checks are correctness verification, not a performance evaluation.
+
+## MPI implementation
+
+```bash
+make mpi
+mpirun -np 4 ./build/mpi 1024
+python3 tests/test_mpi.py
+```
+
+Expected output: mpi checksum 30791.036858.
+
+Interior rows are distributed in balanced contiguous blocks; earlier ranks receive one extra row when necessary. Each active process owns two local buffers and two halo rows. Two MPI_Sendrecv calls exchange neighbouring interior edge rows before each update. When there are more processes than interior rows, MPI_Comm_split excludes idle ranks from the stencil communicator while retaining them in the final world timing reduction.
+
+MPI_Gatherv collects the final owned rows on rank zero. A row-major checksum then uses the same accumulation order as serial. The reported time is the maximum elapsed compute interval across all world ranks; it includes local allocation and initialization, communicator setup, halo exchanges, final gathering, checksum calculation and cleanup. MPI startup, finalization and the timing reduction itself are outside that interval.
+
+The three baseline test groups passed: exact serial-checksum agreement at 1, 2 and 4 processes, more processes than rows, and invalid-input rejection without a hang. Test executables run in temporary directories and do not add benchmark samples. The 8/16-process checks and performance evaluation are not yet complete. The baseline uses legacy MPI integer counts and requires the padded global grid to fit INT_MAX elements. Final gathering and root checksum accumulation introduce an O(n) serial cost and root memory requirement.
 
 ## Performance evaluation
 

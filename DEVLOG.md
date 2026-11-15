@@ -33,3 +33,11 @@
 **Verification:** make serial openmp compiled without warnings. All four serial tests and all 22 OpenMP tests passed. OpenMP tests compare complete fields at 1, 2, 4, 8 and 16 threads, test exact serial-checksum agreement for square/non-square/prime sizes up to n=1000000, and check runtime-limited team reporting. OMP_NUM_THREADS=4 make check N=200000 reported PASS openmp, with MPI and CUDA skipped because they were not built.
 
 **Limitations:** Allocation, initialization and checksum accumulation are still serial. Performance scaling has not yet been measured. MPI and CUDA remain incomplete.
+
+## 2026-11-15 - MPI baseline
+
+**Implementation:** Replaced the one-dimensional MPI template with balanced two-dimensional row blocks, paired MPI_Sendrecv halo exchanges, and a final MPI_Gatherv. Rank zero computes the checksum in the serial row-major order. An active communicator handles cases with fewer interior rows than processes. Allocation/count checks and world aborts prevent unsupported sizes or allocation failures from stranding peers.
+
+**Verification:** Open MPI 4.1.6 was available in Ubuntu. make mpi compiled without warnings. All three MPI baseline test groups passed, covering nine serial-agreement configurations (three sizes at 1, 2 and 4 processes), two cases with excess processes, and six invalid-input cases. OMP_NUM_THREADS=4 make check N=200000 reported PASS openmp and PASS mpi; CUDA was skipped because it was not built. Test runs use temporary directories; checker runs are smoke measurements rather than benchmark results.
+
+**Timing and limitations:** Reported runtime is the maximum elapsed interval across world ranks. It includes local setup, stencil communication, final gathering and checksum computation, while excluding MPI startup/finalization and the timing reduction. Root gathering/checksum work is serial, and the padded grid must fit legacy MPI integer counts. Broader 8/16-process and full-field MPI validation remain outstanding.

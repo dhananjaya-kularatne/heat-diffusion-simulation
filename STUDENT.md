@@ -11,5 +11,5 @@
 
 | | CPU | GPU | OS | Compiler versions |
 |---|---|---|---|---|
-| Local (WSL 2) | Intel Core Ultra 5 125H; 18 logical CPUs exposed to WSL | Not yet verified | Windows host; Ubuntu 24.04.3 LTS (WSL 2, x86_64) | GCC 13.3.0; GNU Make 4.3 |
+| Local (WSL 2) | Intel Core Ultra 5 125H; 18 logical CPUs exposed to WSL | Not yet verified | Windows host; Ubuntu 24.04.3 LTS (WSL 2, x86_64) | GCC 13.3.0; GNU Make 4.3; Open MPI 4.1.6 |
 | Cloud | Not used | Not used | Not used | Not used |

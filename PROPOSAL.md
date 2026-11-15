@@ -54,7 +54,7 @@ make serial
 # serial checksum 9589310.345386
 ```
 
-All four test groups passed: a hand-calculated single-cell case; full-grid reference comparisons including boundaries and zero/odd/even time steps; end-to-end initialization, shape and checksum checks; and invalid-input rejection. Test builds use -Wall -Wextra -Werror. These are serial correctness checks, not a completed performance evaluation. The OpenMP implementation has since been completed and validated against the serial baseline. MPI and CUDA validation remain pending.
+All four test groups passed: a hand-calculated single-cell case; full-grid reference comparisons including boundaries and zero/odd/even time steps; end-to-end initialization, shape and checksum checks; and invalid-input rejection. Test builds use -Wall -Wextra -Werror. These are serial correctness checks, not a completed performance evaluation. The OpenMP implementation has since been completed and validated against the serial baseline. The MPI baseline has also passed initial serial-agreement checks at 1, 2 and 4 processes. Broader MPI validation and CUDA implementation remain pending.
 
 Sources: the supplied course template for interfaces, ENCCS for the mathematical model and stability bound [1], and official parallel-programming documentation [2]-[5]. AI assistance is documented in AI_USAGE.md. The serial build, n=1024 output and all four test groups were also verified by the student.
 
