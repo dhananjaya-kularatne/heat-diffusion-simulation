@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""MPI baseline integration tests; all builds and runs use temporary files.
+"""MPI integration tests; all builds and runs use temporary files.
 
 Run: python3 tests/test_mpi.py
 MPICC, CC, MPIEXEC and MPIEXEC_FLAGS can override local toolchain commands.
 """
+import csv
+import math
 import os
 from pathlib import Path
 import shlex
@@ -47,9 +49,9 @@ class MPIBaselineTests(unittest.TestCase):
                              capture_output=True, check=True, cwd=self.work, timeout=30)
         return run.stdout.split()[2]
 
-    def run_mpi(self, processes, args):
+    def run_mpi(self, processes, args, cwd=None):
         return subprocess.run(self.launcher + ["-n", str(processes), str(self.mpi)] + args,
-                              text=True, capture_output=True, cwd=self.work, timeout=30)
+                              text=True, capture_output=True, cwd=cwd or self.work, timeout=30)
 
     def assert_result(self, n, processes, expected):
         run = self.run_mpi(processes, [str(n)])
@@ -58,18 +60,35 @@ class MPIBaselineTests(unittest.TestCase):
         self.assertIn(f"procs={processes} ", run.stderr)
         return run
 
-    def test_serial_agreement_at_one_two_four_processes(self):
-        for n in [1024, 1023, 200000]:
+    def test_serial_agreement_at_all_required_process_counts(self):
+        for n in [1, 97, 1024, 1023, 200000, 1000000]:
             expected = self.serial_checksum(n)
-            for processes in [1, 2, 4]:
+            for processes in [1, 2, 4, 8, 16]:
                 with self.subTest(n=n, processes=processes):
                     self.assert_result(n, processes, expected)
 
     def test_more_processes_than_interior_rows(self):
-        for n in [1, 97]:
-            with self.subTest(n=n):
-                run = self.assert_result(n, 4, self.serial_checksum(n))
-                self.assertIn("active=1 ", run.stderr)
+        for n, active in [(1, 1), (97, 1), (6, 2), (12, 3)]:
+            expected = self.serial_checksum(n)
+            for processes in [8, 16]:
+                with self.subTest(n=n, processes=processes):
+                    run = self.assert_result(n, processes, expected)
+                    self.assertIn(f"active={active} ", run.stderr)
+
+    def test_rank_zero_writes_one_finite_timing_record(self):
+        with tempfile.TemporaryDirectory(prefix="se3082-mpi-csv-") as directory:
+            work = Path(directory)
+            (work / "results").mkdir()
+            run = self.run_mpi(4, ["1023"], cwd=work)
+            self.assertEqual(run.returncode, 0, run.stderr)
+            with (work / "results" / "timings.csv").open(newline="") as stream:
+                records = list(csv.reader(stream))
+            self.assertEqual(len(records), 1)
+            self.assertEqual(records[0][:3], ["mpi", "4", "1023"])
+            self.assertEqual(len(records[0]), 4)
+            elapsed = float(records[0][3])
+            self.assertTrue(math.isfinite(elapsed))
+            self.assertGreaterEqual(elapsed, 0.0)
 
     def test_invalid_inputs_exit_without_checksum_or_hang(self):
         for args in [["0"], ["-1"], ["12xyz"], ["1024", "extra"],
