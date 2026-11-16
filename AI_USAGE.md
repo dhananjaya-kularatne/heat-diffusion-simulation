@@ -5,7 +5,7 @@
 | 2026-11-11 | ChatGPT/Codex | Proposal and serial heat-diffusion baseline. | Proposal wording, serial implementation and reference tests. |
 | 2026-11-14 | ChatGPT/Codex | Shared heat model and OpenMP parallelization. | Shared helpers, OpenMP implementation and correctness tests. |
 | 2026-11-15 | ChatGPT/Codex | MPI heat-diffusion baseline. | Row distribution, halo exchange and baseline tests. |
-| 2026-11-16 | ChatGPT/Codex | MPI correctness validation. | Process-count and timing-record checks. |
+| 2026-11-16 | ChatGPT/Codex | MPI correctness validation. | Process-count, timing and full-field checks. |
 
 ## Reflection
 

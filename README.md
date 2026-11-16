@@ -49,6 +49,7 @@ OpenMP requires compiler OpenMP support, MPI requires mpicc, and CUDA requires n
 python3 tests/test_serial.py
 python3 tests/test_openmp.py
 python3 tests/test_mpi.py
+python3 tests/test_mpi_fields.py
 ```
 
 The serial test suite checks complete fields against a separate Python reference, a hand-calculated cell, fixed boundaries, zero/odd/even iteration counts, square and non-square inputs, initialization, checksum output and invalid-input rejection. All four test groups passed. Test binaries run in temporary directories and do not append to the benchmark CSV.
@@ -88,7 +89,7 @@ Interior rows are distributed in balanced contiguous blocks; earlier ranks recei
 
 MPI_Gatherv collects the final owned rows on rank zero. A row-major checksum then uses the same accumulation order as serial. The reported time is the maximum elapsed compute interval across all world ranks; it includes local allocation and initialization, communicator setup, halo exchanges, final gathering, checksum calculation and cleanup. MPI startup, finalization and the timing reduction itself are outside that interval.
 
-All four MPI integration test groups passed: exact serial-checksum agreement at 1, 2, 4, 8 and 16 processes for six sizes through n=1000000; idle-rank cases; one finite timing record from rank zero; and invalid-input rejection without a hang. Test executables run in temporary directories and do not add benchmark samples. Full-field MPI reference tests and performance evaluation are not yet complete. The baseline uses legacy MPI integer counts and requires the padded global grid to fit INT_MAX elements. Final gathering and root checksum accumulation introduce an O(n) serial cost and root memory requirement.
+All four MPI integration test groups passed: exact serial-checksum agreement at 1, 2, 4, 8 and 16 processes for six sizes through n=1000000; idle-rank cases; one finite timing record from rank zero; and invalid-input rejection without a hang. Test executables run in temporary directories and do not add benchmark samples. Full-field validation also passed 155 cases across all five process counts, covering nonzero fixed boundaries, zero/odd/even iterations and a hand-calculated cell. Performance evaluation is not yet complete. The baseline uses legacy MPI integer counts and requires the padded global grid to fit INT_MAX elements. Final gathering and root checksum accumulation introduce an O(n) serial cost and root memory requirement.
 
 ## Performance evaluation
 

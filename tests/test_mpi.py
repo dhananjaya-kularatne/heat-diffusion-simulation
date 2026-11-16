@@ -16,6 +16,18 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def mpi_launcher():
+    launcher = shlex.split(os.environ.get("MPIEXEC", "mpirun"))
+    if "MPIEXEC_FLAGS" in os.environ:
+        launcher += shlex.split(os.environ["MPIEXEC_FLAGS"])
+    else:
+        version = subprocess.run(launcher + ["--version"], text=True,
+                                 capture_output=True, timeout=10)
+        if "open mpi" in (version.stdout + version.stderr).lower():
+            launcher += ["--oversubscribe"]
+    return launcher
+
+
 class MPIBaselineTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -31,14 +43,7 @@ class MPIBaselineTests(unittest.TestCase):
             command = shlex.split(os.environ.get(compiler, "cc" if compiler == "CC" else "mpicc"))
             subprocess.run(command + flags + [str(ROOT / "src" / source / "main.c"),
                                               "-lm", "-o", str(output)], check=True)
-        cls.launcher = shlex.split(os.environ.get("MPIEXEC", "mpirun"))
-        if "MPIEXEC_FLAGS" in os.environ:
-            cls.launcher += shlex.split(os.environ["MPIEXEC_FLAGS"])
-        else:
-            version = subprocess.run(cls.launcher + ["--version"], text=True,
-                                     capture_output=True, timeout=10)
-            if "open mpi" in (version.stdout + version.stderr).lower():
-                cls.launcher += ["--oversubscribe"]
+        cls.launcher = mpi_launcher()
 
     @classmethod
     def tearDownClass(cls):

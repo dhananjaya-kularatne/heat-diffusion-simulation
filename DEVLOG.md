@@ -47,3 +47,7 @@
 ### Process counts and timing records
 
 **Checks:** Expanded exact serial-checksum comparisons to 1, 2, 4, 8 and 16 processes, using six sizes through n=1000000. Added idle-rank cases with one, two and three active rows, and verified that rank zero writes exactly one finite timing record. All four test groups passed, including invalid-input checks. Tests use temporary files and do not alter benchmark results.
+
+### Complete-field MPI reference tests
+
+**Checks:** Compared every cell with the independent Python flux reference for six grid shapes at 0, 1, 2, 3 and 100 steps, plus a hand-calculated single-cell update. Repeated the batch at 1, 2, 4, 8 and 16 processes: all 155 cases passed, including exact preservation of nonzero physical boundaries. The test runner invokes the production MPI stepping and partition functions without changing the application's CLI. No production solver changes were needed.
