@@ -3,6 +3,9 @@
 
 CC      ?= cc
 MPICC   ?= mpicc
+MPIEXEC ?= mpirun
+# Only Open MPI accepts this launcher flag; an explicit override is allowed.
+MPIEXEC_FLAGS ?= $(shell $(MPIEXEC) --version 2>/dev/null | grep -qiE 'Open MPI|OpenRTE' && printf '%s' '--oversubscribe')
 NVCC      ?= nvcc
 # Graders override this to match the marking GPU. 'native' = this machine.
 CUDA_ARCH ?= native
@@ -48,9 +51,12 @@ check: dirs
 	  else echo "  SKIP $$impl (not built)"; fi; \
 	done; \
 	if [ -x $(BUILD)/mpi ]; then \
-	got=$$(mpirun --oversubscribe -np 4 ./$(BUILD)/mpi $(N) 2>/dev/null | awk '{print $$3}'); \
-	if [ "$$got" = "$$(cat $(BUILD)/.ref)" ]; then echo "  PASS mpi"; \
-	  else echo "  FAIL mpi (got $$got)"; fail=1; fi; \
+	if mpi_output=$$($(MPIEXEC) $(MPIEXEC_FLAGS) -np 4 ./$(BUILD)/mpi $(N)); then \
+	if [ "$$mpi_output" = "mpi checksum $$(cat $(BUILD)/.ref)" ]; then echo "  PASS mpi"; \
+	  else echo "  FAIL mpi (expected one matching checksum line)"; \
+	    printf "%s\n" "$$mpi_output"; fail=1; fi; \
+	else echo "  FAIL mpi (launcher or program failed)"; \
+	  echo "  Check that MPICC and MPIEXEC select the same MPI implementation."; fail=1; fi; \
 	else echo "  SKIP mpi (not built)"; fi; \
 	exit $$fail
 

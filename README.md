@@ -50,6 +50,7 @@ python3 tests/test_serial.py
 python3 tests/test_openmp.py
 python3 tests/test_mpi.py
 python3 tests/test_mpi_fields.py
+python3 tests/test_mpi_launch.py
 ```
 
 The serial test suite checks complete fields against a separate Python reference, a hand-calculated cell, fixed boundaries, zero/odd/even iteration counts, square and non-square inputs, initialization, checksum output and invalid-input rejection. All four test groups passed. Test binaries run in temporary directories and do not append to the benchmark CSV.
@@ -90,6 +91,19 @@ Interior rows are distributed in balanced contiguous blocks; earlier ranks recei
 MPI_Gatherv collects the final owned rows on rank zero. A row-major checksum then uses the same accumulation order as serial. The reported time is the maximum elapsed compute interval across all world ranks; it includes local allocation and initialization, communicator setup, halo exchanges, final gathering, checksum calculation and cleanup. MPI startup, finalization and the timing reduction itself are outside that interval.
 
 All four MPI integration test groups passed: exact serial-checksum agreement at 1, 2, 4, 8 and 16 processes for six sizes through n=1000000; idle-rank cases; one finite timing record from rank zero; and invalid-input rejection without a hang. Test executables run in temporary directories and do not add benchmark samples. Full-field validation also passed 155 cases across all five process counts, covering nonzero fixed boundaries, zero/odd/even iterations and a hand-calculated cell. Performance evaluation is not yet complete. The baseline uses legacy MPI integer counts and requires the padded global grid to fit INT_MAX elements. Final gathering and root checksum accumulation introduce an O(n) serial cost and root memory requirement.
+
+## MPI runtime selection
+
+CI installs Open MPI and explicitly matches its compiler and launcher. This avoids the Ubuntu 24.04 MPICH package configuration issue documented in [MPICH issue 7064](https://github.com/pmodels/mpich/issues/7064).
+
+```bash
+make mpi MPICC=mpicc.openmpi
+make check N=200000 MPIEXEC=mpirun.openmpi
+```
+
+MPIEXEC selects the launcher in both make check and the benchmark script. The --oversubscribe option is added only for Open MPI/OpenRTE version strings. MPIEXEC_FLAGS can override automatic flags; MPICC and MPIEXEC must refer to compatible installations. MPI launcher errors are displayed, nonzero exits fail the check, and multiple result lines are rejected. Benchmark runs stop on MPI failure. Shell scripts and the Makefile retain LF endings through .gitattributes.
+
+Seven orchestration regression tests passed using simulated Open MPI/OpenRTE and MPICH frontends; actual runtime verification used Open MPI 4.1.6. A temporary smoke sweep produced the expected 11 CPU timing records without changing repository benchmark data. These are build/run checks, not the final performance evaluation. The updated GitHub workflow has not yet run remotely.
 
 ## Performance evaluation
 

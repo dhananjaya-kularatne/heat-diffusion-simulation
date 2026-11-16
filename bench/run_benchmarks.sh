@@ -5,6 +5,7 @@ set -u
 N="${N:-4000000}"
 REPS="${REPS:-3}"
 B=build
+MPIEXEC="${MPIEXEC:-mpirun}"
 
 mkdir -p results
 echo "impl,config,n,seconds" > results/timings.csv
@@ -28,10 +29,19 @@ if [ -x $B/openmp ]; then
 fi
 
 if [ -x $B/mpi ]; then
+  mpi_flags=()
+  if [ "${MPIEXEC_FLAGS+x}" = x ]; then
+    read -r -a mpi_flags <<< "$MPIEXEC_FLAGS"
+  elif "$MPIEXEC" --version 2>&1 | grep -qiE 'Open MPI|OpenRTE'; then
+    mpi_flags=(--oversubscribe)
+  fi
   echo "-- mpi (processes 1 2 4 8 16)"
   for p in 1 2 4 8 16; do
     for r in $(seq 1 "$REPS"); do
-      mpirun --oversubscribe -np $p ./$B/mpi "$N" >/dev/null 2>>results/bench.log
+      if ! "$MPIEXEC" "${mpi_flags[@]}" -np "$p" ./$B/mpi "$N" >/dev/null 2>>results/bench.log; then
+        echo "MPI run failed (processes=$p); see results/bench.log" >&2
+        exit 1
+      fi
     done
   done
 fi

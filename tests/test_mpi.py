@@ -23,7 +23,8 @@ def mpi_launcher():
     else:
         version = subprocess.run(launcher + ["--version"], text=True,
                                  capture_output=True, timeout=10)
-        if "open mpi" in (version.stdout + version.stderr).lower():
+        version_text = (version.stdout + version.stderr).lower()
+        if any(name in version_text for name in ("open mpi", "openrte")):
             launcher += ["--oversubscribe"]
     return launcher
 

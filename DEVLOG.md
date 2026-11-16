@@ -51,3 +51,13 @@
 ### Complete-field MPI reference tests
 
 **Checks:** Compared every cell with the independent Python flux reference for six grid shapes at 0, 1, 2, 3 and 100 steps, plus a hand-calculated single-cell update. Repeated the batch at 1, 2, 4, 8 and 16 processes: all 155 cases passed, including exact preservation of nonzero physical boundaries. The test runner invokes the production MPI stepping and partition functions without changing the application's CLI. No production solver changes were needed.
+
+### MPI runtime and CI compatibility
+
+**Fixes:** CI now installs Open MPI and explicitly uses mpicc.openmpi and mpirun.openmpi. The Makefile and benchmark script select the oversubscription flag only for Open MPI/OpenRTE, allow launcher/flag overrides, and expose MPI launch failures. The MPI check rejects nonzero exits even when output matches, and rejects multiple singleton result lines. Added LF attributes for shell scripts and the Makefile; the benchmark script previously had CRLF endings.
+
+**Failure found:** The first real smoke sweep failed at 16 processes because mpirun.openmpi identifies itself as OpenRTE rather than Open MPI. Expanded version detection and added regression coverage for that alias.
+
+**Verification:** All seven launcher orchestration tests passed, including simulated MPICH flag handling, duplicate result lines and failed-launch handling. Real Open MPI 4.1.6 passed all 155 full-field cases through the explicit launcher alias. make check N=200000 MPIEXEC=mpirun.openmpi passed OpenMP and MPI; CUDA was skipped. A temporary benchmark smoke sweep produced 11 CPU records across the required configurations and left the repository CSV unchanged. The updated workflow has not yet been executed on GitHub; no actual MPICH or emulated ARM64 run was performed locally.
+
+**Reference:** MPICH maintainers documented the Ubuntu packaging/launcher issue at https://github.com/pmodels/mpich/issues/7064.
