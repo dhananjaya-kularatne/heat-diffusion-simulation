@@ -6,8 +6,8 @@ Tick every box before 27 November 2026. The automated pre-screen checks the star
 - [x] * `make serial` builds
 - [x] * `make openmp` builds
 - [x] * `make mpi` builds
-- [ ] `make cuda` builds (on Colab if you have no GPU)
-- [ ] * `src/cuda/main.cu` is committed as a real source file, not only a notebook
+- [x] `make cuda` builds (verified on Colab Tesla T4)
+- [x] * `src/cuda/main.cu` is committed as a real source file, not only a notebook
 - [ ] No x86-only code: no `-march=native`, no `<immintrin.h>`, no AVX intrinsics
       (your code is compiled on an ARM64 machine)
 - [ ] * `make check` passes — all implementations match the serial checksum

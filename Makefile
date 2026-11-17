@@ -7,6 +7,7 @@ MPIEXEC ?= mpirun
 # Only Open MPI accepts this launcher flag; an explicit override is allowed.
 MPIEXEC_FLAGS ?= $(shell $(MPIEXEC) --version 2>/dev/null | grep -qiE 'Open MPI|OpenRTE' && printf '%s' '--oversubscribe')
 NVCC      ?= nvcc
+NVCCFLAGS ?= -O2
 # Graders override this to match the marking GPU. 'native' = this machine.
 CUDA_ARCH ?= native
 CFLAGS  ?= -O2 -Wall
@@ -35,7 +36,7 @@ mpi: dirs
 	$(MPICC) $(CFLAGS) src/mpi/main.c -o $(BUILD)/mpi -lm
 
 cuda: dirs
-	$(NVCC) -O2 -arch=$(CUDA_ARCH) src/cuda/main.cu -o $(BUILD)/cuda
+	$(NVCC) $(NVCCFLAGS) --fmad=false -arch=$(CUDA_ARCH) src/cuda/main.cu -o $(BUILD)/cuda
 
 # Every implementation must reproduce the serial checksum.
 check: dirs

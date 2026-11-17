@@ -9,7 +9,7 @@
 
 ## Project status
 
-The algorithm is approved, as confirmed by the student on 14 November 2026. The serial baseline is implemented and tested. The approval reply did not explicitly specify a benchmark size. The OpenMP solver and MPI baseline are implemented and tested. CUDA still contains the supplied template code.
+The algorithm is approved, as confirmed by the student on 14 November 2026. The serial, OpenMP, MPI and CUDA solvers are implemented and tested. CPU checks used Ubuntu under WSL; CUDA checks used a Tesla T4 in Google Colab. The approval reply did not explicitly specify a benchmark size. Performance evaluation is still outstanding.
 
 ## Serial model
 
@@ -61,7 +61,7 @@ The supplied cross-implementation check is:
 make check
 ```
 
-The supplied checker passes for the built serial, OpenMP and MPI executables at n=200000. CUDA is not yet validated, so full cross-implementation correctness is incomplete.
+At n=200000, the supplied checker passed OpenMP and MPI against serial under WSL, and CUDA against serial on Colab, with checksum 9589310.345386. All four executables have not yet been checked together in one environment.
 
 ## OpenMP implementation
 
@@ -104,6 +104,26 @@ make check N=200000 MPIEXEC=mpirun.openmpi
 MPIEXEC selects the launcher in both make check and the benchmark script. The --oversubscribe option is added only for Open MPI/OpenRTE version strings. MPIEXEC_FLAGS can override automatic flags; MPICC and MPIEXEC must refer to compatible installations. MPI launcher errors are displayed, nonzero exits fail the check, and multiple result lines are rejected. Benchmark runs stop on MPI failure. Shell scripts and the Makefile retain LF endings through .gitattributes.
 
 Seven orchestration regression tests passed using simulated Open MPI/OpenRTE and MPICH frontends; actual runtime verification used Open MPI 4.1.6. A temporary smoke sweep produced the expected 11 CPU timing records without changing repository benchmark data. These are build/run checks, not the final performance evaluation. The updated GitHub workflow has not yet run remotely.
+
+## CUDA implementation
+
+The GPU baseline was compiled and tested on a Google Colab Tesla T4 with CUDA toolkit 13.0 (nvcc 13.0.88) and driver 580.82.07. The following commands target that GPU; CUDA_ARCH can be changed for another device.
+
+```bash
+make serial cuda CUDA_ARCH=sm_75
+./build/cuda 1024 256
+CUDA_ARCH=sm_75 python3 tests/test_cuda.py
+```
+
+Expected output: cuda checksum 30791.036858.
+
+One GPU thread updates one interior cell. A block has 32 columns and block-size/32 rows, so adjacent lanes access adjacent columns. Supported CLI block sizes are multiples of 32 from 32 through 1024, subject to device limits; the default is 256 (32 x 8). Threads outside a partial edge block return without writing. The baseline reads global memory and uses no shared-memory tile.
+
+Two device buffers retain the fixed physical boundaries. Each kernel reads the current field and writes the next field. Host pointers swap after each launch, and the default stream orders the kernels so a step finishes before the next step executes. The shared heat_cell helper preserves the CPU expression, and the CUDA build disables multiply-add contraction with --fmad=false. The final field is copied back for the same deterministic host row-major checksum.
+
+Reported wall time includes host allocation and initialization, device allocation, transfers in both directions, boundary initialization, all 100 updates, synchronization, checksum accumulation and cleanup. Initial device/context startup is excluded. No kernel-only timing or speedup is claimed from the correctness runs.
+
+All five CUDA test groups passed on Colab. Full-field checks covered 186 cases across six block sizes (32, 64, 128, 256, 512 and 1024), six shapes, zero/odd/even steps, partial blocks, nonzero fixed boundaries and a hand-calculated cell. Another 48 runs matched serial checksums exactly for eight input sizes through n=1000000. Tests also check default arguments, 18 invalid inputs and one finite timing record. All four serial reference test groups passed again on Colab. The tests use temporary directories and require nvcc plus an NVIDIA GPU.
 
 ## Performance evaluation
 

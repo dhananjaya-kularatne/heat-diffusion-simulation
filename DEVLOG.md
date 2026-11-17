@@ -62,7 +62,7 @@
 
 **Reference:** MPICH maintainers documented the Ubuntu packaging/launcher issue at https://github.com/pmodels/mpich/issues/7064.
 
-## 2026-11-17 - CUDA preparation
+## 2026-11-17 - CUDA implementation and verification
 
 ### Shared CPU/GPU cell update
 
@@ -70,4 +70,14 @@
 
 **Verification:** All four serial and 22 OpenMP test groups passed. The Open MPI build and the n=200000 cross-implementation check passed for OpenMP and MPI. Strict C++14 compilation of the serial source also passed and reproduced checksum 30791.036858 at n=1024. CUDA was skipped by the checker; these results do not establish GPU correctness.
 
-**Environment:** The laptop has Intel Arc graphics, without an NVIDIA GPU or nvcc. GPU compilation and execution will use Google Colab; no Colab runtime has yet been verified.
+**Environment:** The laptop has Intel Arc graphics, without an NVIDIA GPU or nvcc. The GPU verification environment was Google Colab with a Tesla T4 (15360 MiB), driver 580.82.07 and CUDA toolkit 13.0 (nvcc 13.0.88), targeting sm_75.
+
+### Global-memory CUDA baseline
+
+**Implementation:** Replaced the one-dimensional CUDA template with the same two-dimensional model, input layout, initialization, 100 steps and checksum as serial. A 32-column block maps adjacent lanes to adjacent cells. Two device buffers keep fixed zero boundaries, same-stream launches order time steps, and a bounds check handles partial blocks. Added strict block-argument and device-limit checks, runtime error reporting and --fmad=false to preserve per-cell arithmetic order.
+
+**Timing:** Wall time includes host/device allocation, initialization, transfers in both directions, stencil updates, synchronization, host checksum and cleanup. First-use CUDA context initialization is outside the interval. These correctness runs are not final performance samples.
+
+**GPU verification:** The student ran the source package on Colab and supplied the output. Both make serial and make cuda CUDA_ARCH=sm_75 built successfully. All four serial and five CUDA test groups passed. CUDA full-field validation covered 186 cases across six block sizes, including a hand calculation, zero/odd/even steps, narrow/rectangular grids, partial blocks and nonzero fixed boundaries. All 48 checksum comparisons matched serial exactly through n=1000000; defaults, 18 invalid inputs and a single finite timing record also passed. make check N=200000 reported PASS cuda with reference 9589310.345386; OpenMP and MPI were skipped in that Colab package because they were not built there.
+
+**Remaining work:** Full performance measurements, GPU optimization experiments and a combined four-implementation check in one environment remain outstanding. The laptop and Colab results must be distinguished in the final report.
