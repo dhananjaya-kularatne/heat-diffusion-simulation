@@ -1,4 +1,4 @@
-/* Shared host-side model for the serial and parallel heat solvers. */
+/* Shared model for the serial, CPU-parallel and CUDA heat solvers. */
 #ifndef SE3082_HEAT_H
 #define SE3082_HEAT_H
 
@@ -82,11 +82,18 @@ static inline void heat_grid_initialize(HeatGrid *grid) {
 }
 
 /* alpha=1/8. Every implementation preserves this per-cell arithmetic order. */
-static inline double heat_cell(const double *cur, size_t i, size_t stride) {
+#ifdef __CUDACC__
+#define HEAT_HOST_DEVICE __host__ __device__
+#else
+#define HEAT_HOST_DEVICE
+#endif
+static HEAT_HOST_DEVICE inline double heat_cell(const double *cur, size_t i,
+                                                size_t stride) {
     const double neighbours = ((cur[i - stride] + cur[i + stride])
                                  + cur[i - 1]) + cur[i + 1];
     return 0.5 * cur[i] + 0.125 * neighbours;
 }
+#undef HEAT_HOST_DEVICE
 
 /* A fixed row-major sum avoids checksum changes from parallel reductions. */
 static inline double heat_checksum(const double *cur, size_t rows, size_t cols) {

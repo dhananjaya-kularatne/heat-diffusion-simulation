@@ -61,3 +61,13 @@
 **Verification:** All seven launcher orchestration tests passed, including simulated MPICH flag handling, duplicate result lines and failed-launch handling. Real Open MPI 4.1.6 passed all 155 full-field cases through the explicit launcher alias. make check N=200000 MPIEXEC=mpirun.openmpi passed OpenMP and MPI; CUDA was skipped. A temporary benchmark smoke sweep produced 11 CPU records across the required configurations and left the repository CSV unchanged. The updated workflow has not yet been executed on GitHub; no actual MPICH or emulated ARM64 run was performed locally.
 
 **Reference:** MPICH maintainers documented the Ubuntu packaging/launcher issue at https://github.com/pmodels/mpich/issues/7064.
+
+## 2026-11-17 - CUDA preparation
+
+### Shared CPU/GPU cell update
+
+**Change:** Made heat_cell callable from CUDA host and device code while retaining the same arithmetic expression and leaving CPU compilation unchanged. Grid setup and checksum helpers remain host functions.
+
+**Verification:** All four serial and 22 OpenMP test groups passed. The Open MPI build and the n=200000 cross-implementation check passed for OpenMP and MPI. Strict C++14 compilation of the serial source also passed and reproduced checksum 30791.036858 at n=1024. CUDA was skipped by the checker; these results do not establish GPU correctness.
+
+**Environment:** The laptop has Intel Arc graphics, without an NVIDIA GPU or nvcc. GPU compilation and execution will use Google Colab; no Colab runtime has yet been verified.
