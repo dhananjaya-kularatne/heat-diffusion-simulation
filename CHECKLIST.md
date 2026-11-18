@@ -17,7 +17,7 @@ Tick every box before 27 November 2026. The automated pre-screen checks the star
 - [ ] * `results/timings.csv` exists and has rows for all four implementations
 - [ ] OpenMP swept over 1, 2, 4, 8, 16 threads
 - [ ] MPI swept over 1, 2, 4, 8, 16 processes
-- [ ] CUDA swept over at least 4 block sizes
+- [x] CUDA swept over at least 4 block sizes
 - [ ] * All four PNG graphs present in `results/`
 
 ## Documents

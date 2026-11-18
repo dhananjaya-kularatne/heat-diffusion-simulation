@@ -9,7 +9,7 @@
 
 ## Project status
 
-The algorithm is approved, as confirmed by the student on 14 November 2026. The serial, OpenMP, MPI and CUDA solvers are implemented and tested. CPU checks used Ubuntu under WSL; CUDA checks used a Tesla T4 in Google Colab. The approval reply did not explicitly specify a benchmark size. Performance evaluation is still outstanding.
+The algorithm is approved, as confirmed by the student on 14 November 2026. The serial, OpenMP, MPI and CUDA solvers are implemented and tested. CPU checks used Ubuntu under WSL; CUDA checks used a Tesla T4 in Google Colab. The approval reply did not explicitly specify a benchmark size. The CUDA memory experiment is complete; full performance evaluation remains outstanding.
 
 ## Serial model
 
@@ -147,6 +147,14 @@ The experiment runner measures a same-machine serial baseline and six CUDA block
 
 Raw trials go to results/cuda_experiment.csv with hardware, compiler, source/binary hashes and execution logs in the adjacent metadata JSON. Existing output paths are rejected. Program-written timing rows stay in a temporary directory, so this experiment does not overwrite the course results/timings.csv. The seven collector regression tests use fake executables and verify orchestration and failure handling, not GPU correctness or performance.
 
+The [18 November CUDA experiment](docs/CUDA_EXPERIMENT.md) retains 65 measured samples and their metadata. At n=4000000, the best observed global-memory wall median was 70.592 ms (256 threads/block), versus 74.336 ms for shared memory (64 threads/block). The best tiled median was 5.30% slower, so the default remains global memory. These are five-run observations on one Colab machine; close configurations have overlapping observed ranges. The note distinguishes device timing from program wall time and includes the same-machine serial comparison.
+
+Regenerate the experiment figure with matplotlib installed:
+
+```bash
+python3 bench/plot_cuda_experiment.py results/cuda_experiment_20261118T173403Z.csv
+```
+
 ## Performance evaluation
 
 ```bash
@@ -156,7 +164,7 @@ python3 bench/plot_results.py
 
 The proposed benchmark workload is n=4000000 interior cells (2000 x 2000), with 100 time steps, subject to coordinator confirmation. The supplied Makefile and benchmark script have different default sizes.
 
-The serial timing interval includes shape selection, allocation, initialization, stencil updates, checksum accumulation and deallocation. Full performance measurements and comparative graphs have not yet been collected.
+The serial timing interval includes shape selection, allocation, initialization, stencil updates, checksum accumulation and deallocation. CUDA trial measurements and a memory-variant figure are available in the experiment note. The required OpenMP/MPI performance sweeps, combined four-implementation timing CSV and final comparison figures remain outstanding.
 
 ## Submission files
 
