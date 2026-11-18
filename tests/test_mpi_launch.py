@@ -10,6 +10,9 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
+
+from test_mpi import mpi_launcher
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -23,10 +26,13 @@ import sys
 kind = os.environ.get("MPI_FAKE_KIND", "openmpi")
 args = sys.argv[1:]
 if args == ["--version"]:
-    print({"openmpi": "Open MPI test launcher", "openrte": "mpirun.openmpi (OpenRTE) 4.1.6", "mpich": "HYDRA test launcher"}[kind])
+    banner = {"openmpi": "Open MPI test launcher", "openrte": "mpirun.openmpi (OpenRTE) 4.1.6",
+              "prrte": "mpirun.openmpi (PRRTE) 3.0.10", "mpich": "HYDRA test launcher"}[kind]
+    stream = sys.stderr if os.environ.get("MPI_FAKE_VERSION_STREAM") == "stderr" else sys.stdout
+    print(banner, file=stream)
     sys.exit(0)
 has_flag = "--oversubscribe" in args
-if has_flag != (kind in ("openmpi", "openrte")):
+if has_flag != (kind in ("openmpi", "openrte", "prrte")):
     print("unsupported or missing launcher option", file=sys.stderr)
     sys.exit(255)
 if has_flag:
@@ -66,11 +72,12 @@ class MPILaunchTests(unittest.TestCase):
     def tearDown(self):
         self.temp.cleanup()
 
-    def environment(self, kind='openmpi', status=0, copies=1):
+    def environment(self, kind='openmpi', status=0, copies=1, version_stream='stdout'):
         env = os.environ.copy()
         env.pop('MPIEXEC_FLAGS', None)
         env.update(MPIEXEC=str(self.launcher), MPI_FAKE_KIND=kind,
                    MPI_FAKE_EXIT=str(status), MPI_FAKE_COPIES=str(copies),
+                   MPI_FAKE_VERSION_STREAM=version_stream,
                    MPI_FAKE_RECORD=str(self.record), N='1024', REPS='1')
         return env
 
@@ -87,6 +94,25 @@ class MPILaunchTests(unittest.TestCase):
         run = self.check(kind='openrte')
         self.assertEqual(run.returncode,0,run.stdout+run.stderr)
         self.assertIn('PASS mpi',run.stdout)
+
+    def test_prrte_alias_uses_oversubscribe(self):
+        run = self.check(kind='prrte')
+        self.assertEqual(run.returncode,0,run.stdout+run.stderr)
+        self.assertIn('PASS mpi',run.stdout)
+
+    def test_stderr_version_banner_is_detected(self):
+        run = self.check(kind='prrte',version_stream='stderr')
+        self.assertEqual(run.returncode,0,run.stdout+run.stderr)
+        self.assertIn('PASS mpi',run.stdout)
+
+    def test_python_launcher_detects_all_runtime_banners(self):
+        for kind in ['openmpi','openrte','prrte','mpich']:
+            for stream in ['stdout','stderr']:
+                with self.subTest(kind=kind,stream=stream):
+                    with patch.dict(os.environ,self.environment(kind=kind,version_stream=stream),clear=True):
+                        command = mpi_launcher()
+                    self.assertEqual(command,[str(self.launcher)] +
+                                     ([] if kind == 'mpich' else ['--oversubscribe']))
 
     def test_mpich_check_omits_openmpi_option(self):
         run = self.check(kind='mpich')
@@ -107,11 +133,12 @@ class MPILaunchTests(unittest.TestCase):
         self.assertNotIn('PASS mpi',run.stdout)
 
     def test_benchmark_launches_both_runtime_families(self):
-        for kind in ['openmpi','openrte','mpich']:
-            with self.subTest(kind=kind):
+        for kind, stream in [('openmpi','stdout'),('openrte','stdout'),
+                             ('prrte','stdout'),('prrte','stderr'),('mpich','stdout')]:
+            with self.subTest(kind=kind,stream=stream):
                 self.record.write_text('')
                 run = subprocess.run(['bash','bench/run_benchmarks.sh'],
-                                     env=self.environment(kind=kind),cwd=self.work,
+                                     env=self.environment(kind=kind,version_stream=stream),cwd=self.work,
                                      text=True,capture_output=True,timeout=20)
                 self.assertEqual(run.returncode,0,run.stdout+run.stderr)
                 calls = [json.loads(line) for line in self.record.read_text().splitlines()]

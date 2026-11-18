@@ -31,7 +31,7 @@ Program wall time includes host/device allocation, initialization, transfers, up
 
 ## Correctness and interpretation
 
-Both variants passed all six GPU test groups, including 186 complete-field cases and 48 exact serial-checksum comparisons per variant, plus input, timing and profiling checks. Compute Sanitizer memcheck and synccheck each reported zero errors for the tiled n=1023, block=256 case. These sanitizer results cover that tested case. The supplied source hashes in the measurement metadata match the local source files.
+Both variants passed all six GPU test groups, including 186 complete-field cases and 48 exact serial-checksum comparisons per variant, plus input, timing and profiling checks. Compute Sanitizer memcheck and synccheck each reported zero errors for the tiled n=1023, block=256 case. These sanitizer results cover that tested case. The measurement source hashes were verified at import and identify the experiment sources in commit d1f3c66, before subsequent CI edits.
 
 Tiling did not improve the median at any of the six tested block sizes. Extra cooperative loading, indexing and block synchronization are plausible costs, but this experiment did not profile cache hits, occupancy or memory bandwidth and does not isolate the cause. Global blocks of 128, 256 and 512 threads produced close wall-time medians with overlapping observed ranges; 256 is the best observed median, not a proven universal optimum. The fastest global device-event median used 64 threads, showing that the best device interval need not produce the best whole-program time.
 

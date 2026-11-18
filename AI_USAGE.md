@@ -7,7 +7,7 @@
 | 2026-11-15 | ChatGPT/Codex | MPI heat-diffusion baseline. | Row distribution, halo exchange and baseline tests. |
 | 2026-11-16 | ChatGPT/Codex | MPI validation and build compatibility. | MPI tests and launcher/CI fixes. |
 | 2026-11-17 | ChatGPT/Codex | CUDA heat-diffusion implementation. | Shared stencil, CUDA implementation and GPU reference tests. |
-| 2026-11-18 | ChatGPT/Codex | CUDA performance experiment. | Collector, CUDA variant, testing and result analysis. |
+| 2026-11-18 | ChatGPT/Codex | CUDA experiments and MPI compatibility. | GPU measurements, validation and MPI launcher fixes. |
 
 ## Reflection
 

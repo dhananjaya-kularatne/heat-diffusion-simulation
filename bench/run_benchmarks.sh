@@ -32,7 +32,7 @@ if [ -x $B/mpi ]; then
   mpi_flags=()
   if [ "${MPIEXEC_FLAGS+x}" = x ]; then
     read -r -a mpi_flags <<< "$MPIEXEC_FLAGS"
-  elif "$MPIEXEC" --version 2>&1 | grep -qiE 'Open MPI|OpenRTE'; then
+  elif "$MPIEXEC" --version 2>&1 | grep -qiE 'Open MPI|OpenRTE|PRRTE'; then
     mpi_flags=(--oversubscribe)
   fi
   echo "-- mpi (processes 1 2 4 8 16)"

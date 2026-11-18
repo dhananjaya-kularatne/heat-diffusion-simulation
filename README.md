@@ -94,16 +94,16 @@ All four MPI integration test groups passed: exact serial-checksum agreement at 
 
 ## MPI runtime selection
 
-CI installs Open MPI and explicitly matches its compiler and launcher. This avoids the Ubuntu 24.04 MPICH package configuration issue documented in [MPICH issue 7064](https://github.com/pmodels/mpich/issues/7064).
+CI pins Ubuntu 24.04, installs Open MPI and explicitly matches its compiler and launcher. This avoids the Ubuntu 24.04 MPICH package configuration issue documented in [MPICH issue 7064](https://github.com/pmodels/mpich/issues/7064) and keeps the runner OS stable during [GitHub's migration of ubuntu-latest to Ubuntu 26.04](https://github.blog/changelog/2026-09-17-ubuntu-26-generally-available-and-latest-migration/).
 
 ```bash
 make mpi MPICC=mpicc.openmpi
-make check N=200000 MPIEXEC=mpirun.openmpi
+make check N=200000 MPIEXEC=mpirun.openmpi MPIEXEC_FLAGS=--oversubscribe
 ```
 
-MPIEXEC selects the launcher in both make check and the benchmark script. The --oversubscribe option is added only for Open MPI/OpenRTE version strings. MPIEXEC_FLAGS can override automatic flags; MPICC and MPIEXEC must refer to compatible installations. MPI launcher errors are displayed, nonzero exits fail the check, and multiple result lines are rejected. Benchmark runs stop on MPI failure. Shell scripts and the Makefile retain LF endings through .gitattributes.
+MPIEXEC selects the launcher in both make check and the benchmark script. Automatic flags recognize Open MPI, OpenRTE and PRRTE banners on either stdout or stderr. MPIEXEC_FLAGS can override automatic flags; CI explicitly supplies --oversubscribe because four MPI ranks can exceed the runner's available slots. MPICC and MPIEXEC must refer to compatible installations. The checker prints the launcher and flags, displays launch errors, rejects nonzero exits and rejects multiple result lines. Benchmark runs stop on MPI failure. Shell scripts and the Makefile retain LF endings through .gitattributes.
 
-Seven orchestration regression tests passed using simulated Open MPI/OpenRTE and MPICH frontends; actual runtime verification used Open MPI 4.1.6. A temporary smoke sweep produced the expected 11 CPU timing records without changing repository benchmark data. These are build/run checks, not the final performance evaluation. The updated GitHub workflow has not yet run remotely.
+Ten orchestration regression tests passed using simulated Open MPI/OpenRTE/PRRTE and MPICH frontends; actual runtime verification used Open MPI 4.1.6. A deliberately one-slot host allocation reproduced the insufficient-slot failure without oversubscription, then passed the real n=200000 checker with both automatic and explicit flags. All 155 MPI full-field cases also passed through mpirun.openmpi. An earlier temporary smoke sweep produced the expected 11 CPU timing records without changing repository benchmark data. These are build/run checks, not the final performance evaluation. The latest workflow changes await a GitHub run; actual PRRTE execution was not available locally.
 
 ## CUDA implementation
 

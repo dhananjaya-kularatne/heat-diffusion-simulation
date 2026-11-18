@@ -101,3 +101,13 @@
 **Data:** Preserved all 65 measured rows and source metadata from the Colab experiment at n=4000000 and 100 steps. One warm-up per configuration was excluded, with five shuffled measured repetitions for serial and each of 12 GPU configurations. Every run matched checksum 196610760.913513. The host exposed two logical Xeon CPUs; no WSL samples enter this GPU comparison.
 
 **Result:** The same-machine serial median was 0.698382 s. The best observed global-memory wall median was 0.070592 s at 256 threads (9.89x serial), while the best tiled median was 0.074336 s at 64 threads (9.39x serial). The best tiled median was 5.30% slower, so the global default is retained. Close block configurations have overlapping ranges; five repetitions in one session do not establish a universal optimum or a specific hardware bottleneck. Added a reproducible two-panel timing figure with observed min/max whiskers and a technical experiment note. Final CPU sweeps and combined submission figures remain outstanding.
+
+### CI allocation failure and PRRTE detection
+
+**Failure:** The shared GitHub log reported prte-rmaps-base:alloc-error, whose upstream help text identifies insufficient process slots. Missing runtime help files concealed the explanation. The launcher detector recognized Open MPI/OpenRTE but omitted PRRTE, and the Makefile discarded stderr during version detection. New regression cases reproduced missing oversubscription flags before the fix. The full runner version banner was not included in the shared log.
+
+**Fix:** Recognize PRRTE and both version-output streams in the Makefile, benchmark script and Python launcher helper. Pin CI to Ubuntu 24.04 instead of the migrating ubuntu-latest label, explicitly supply --oversubscribe for the known Open MPI check, run launcher regression tests in CI, and print launcher flags and OS/CPU diagnostics.
+
+**Verification:** All ten launcher regression groups passed. With real Open MPI 4.1.6, a one-slot host allocation rejected four ranks without oversubscription, then passed the n=200000 OpenMP/MPI checker using both automatic and explicit flags. All 155 MPI full-field cases passed at 1, 2, 4, 8 and 16 processes. Checks used temporary timing files. The patched GitHub workflow has not yet executed, and PRRTE itself was simulated rather than installed locally.
+
+**References:** https://github.com/openpmix/prrte/blob/master/src/mca/rmaps/base/help-prte-rmaps-base.txt and https://github.blog/changelog/2026-09-17-ubuntu-26-generally-available-and-latest-migration/.

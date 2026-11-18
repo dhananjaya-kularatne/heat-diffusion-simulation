@@ -10,7 +10,7 @@ on:
 
 jobs:
   check:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
 
@@ -18,6 +18,8 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq build-essential openmpi-bin libopenmpi-dev
+          cat /etc/os-release
+          nproc
           mpicc.openmpi --showme:version
           mpirun.openmpi --version
 
@@ -60,8 +62,11 @@ jobs:
           make openmp
           make mpi MPICC=mpicc.openmpi
 
+      - name: MPI launcher regression checks
+        run: python3 tests/test_mpi_launch.py
+
       - name: Correctness against serial baseline
-        run: make check N=200000 MPIEXEC=mpirun.openmpi
+        run: make check N=200000 MPIEXEC=mpirun.openmpi MPIEXEC_FLAGS=--oversubscribe
 
       - name: CUDA compiles (syntax only, no GPU on the runner)
         continue-on-error: true
