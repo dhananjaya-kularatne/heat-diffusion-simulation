@@ -85,6 +85,9 @@ def run_sample(binary, variant, block, n, repeat, work, expected, timeout, profi
     bx, by = (0, 0) if variant == "serial" else (32, block // 32)
     if variant != "serial" and f"block={block} ({bx}x{by})" not in run.stderr:
         raise RuntimeError(f"{variant} did not confirm the requested block geometry")
+    kind = re.search(r"\bkernel=(global|tiled)\b", run.stderr)
+    if (kind and kind.group(1) != variant) or (variant == "tiled" and not kind):
+        raise RuntimeError(f"{variant} executable did not confirm the requested kernel")
     row = dict(zip(FIELDS, [variant, block, bx, by,
                (cols + bx - 1) // bx if bx else 0,
                (rows + by - 1) // by if by else 0,
@@ -133,8 +136,11 @@ def main(argv=None):
             ["nvidia-smi", "--query-gpu=name,uuid,driver_version,memory.total", "--format=csv,noheader"]]],
         "binary_sha256": {v: file_hash(p) for v, p in binaries.items()},
         "source_sha256": {str(p.relative_to(ROOT)): file_hash(p) for p in
-                          [ROOT / "src/heat.h", ROOT / "src/cuda/main.cu", ROOT / "Makefile"]},
-        "wall_scope": "program wall time, including allocation, initialization, transfers, updates, checksum and cleanup; excludes CUDA context startup",
+                          [ROOT / "src/common.h", ROOT / "src/heat.h", ROOT / "src/serial/main.c",
+                           ROOT / "src/cuda/main.cu", ROOT / "Makefile", Path(__file__).resolve()]},
+        "build_environment": {key: os.environ.get(key) for key in
+                              ["CC", "CFLAGS", "NVCC", "NVCCFLAGS", "CUDA_ARCH"]},
+        "wall_scope": "program wall time, including allocation, initialization, transfers, updates, checksum and cleanup; excludes CUDA context startup; profiling adds event setup/record/destroy overhead",
         "event_scope": "optional default-stream event interval around 100 kernel launches, including any launch gaps; excludes transfers",
         "runs": [],
     }

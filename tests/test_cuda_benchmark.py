@@ -25,7 +25,10 @@ if mode == 'duplicate':
 if serial:
     print(f'serial n={n} time=0.040000 s', file=sys.stderr)
 else:
-    print(f'cuda n={n} block={block} (32x{block//32}) time=0.010000 s', file=sys.stderr)
+    kind = Path(sys.argv[0]).name
+    if mode == 'wrong_kernel':
+        kind = 'global'
+    print(f'cuda n={n} block={block} (32x{block//32}) kernel={kind} time=0.010000 s', file=sys.stderr)
     if mode != 'no_profile':
         print('cuda_profile kernel_seconds=0.004000000', file=sys.stderr)
     assert os.environ.get('HEAT_CUDA_PROFILE') == '1'
@@ -110,6 +113,12 @@ class CUDABenchmarkTests(unittest.TestCase):
         self.assertNotEqual(run.returncode, 0)
         self.assertIn("output exists", run.stderr)
         self.assertEqual(self.output.read_text(), "existing results\n")
+
+    def test_wrong_kernel_cannot_be_mislabeled_as_tiled(self):
+        run = self.run_collector("wrong_kernel")
+        self.assertNotEqual(run.returncode, 0)
+        self.assertIn("requested kernel", run.stderr)
+        self.assertFalse(self.output.exists())
 
 
 if __name__ == "__main__":

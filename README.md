@@ -123,7 +123,18 @@ Two device buffers retain the fixed physical boundaries. Each kernel reads the c
 
 Reported wall time includes host allocation and initialization, device allocation, transfers in both directions, boundary initialization, all 100 updates, synchronization, checksum accumulation and cleanup. Initial device/context startup is excluded. No kernel-only timing or speedup is claimed from the correctness runs.
 
-All five CUDA test groups passed on Colab. Full-field checks covered 186 cases across six block sizes (32, 64, 128, 256, 512 and 1024), six shapes, zero/odd/even steps, partial blocks, nonzero fixed boundaries and a hand-calculated cell. Another 48 runs matched serial checksums exactly for eight input sizes through n=1000000. Tests also check default arguments, 18 invalid inputs and one finite timing record. All four serial reference test groups passed again on Colab. The tests use temporary directories and require nvcc plus an NVIDIA GPU.
+Both CUDA variants passed all six test groups on Colab. Per variant, full-field checks covered 186 cases across six block sizes (32, 64, 128, 256, 512 and 1024), six shapes, zero/odd/even steps, partial blocks, nonzero fixed boundaries and a hand-calculated cell. Another 48 runs per variant matched serial checksums exactly for eight input sizes through n=1000000. Tests also check default arguments, 18 invalid inputs, one finite timing record and optional profiling without changing the answer. All four serial reference test groups previously passed on Colab. The tests use temporary directories and require nvcc plus an NVIDIA GPU.
+
+The optional shared-memory version builds separately, retaining global memory as the default:
+
+```bash
+make cuda-tiled CUDA_ARCH=sm_75
+CUDA_KERNEL=tiled CUDA_ARCH=sm_75 python3 tests/test_cuda.py
+```
+
+Each block cooperatively loads a tile and its one-cell halo into dynamic shared memory, then every thread reaches a block barrier before valid interior threads update their cells. Threads outside a partial edge participate in loading and synchronization. The tile uses (block-width+2) x (block-height+2) doubles. On Colab, Compute Sanitizer memcheck and synccheck both reported zero errors for the tiled n=1023, block=256 case. Experimental direct runs use the distinct cuda_tiled timing-row tag.
+
+Setting HEAT_CUDA_PROFILE=1 adds a stderr device-event interval around the 100 kernel launches, including launch gaps. Transfers are outside that interval. Event setup, recording and destruction add overhead to the profiled program wall time. Profiling is off by default; checksum stdout and the normal CUDA timing schema remain unchanged.
 
 ### CUDA experiment runner
 
@@ -132,9 +143,9 @@ python3 bench/benchmark_cuda.py --n 4000000 --reps 5
 python3 tests/test_cuda_benchmark.py
 ```
 
-The experiment runner measures a same-machine serial baseline and six CUDA block sizes. It checks every run against the serial checksum, excludes one warm-up per configuration, shuffles measured configurations with a recorded seed, and retains five repetitions by default. An optional --tiled-binary path adds a second GPU implementation. Optional CUDA event measurements are retained separately from transfer-inclusive program wall time; --require-profile rejects missing event measurements.
+The experiment runner measures a same-machine serial baseline and six CUDA block sizes. It checks every run against the serial checksum, excludes one warm-up per configuration, shuffles measured configurations with a recorded seed, and retains five repetitions by default. An optional --tiled-binary build/cuda_tiled adds the shared-memory implementation; the runner checks the executable's reported kernel identity. Optional CUDA event measurements are retained separately from transfer-inclusive program wall time; --require-profile rejects missing event measurements.
 
-Raw trials go to results/cuda_experiment.csv with hardware, compiler, source/binary hashes and execution logs in the adjacent metadata JSON. Existing output paths are rejected. Program-written timing rows stay in a temporary directory, so this experiment does not overwrite the course results/timings.csv. The six collector regression tests use fake executables and verify orchestration and failure handling, not GPU correctness or performance.
+Raw trials go to results/cuda_experiment.csv with hardware, compiler, source/binary hashes and execution logs in the adjacent metadata JSON. Existing output paths are rejected. Program-written timing rows stay in a temporary directory, so this experiment does not overwrite the course results/timings.csv. The seven collector regression tests use fake executables and verify orchestration and failure handling, not GPU correctness or performance.
 
 ## Performance evaluation
 

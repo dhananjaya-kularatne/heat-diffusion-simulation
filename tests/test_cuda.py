@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import shlex
 import shutil
+import re
 import subprocess
 import tempfile
 import unittest
@@ -77,6 +78,11 @@ class CUDAHeatTests(unittest.TestCase):
         arch = os.environ.get("CUDA_ARCH", "native")
         flags = ["-std=c++14", "-O2", "--fmad=false", f"-arch={arch}",
                  "-Xcompiler=-Wall,-Wextra,-Werror"]
+        cls.variant = os.environ.get("CUDA_KERNEL", "global")
+        if cls.variant not in ("global", "tiled"):
+            raise ValueError("CUDA_KERNEL must be global or tiled")
+        if cls.variant == "tiled":
+            flags.append("-DHEAT_CUDA_TILED=1")
         source = ROOT / "src" / "cuda" / "main.cu"
         subprocess.run(compiler + flags + [str(source), "-o", str(cls.cli)], check=True)
         wrapper = cls.work / "field_runner.cu"
@@ -175,11 +181,29 @@ class CUDAHeatTests(unittest.TestCase):
             with (work / "results" / "timings.csv").open(newline="") as stream:
                 rows = list(csv.reader(stream))
             self.assertEqual(len(rows), 1)
-            self.assertEqual(rows[0][:3], ["cuda", "128", "1024"])
+            tag = "cuda_tiled" if self.variant == "tiled" else "cuda"
+            self.assertEqual(rows[0][:3], [tag, "128", "1024"])
             self.assertEqual(len(rows[0]), 4)
             seconds = float(rows[0][3])
             self.assertTrue(math.isfinite(seconds))
             self.assertGreaterEqual(seconds, 0.0)
+
+    def test_device_profile_preserves_answer(self):
+        plain = self.run_cli(["1024", "128"])
+        env = os.environ.copy()
+        env["HEAT_CUDA_PROFILE"] = "1"
+        run = subprocess.run([str(self.cli), "1024", "128"], text=True,
+                             capture_output=True, cwd=self.work, env=env, timeout=60)
+        self.assertEqual(plain.returncode, 0, plain.stderr)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertEqual(run.stdout, plain.stdout)
+        self.assertIn(f"kernel={self.variant}", run.stderr)
+        event = re.search(r"^cuda_profile kernel_seconds=([0-9.eE+-]+)$",
+                          run.stderr, re.MULTILINE)
+        self.assertIsNotNone(event, run.stderr)
+        seconds = float(event.group(1))
+        self.assertTrue(math.isfinite(seconds))
+        self.assertGreater(seconds, 0.0)
 
 
 if __name__ == "__main__":

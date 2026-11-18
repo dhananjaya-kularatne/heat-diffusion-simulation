@@ -15,7 +15,7 @@ OMPFLAG ?= -fopenmp
 N       ?= 1000000
 BUILD   := build
 
-.PHONY: all serial openmp mpi cuda check clean dirs
+.PHONY: all serial openmp mpi cuda cuda-tiled check clean dirs
 
 all: dirs
 	@$(MAKE) serial
@@ -37,6 +37,10 @@ mpi: dirs
 
 cuda: dirs
 	$(NVCC) $(NVCCFLAGS) --fmad=false -arch=$(CUDA_ARCH) src/cuda/main.cu -o $(BUILD)/cuda
+
+# Experimental variant; the default CUDA target remains the global baseline.
+cuda-tiled: dirs
+	$(NVCC) $(NVCCFLAGS) --fmad=false -arch=$(CUDA_ARCH) -DHEAT_CUDA_TILED=1 src/cuda/main.cu -o $(BUILD)/cuda_tiled
 
 # Every implementation must reproduce the serial checksum.
 check: dirs
