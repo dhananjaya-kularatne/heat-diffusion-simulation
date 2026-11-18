@@ -125,6 +125,17 @@ Reported wall time includes host allocation and initialization, device allocatio
 
 All five CUDA test groups passed on Colab. Full-field checks covered 186 cases across six block sizes (32, 64, 128, 256, 512 and 1024), six shapes, zero/odd/even steps, partial blocks, nonzero fixed boundaries and a hand-calculated cell. Another 48 runs matched serial checksums exactly for eight input sizes through n=1000000. Tests also check default arguments, 18 invalid inputs and one finite timing record. All four serial reference test groups passed again on Colab. The tests use temporary directories and require nvcc plus an NVIDIA GPU.
 
+### CUDA experiment runner
+
+```bash
+python3 bench/benchmark_cuda.py --n 4000000 --reps 5
+python3 tests/test_cuda_benchmark.py
+```
+
+The experiment runner measures a same-machine serial baseline and six CUDA block sizes. It checks every run against the serial checksum, excludes one warm-up per configuration, shuffles measured configurations with a recorded seed, and retains five repetitions by default. An optional --tiled-binary path adds a second GPU implementation. Optional CUDA event measurements are retained separately from transfer-inclusive program wall time; --require-profile rejects missing event measurements.
+
+Raw trials go to results/cuda_experiment.csv with hardware, compiler, source/binary hashes and execution logs in the adjacent metadata JSON. Existing output paths are rejected. Program-written timing rows stay in a temporary directory, so this experiment does not overwrite the course results/timings.csv. The six collector regression tests use fake executables and verify orchestration and failure handling, not GPU correctness or performance.
+
 ## Performance evaluation
 
 ```bash

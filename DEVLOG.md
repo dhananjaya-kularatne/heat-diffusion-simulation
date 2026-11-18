@@ -81,3 +81,11 @@
 **GPU verification:** The student ran the source package on Colab and supplied the output. Both make serial and make cuda CUDA_ARCH=sm_75 built successfully. All four serial and five CUDA test groups passed. CUDA full-field validation covered 186 cases across six block sizes, including a hand calculation, zero/odd/even steps, narrow/rectangular grids, partial blocks and nonzero fixed boundaries. All 48 checksum comparisons matched serial exactly through n=1000000; defaults, 18 invalid inputs and a single finite timing record also passed. make check N=200000 reported PASS cuda with reference 9589310.345386; OpenMP and MPI were skipped in that Colab package because they were not built there.
 
 **Remaining work:** Full performance measurements, GPU optimization experiments and a combined four-implementation check in one environment remain outstanding. The laptop and Colab results must be distinguished in the final report.
+
+## 2026-11-18 - CUDA performance experiment
+
+### Reproducible measurement collector
+
+**Change:** Added a separate CUDA experiment collector with a same-machine serial baseline, checksum validation for every run, excluded warm-ups, shuffled repetitions, hardware/compiler metadata, source/binary hashes and raw execution logs. Optional device-event times remain separate from program wall time. Failed programs, mismatched/multiple checksum lines and invalid timing values cannot become accepted samples. Existing outputs and the course timing CSV are preserved.
+
+**Verification:** All six collector regression test groups passed under WSL using fake executables, covering sample counts, metadata, warm-up exclusion, checksum/exit failures, missing required device timing and preservation of existing files. These tests do not establish actual GPU performance. The student confirmed a Colab Tesla T4 with driver 580.82.07 and nvcc 13.0.88 for the upcoming experiment.
