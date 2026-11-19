@@ -111,3 +111,15 @@
 **Verification:** All ten launcher regression groups passed. With real Open MPI 4.1.6, a one-slot host allocation rejected four ranks without oversubscription, then passed the n=200000 OpenMP/MPI checker using both automatic and explicit flags. All 155 MPI full-field cases passed at 1, 2, 4, 8 and 16 processes. Checks used temporary timing files. The patched GitHub workflow has not yet executed, and PRRTE itself was simulated rather than installed locally.
 
 **References:** https://github.com/openpmix/prrte/blob/master/src/mca/rmaps/base/help-prte-rmaps-base.txt and https://github.blog/changelog/2026-09-17-ubuntu-26-generally-available-and-latest-migration/.
+
+**Remote outcome:** After the fix was pushed as 2f669fd, the student confirmed the corrected GitHub check passed.
+
+## 2026-11-19 - CPU performance measurements
+
+### Validated CPU measurement collector
+
+**Change:** Added a separate collector for serial and OpenMP/MPI counts 1, 2, 4, 8 and 16. It checks the requested actual team/rank count, exact serial-checksum agreement and one valid timing line before accepting a sample. Warm-ups are excluded; measured configurations are shuffled with a recorded seed. The existing course CSV is preserved. Source/binary hashes, runtime settings and host/WSL hardware are retained with raw execution logs.
+
+**Environment and protocol:** Windows reports Intel Core Ultra 5 125H with 14 physical cores and 18 logical processors. WSL exposes 18 logical processors but reports a virtual nine-core/two-thread topology. OpenMP and MPI affinity are disabled; Open MPI counts hardware threads as slots. The planned run uses n=4000000, 100 steps, one warm-up and five measured repetitions per configuration, with a separate WSL serial baseline.
+
+**Collector checks:** All seven regression test groups passed using fake executables. They verify exclusion of warm-ups, repetition counts, metadata, preservation of existing files, MPICH/Open MPI option handling, actual OpenMP and MPI counts, and rejection of bad checksums, duplicate output, nonzero exits and invalid timing. They do not establish CPU performance.

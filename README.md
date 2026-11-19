@@ -103,7 +103,7 @@ make check N=200000 MPIEXEC=mpirun.openmpi MPIEXEC_FLAGS=--oversubscribe
 
 MPIEXEC selects the launcher in both make check and the benchmark script. Automatic flags recognize Open MPI, OpenRTE and PRRTE banners on either stdout or stderr. MPIEXEC_FLAGS can override automatic flags; CI explicitly supplies --oversubscribe because four MPI ranks can exceed the runner's available slots. MPICC and MPIEXEC must refer to compatible installations. The checker prints the launcher and flags, displays launch errors, rejects nonzero exits and rejects multiple result lines. Benchmark runs stop on MPI failure. Shell scripts and the Makefile retain LF endings through .gitattributes.
 
-Ten orchestration regression tests passed using simulated Open MPI/OpenRTE/PRRTE and MPICH frontends; actual runtime verification used Open MPI 4.1.6. A deliberately one-slot host allocation reproduced the insufficient-slot failure without oversubscription, then passed the real n=200000 checker with both automatic and explicit flags. All 155 MPI full-field cases also passed through mpirun.openmpi. An earlier temporary smoke sweep produced the expected 11 CPU timing records without changing repository benchmark data. These are build/run checks, not the final performance evaluation. The latest workflow changes await a GitHub run; actual PRRTE execution was not available locally.
+Ten orchestration regression tests passed using simulated Open MPI/OpenRTE/PRRTE and MPICH frontends; actual runtime verification used Open MPI 4.1.6. A deliberately one-slot host allocation reproduced the insufficient-slot failure without oversubscription, then passed the real n=200000 checker with both automatic and explicit flags. All 155 MPI full-field cases also passed through mpirun.openmpi. An earlier temporary smoke sweep produced the expected 11 CPU timing records without changing repository benchmark data. These are build/run checks, not the final performance evaluation. The student confirmed the corrected GitHub check passed after commit 2f669fd; actual PRRTE execution was not available locally.
 
 ## CUDA implementation
 
@@ -154,6 +154,20 @@ Regenerate the experiment figure with matplotlib installed:
 ```bash
 python3 bench/plot_cuda_experiment.py results/cuda_experiment_20261118T173403Z.csv
 ```
+
+## CPU experiment runner
+
+```bash
+make serial openmp mpi MPICC=mpicc.openmpi
+MPIEXEC=mpirun.openmpi python3 bench/benchmark_cpu.py --n 4000000 --reps 5
+python3 tests/test_cpu_benchmark.py
+```
+
+The CPU collector measures serial and OpenMP/MPI configurations 1, 2, 4, 8 and 16 in the same environment. It excludes one warm-up per configuration and shuffles five measured repetitions by default. Every result must reproduce the serial checksum and report the requested actual thread/process count. Program failures, duplicate checksum output and nonpositive timings are rejected. Default settings yield 55 measured samples and 11 excluded warm-ups.
+
+OpenMP dynamic teams and forced affinity are disabled. Automatic Open MPI options use hardware threads as slots, disable binding and permit oversubscription; explicit MPIEXEC_FLAGS override these defaults. The metadata records the effective launcher, OpenMP settings, WSL affinity/topology, compiler versions, source/binary hashes and execution logs. A --host-metadata JSON can retain the Windows host hardware view alongside WSL's virtual topology.
+
+Results default to results/cpu_experiment.csv with an adjacent metadata JSON; --output chooses a dated path. Existing output files and results/timings.csv are preserved. CPU results must use their own serial baseline and remain distinct from the Colab GPU experiment. Seven regression test groups exercise the collector with fake executables; they do not measure real CPU performance.
 
 ## Performance evaluation
 
