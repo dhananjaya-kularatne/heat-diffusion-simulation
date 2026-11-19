@@ -9,7 +9,7 @@
 
 ## Project status
 
-The algorithm is approved, as confirmed by the student on 14 November 2026. The serial, OpenMP, MPI and CUDA solvers are implemented and tested. CPU checks used Ubuntu under WSL; CUDA checks used a Tesla T4 in Google Colab. The approval reply did not explicitly specify a benchmark size. The CUDA memory experiment is complete; full performance evaluation remains outstanding.
+The algorithm is approved, as confirmed by the student on 14 November 2026. The serial, OpenMP, MPI and CUDA solvers are implemented and tested. CPU checks used Ubuntu under WSL; CUDA checks used a Tesla T4 in Google Colab. The approval reply did not explicitly specify a benchmark size. CPU/GPU measurements and all four required figures are available. The final combined correctness audit, report and demonstration remain outstanding.
 
 ## Serial model
 
@@ -103,7 +103,7 @@ make check N=200000 MPIEXEC=mpirun.openmpi MPIEXEC_FLAGS=--oversubscribe
 
 MPIEXEC selects the launcher in both make check and the benchmark script. Automatic flags recognize Open MPI, OpenRTE and PRRTE banners on either stdout or stderr. MPIEXEC_FLAGS can override automatic flags; CI explicitly supplies --oversubscribe because four MPI ranks can exceed the runner's available slots. MPICC and MPIEXEC must refer to compatible installations. The checker prints the launcher and flags, displays launch errors, rejects nonzero exits and rejects multiple result lines. Benchmark runs stop on MPI failure. Shell scripts and the Makefile retain LF endings through .gitattributes.
 
-Ten orchestration regression tests passed using simulated Open MPI/OpenRTE/PRRTE and MPICH frontends; actual runtime verification used Open MPI 4.1.6. A deliberately one-slot host allocation reproduced the insufficient-slot failure without oversubscription, then passed the real n=200000 checker with both automatic and explicit flags. All 155 MPI full-field cases also passed through mpirun.openmpi. An earlier temporary smoke sweep produced the expected 11 CPU timing records without changing repository benchmark data. These are build/run checks, not the final performance evaluation. The student confirmed the corrected GitHub check passed after commit 2f669fd; actual PRRTE execution was not available locally.
+Twelve local orchestration regression groups passed using simulated Open MPI/OpenRTE/PRRTE and MPICH frontends, including the guards for captured datasets. Actual runtime verification used Open MPI 4.1.6. A deliberately one-slot host allocation reproduced the insufficient-slot failure without oversubscription, then passed the real n=200000 checker with both automatic and explicit flags. All 155 MPI full-field cases also passed through mpirun.openmpi. An earlier temporary smoke sweep produced the expected 11 CPU timing records without changing repository benchmark data. These are build/run checks, not the final performance evaluation. The student confirmed the corrected GitHub check passed after commit 2f669fd; actual PRRTE execution was not available locally.
 
 ## CUDA implementation
 
@@ -180,13 +180,19 @@ python3 bench/benchmark_omp_wait.py --output results/omp_wait_policy_new.csv
 ## Performance evaluation
 
 ```bash
-bash bench/run_benchmarks.sh
+CPU_CSV=results/cpu_experiment_20261119T174753Z.csv CUDA_CSV=results/cuda_experiment_20261118T173403Z.csv bash bench/run_benchmarks.sh
 python3 bench/plot_results.py
 ```
 
+Run these commands in Ubuntu/WSL. The benchmark entrypoint assembles the selected captured sources when CPU_CSV and CUDA_CSV are supplied. Without them, its original single-machine sweep remains available until assembled metadata exists; it then protects the captured course dataset rather than overwriting it. For new measurements, use the collectors with fresh output paths and explicitly reassemble the chosen sources.
+
+results/timings.csv contains 90 measured rows: 55 from the selected WSL CPU sweep and 35 from the Colab serial/global-memory CUDA sweep. The original impl, config, n and seconds columns are retained, followed by environment, repeat and checksum. Each environment keeps five serial measurements. The adjacent metadata records source hashes, selection and timing scopes, and the plotter checks the assembled CSV hash. Raw sweeps and the discarded optimization alternatives remain preserved in their own files.
+
+The figures are results/openmp_scaling.png, results/mpi_scaling.png, results/cuda_blocksize.png and results/comparison.png. Each contains time and speedup panels, using the corresponding environment's serial median. Observed min/max whiskers describe variation; they are not confidence intervals. The comparison separates WSL and Colab groups, since different hardware and GPU profiling overhead prevent treating cross-group time differences as a controlled comparison of programming models. CUDA speedup is not divided by threads per block to claim CPU-style efficiency.
+
 The proposed benchmark workload is n=4000000 interior cells (2000 x 2000), with 100 time steps, subject to coordinator confirmation. The supplied Makefile and benchmark script have different default sizes.
 
-The serial timing interval includes shape selection, allocation, initialization, stencil updates, checksum accumulation and deallocation. CUDA trial measurements and a memory-variant figure are available in the experiment note. The required OpenMP/MPI performance sweeps, combined four-implementation timing CSV and final comparison figures remain outstanding.
+The serial timing interval includes shape selection, allocation, initialization, stencil updates, checksum accumulation and deallocation. The CPU and CUDA experiment notes document the measured settings, speedup/efficiency, timing scopes and limitations. All required configuration sweeps and four figures are present. The final report, combined four-implementation correctness run and demonstration video remain outstanding.
 
 ## Submission files
 

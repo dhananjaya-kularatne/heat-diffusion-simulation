@@ -2,6 +2,20 @@
 # SE3082 Assignment 03 - benchmark sweep
 # Produces results/timings.csv. Interpreting it is your job, not this script's.
 set -u
+
+# Rebuild the course CSV from captured sources while preserving machine labels.
+if [ -n "${CPU_CSV:-}" ] || [ -n "${CUDA_CSV:-}" ]; then
+  if [ -z "${CPU_CSV:-}" ] || [ -z "${CUDA_CSV:-}" ]; then
+    echo "Set both CPU_CSV and CUDA_CSV to captured measurement files." >&2
+    exit 1
+  fi
+  exec python3 bench/assemble_results.py --cpu "$CPU_CSV" --cuda "$CUDA_CSV" --replace
+fi
+if [ -f results/timings.metadata.json ]; then
+  echo "Assembled results already exist; use CPU_CSV and CUDA_CSV to rebuild them." >&2
+  echo "For new measurements, run bench/benchmark_cpu.py with a fresh --output path." >&2
+  exit 1
+fi
 N="${N:-4000000}"
 REPS="${REPS:-3}"
 B=build

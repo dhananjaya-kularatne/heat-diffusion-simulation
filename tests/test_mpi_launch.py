@@ -74,7 +74,8 @@ class MPILaunchTests(unittest.TestCase):
 
     def environment(self, kind='openmpi', status=0, copies=1, version_stream='stdout'):
         env = os.environ.copy()
-        env.pop('MPIEXEC_FLAGS', None)
+        for key in ['MPIEXEC_FLAGS', 'CPU_CSV', 'CUDA_CSV']:
+            env.pop(key, None)
         env.update(MPIEXEC=str(self.launcher), MPI_FAKE_KIND=kind,
                    MPI_FAKE_EXIT=str(status), MPI_FAKE_COPIES=str(copies),
                    MPI_FAKE_VERSION_STREAM=version_stream,
@@ -152,6 +153,24 @@ class MPILaunchTests(unittest.TestCase):
         self.assertIn('MPI run failed',run.stderr)
         self.assertIn('simulated MPI launcher error',
                       (self.work/'results'/'bench.log').read_text())
+
+    def test_benchmark_preserves_assembled_results(self):
+        (self.work/'results').mkdir()
+        (self.work/'results'/'timings.csv').write_text('preserve captured measurements\n')
+        (self.work/'results'/'timings.metadata.json').write_text('{}')
+        run = subprocess.run(['bash','bench/run_benchmarks.sh'],env=self.environment(),
+                             cwd=self.work,text=True,capture_output=True,timeout=20)
+        self.assertNotEqual(run.returncode,0)
+        self.assertIn('Assembled results already exist',run.stderr)
+        self.assertEqual((self.work/'results'/'timings.csv').read_text(),'preserve captured measurements\n')
+
+    def test_assembly_requires_both_source_files(self):
+        env = self.environment()
+        env['CPU_CSV'] = 'cpu.csv'
+        run = subprocess.run(['bash','bench/run_benchmarks.sh'],env=env,
+                             cwd=self.work,text=True,capture_output=True,timeout=20)
+        self.assertNotEqual(run.returncode,0)
+        self.assertIn('both CPU_CSV and CUDA_CSV',run.stderr)
 
 
 if __name__ == '__main__':

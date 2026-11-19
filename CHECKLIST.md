@@ -8,17 +8,17 @@ Tick every box before 27 November 2026. The automated pre-screen checks the star
 - [x] * `make mpi` builds
 - [x] `make cuda` builds (verified on Colab Tesla T4)
 - [x] * `src/cuda/main.cu` is committed as a real source file, not only a notebook
-- [ ] No x86-only code: no `-march=native`, no `<immintrin.h>`, no AVX intrinsics
+- [x] No x86-only code: no `-march=native`, no `<immintrin.h>`, no AVX intrinsics
       (your code is compiled on an ARM64 machine)
 - [ ] * `make check` passes — all implementations match the serial checksum
-- [ ] No build artefacts committed (`build/` is gitignored)
+- [x] No build artefacts committed (`build/` is gitignored)
 
 ## Results
-- [ ] * `results/timings.csv` exists and has rows for all four implementations
-- [ ] OpenMP swept over 1, 2, 4, 8, 16 threads
-- [ ] MPI swept over 1, 2, 4, 8, 16 processes
+- [x] * `results/timings.csv` exists and has rows for all four implementations
+- [x] OpenMP swept over 1, 2, 4, 8, 16 threads
+- [x] MPI swept over 1, 2, 4, 8, 16 processes
 - [x] CUDA swept over at least 4 block sizes
-- [ ] * All four PNG graphs present in `results/`
+- [x] * All four PNG graphs present in `results/`
 
 ## Documents
 - [ ] * `STUDENT.md` complete, including the demo video link
