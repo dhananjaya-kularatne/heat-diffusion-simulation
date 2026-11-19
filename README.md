@@ -159,7 +159,7 @@ python3 bench/plot_cuda_experiment.py results/cuda_experiment_20261118T173403Z.c
 
 ```bash
 make serial openmp mpi MPICC=mpicc.openmpi
-MPIEXEC=mpirun.openmpi python3 bench/benchmark_cpu.py --n 4000000 --reps 5
+OMP_WAIT_POLICY=PASSIVE MPIEXEC=mpirun.openmpi python3 bench/benchmark_cpu.py --n 4000000 --reps 5
 python3 tests/test_cpu_benchmark.py
 ```
 
@@ -168,6 +168,14 @@ The CPU collector measures serial and OpenMP/MPI configurations 1, 2, 4, 8 and 1
 OpenMP dynamic teams and forced affinity are disabled. Automatic Open MPI options use hardware threads as slots, disable binding and permit oversubscription; explicit MPIEXEC_FLAGS override these defaults. The metadata records the effective launcher, OpenMP settings, WSL affinity/topology, compiler versions, source/binary hashes and execution logs. A --host-metadata JSON can retain the Windows host hardware view alongside WSL's virtual topology.
 
 Results default to results/cpu_experiment.csv with an adjacent metadata JSON; --output chooses a dated path. Existing output files and results/timings.csv are preserved. CPU results must use their own serial baseline and remain distinct from the Colab GPU experiment. Seven regression test groups exercise the collector with fake executables; they do not measure real CPU performance.
+
+The [19 November CPU experiment](docs/CPU_EXPERIMENT.md) retains both complete sweeps and the interleaved default/passive waiting study. At 16 threads, passive waiting reduced the study median from 1.931672 s to 0.262902 s. The selected complete sweep uses PASSIVE explicitly and has its own serial median of 0.714112 s. Its best observed OpenMP median is 0.257924 s at 8 threads (2.769x); MPI is 0.311135 s at 4 processes (2.295x). Close configurations have overlapping observed ranges. The study changes runtime settings, not the numerical solver.
+
+Reproduce the policy comparison with a new output path:
+
+```bash
+python3 bench/benchmark_omp_wait.py --output results/omp_wait_policy_new.csv
+```
 
 ## Performance evaluation
 

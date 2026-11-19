@@ -2,3 +2,9 @@
 Makefile text eol=lf
 results/cuda_experiment_*.csv -text whitespace=cr-at-eol
 results/cuda_experiment_*.metadata.json text eol=lf
+results/cpu_experiment_*.csv -text whitespace=cr-at-eol
+results/cpu_experiment_*.metadata.json text eol=lf
+results/omp_wait_policy_*.csv -text whitespace=cr-at-eol
+results/omp_wait_policy_*.metadata.json text eol=lf
+results/timings.csv text eol=lf
+results/timings.metadata.json text eol=lf

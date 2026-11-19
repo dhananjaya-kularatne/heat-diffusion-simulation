@@ -8,7 +8,7 @@
 | 2026-11-16 | ChatGPT/Codex | MPI validation and build compatibility. | MPI tests and launcher/CI fixes. |
 | 2026-11-17 | ChatGPT/Codex | CUDA heat-diffusion implementation. | Shared stencil, CUDA implementation and GPU reference tests. |
 | 2026-11-18 | ChatGPT/Codex | CUDA experiments and MPI compatibility. | GPU measurements, validation and MPI launcher fixes. |
-| 2026-11-19 | ChatGPT/Codex | CPU performance measurement. | CPU benchmark collector and tests. |
+| 2026-11-19 | ChatGPT/Codex | CPU performance evaluation. | CPU measurements, wait-policy study and graphs. |
 
 ## Reflection
 

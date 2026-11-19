@@ -123,3 +123,15 @@
 **Environment and protocol:** Windows reports Intel Core Ultra 5 125H with 14 physical cores and 18 logical processors. WSL exposes 18 logical processors but reports a virtual nine-core/two-thread topology. OpenMP and MPI affinity are disabled; Open MPI counts hardware threads as slots. The planned run uses n=4000000, 100 steps, one warm-up and five measured repetitions per configuration, with a separate WSL serial baseline.
 
 **Collector checks:** All seven regression test groups passed using fake executables. They verify exclusion of warm-ups, repetition counts, metadata, preservation of existing files, MPICH/Open MPI option handling, actual OpenMP and MPI counts, and rejection of bad checksums, duplicate output, nonzero exits and invalid timing. They do not establish CPU performance.
+
+### Waiting-policy investigation
+
+**Failure/observation:** The first complete sweep produced correct checksums but OpenMP at 16 threads had a 1.900625 s median, slower than its 0.773002 s serial baseline. Preserved the initial 55 samples and investigated the runtime wait policy instead of discarding slow runs.
+
+**Controlled comparison:** Interleaved five DEFAULT and PASSIVE repetitions at 4, 8 and 16 threads after one warm-up per configuration. GOMP_SPINCOUNT was unset; placement, workload and executable were unchanged. All 30 measured cases matched the reference. At 16 threads the median changed from 1.931672 s to 0.262902 s (7.347x); this demonstrates wait-policy sensitivity on this host, without isolating every scheduling/hardware cause. GCC documents the busy-wait behaviour at https://gcc.gnu.org/onlinedocs/gcc-13.3.0/libgomp.pdf.
+
+### Selected CPU sweep
+
+**Measurement:** Repeated the full 11-configuration sweep with OMP_WAIT_POLICY=PASSIVE, retaining all 55 new measured samples and 11 excluded warm-ups. Initial/selected binary hashes are identical. Every result matched checksum 196610760.913513. Source hashes and every timing/checksum were independently reconciled against the execution logs for all 140 measured CPU/policy samples. Both prechecks passed OpenMP/MPI at n=200000 and left the original smoke CSV unchanged.
+
+**Result:** Selected serial median 0.714112 s; best observed OpenMP median 0.257924 s at 8 threads (2.769x, 34.61% efficiency); MPI median 0.311135 s at 4 processes (2.295x, 57.38%). MPI 16 processes remains slower than serial; OpenMP 8/16 and MPI 4/8 have overlapping timing ranges. Hybrid/virtual topology, host load, waiting and communication/progress remain relevant limitations; no unique hardware bottleneck is claimed. The technical note retains both sweeps and the policy comparison.

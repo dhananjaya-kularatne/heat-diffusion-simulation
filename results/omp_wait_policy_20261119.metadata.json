@@ -1,0 +1,744 @@
+{
+  "started_utc": "2026-11-19T17:45:32.761358+00:00",
+  "n": 4000000,
+  "steps": 100,
+  "repetitions": 5,
+  "seed": 3082,
+  "warmups_per_configuration": 1,
+  "counts": [
+    4,
+    8,
+    16
+  ],
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+  ],
+  "runs": [
+    {
+      "phase": "warmup",
+      "repeat": 0,
+      "threads": 4,
+      "policy": "DEFAULT",
+      "command": [
+        "/mnt/c/se3082-a3-IT24103431/build/openmp",
+        "4000000"
+      ],
+      "stdout": "openmp checksum 196610760.913513\n",
+      "stderr": "openmp  n=4000000  threads=4  time=0.535037 s\n",
+      "omp_settings": {
+        "OMP_NUM_THREADS": "4",
+        "OMP_DYNAMIC": "FALSE",
+        "OMP_PROC_BIND": "FALSE",
+        "OMP_WAIT_POLICY": null,
+        "GOMP_SPINCOUNT": null
+      }
+    },
+    {
+      "phase": "warmup",
+      "repeat": 0,
+      "threads": 4,
+      "policy": "PASSIVE",
+      "command": [
+        "/mnt/c/se3082-a3-IT24103431/build/openmp",
+        "4000000"
+      ],
+      "stdout": "openmp checksum 196610760.913513\n",
+      "stderr": "openmp  n=4000000  threads=4  time=0.306468 s\n",
+      "omp_settings": {
+        "OMP_NUM_THREADS": "4",
+        "OMP_DYNAMIC": "FALSE",
+        "OMP_PROC_BIND": "FALSE",
+        "OMP_WAIT_POLICY": "PASSIVE",
+        "GOMP_SPINCOUNT": null
+      }
+    },
+    {
+      "phase": "warmup",
+      "repeat": 0,
+      "threads": 8,
+      "policy": "DEFAULT",
+      "command": [
+        "/mnt/c/se3082-a3-IT24103431/build/openmp",
+        "4000000"
+      ],
+      "stdout": "openmp checksum 196610760.913513\n",
+      "stderr": "openmp  n=4000000  threads=8  time=0.681596 s\n",
+      "omp_settings": {
+        "OMP_NUM_THREADS": "8",
+        "OMP_DYNAMIC": "FALSE",
+        "OMP_PROC_BIND": "FALSE",
+        "OMP_WAIT_POLICY": null,
+        "GOMP_SPINCOUNT": null
+      }
+    },
+    {
+      "phase": "warmup",
+      "repeat": 0,
+      "threads": 8,
+      "policy": "PASSIVE",
+      "command": [
+        "/mnt/c/se3082-a3-IT24103431/build/openmp",
+        "4000000"
+      ],
+      "stdout": "openmp checksum 196610760.913513\n",
+      "stderr": "openmp  n=4000000  threads=8  time=0.247173 s\n",
+      "omp_settings": {
+        "OMP_NUM_THREADS": "8",
+        "OMP_DYNAMIC": "FALSE",
+        "OMP_PROC_BIND": "FALSE",
+        "OMP_WAIT_POLICY": "PASSIVE",
+        "GOMP_SPINCOUNT": null
+      }
+    },
+    {
+      "phase": "warmup",
+      "repeat": 0,
+      "threads": 16,
+      "policy": "DEFAULT",
+      "command": [
+        "/mnt/c/se3082-a3-IT24103431/build/openmp",
+        "4000000"
+      ],
+      "stdout": "openmp checksum 196610760.913513\n",
+      "stderr": "openmp  n=4000000  threads=16  time=1.847787 s\n",
+      "omp_settings": {
+        "OMP_NUM_THREADS": "16",
+        "OMP_DYNAMIC": "FALSE",
+        "OMP_PROC_BIND": "FALSE",
+        "OMP_WAIT_POLICY": null,
+        "GOMP_SPINCOUNT": null
+      }
+    },
+    {
+      "phase": "warmup",
+      "repeat": 0,
+      "threads": 16,
+      "policy": "PASSIVE",
+      "command": [
+        "/mnt/c/se3082-a3-IT24103431/build/openmp",
+        "4000000"
+      ],
+      "stdout": "openmp checksum 196610760.913513\n",
+      "stderr": "openmp  n=4000000  threads=16  time=0.260032 s\n",
+      "omp_settings": {
+        "OMP_NUM_THREADS": "16",
+        "OMP_DYNAMIC": "FALSE",
+        "OMP_PROC_BIND": "FALSE",
+        "OMP_WAIT_POLICY": "PASSIVE",
+        "GOMP_SPINCOUNT": null
+      }
+    },
+    {
+      "phase": "measured",
+      "repeat": 1,
+      "threads": 4,
+      "policy": "PASSIVE",
+      "command": [
+        "/mnt/c/se3082-a3-IT24103431/build/openmp",
+        "4000000"
+      ],
+      "stdout": "openmp checksum 196610760.913513\n",
+      "stderr": "openmp  n=4000000  threads=4  time=0.356712 s\n",
+      "omp_settings": {
+        "OMP_NUM_THREADS": "4",
+        "OMP_DYNAMIC": "FALSE",
+        "OMP_PROC_BIND": "FALSE",
+        "OMP_WAIT_POLICY": "PASSIVE",
+        "GOMP_SPINCOUNT": null
+      }
+    },
+    {
+      "phase": "measured",
+      "repeat": 1,
+      "threads": 8,
+      "policy": "DEFAULT",
+      "command": [
+        "/mnt/c/se3082-a3-IT24103431/build/openmp",
+        "4000000"
+      ],
+      "stdout": "openmp checksum 196610760.913513\n",
+      "stderr": "openmp  n=4000000  threads=8  time=0.439252 s\n",
+      "omp_settings": {
+        "OMP_NUM_THREADS": "8",
+        "OMP_DYNAMIC": "FALSE",
+        "OMP_PROC_BIND": "FALSE",
+        "OMP_WAIT_POLICY": null,
+        "GOMP_SPINCOUNT": null
+      }
+    },
+    {
+      "phase": "measured",
+      "repeat": 1,
+      "threads": 8,
+      "policy": "PASSIVE",
+      "command": [
+        "/mnt/c/se3082-a3-IT24103431/build/openmp",
+        "4000000"
+      ],
+      "stdout": "openmp checksum 196610760.913513\n",
+      "stderr": "openmp  n=4000000  threads=8  time=0.278565 s\n",
+      "omp_settings": {
+        "OMP_NUM_THREADS": "8",
+        "OMP_DYNAMIC": "FALSE",
+        "OMP_PROC_BIND": "FALSE",
+        "OMP_WAIT_POLICY": "PASSIVE",
+        "GOMP_SPINCOUNT": null
+      }
+    },
+    {
+      "phase": "measured",
+      "repeat": 1,
+      "threads": 16,
+      "policy": "DEFAULT",
+      "command": [
+        "/mnt/c/se3082-a3-IT24103431/build/openmp",
+        "4000000"
+      ],
+      "stdout": "openmp checksum 196610760.913513\n",
+      "stderr": "openmp  n=4000000  threads=16  time=1.994030 s\n",
+      "omp_settings": {
+        "OMP_NUM_THREADS": "16",
+        "OMP_DYNAMIC": "FALSE",
+        "OMP_PROC_BIND": "FALSE",
+        "OMP_WAIT_POLICY": null,
+        "GOMP_SPINCOUNT": null
+      }
+    },
+    {
+      "phase": "measured",
+      "repeat": 1,
+      "threads": 4,
+      "policy": "DEFAULT",
+      "command": [
+        "/mnt/c/se3082-a3-IT24103431/build/openmp",
+        "4000000"
+      ],
+      "stdout": "openmp checksum 196610760.913513\n",
+      "stderr": "openmp  n=4000000  threads=4  time=0.302449 s\n",
+      "omp_settings": {
+        "OMP_NUM_THREADS": "4",
+        "OMP_DYNAMIC": "FALSE",
+        "OMP_PROC_BIND": "FALSE",
+        "OMP_WAIT_POLICY": null,
+        "GOMP_SPINCOUNT": null
+      }
+    },
+    {
+      "phase": "measured",
+      "repeat": 1,
+      "threads": 16,
+      "policy": "PASSIVE",
+      "command": [
+        "/mnt/c/se3082-a3-IT24103431/build/openmp",
+        "4000000"
+      ],
+      "stdout": "openmp checksum 196610760.913513\n",
+      "stderr": "openmp  n=4000000  threads=16  time=0.246064 s\n",
+      "omp_settings": {
+        "OMP_NUM_THREADS": "16",
+        "OMP_DYNAMIC": "FALSE",
+        "OMP_PROC_BIND": "FALSE",
+        "OMP_WAIT_POLICY": "PASSIVE",
+        "GOMP_SPINCOUNT": null
+      }
+    },
+    {
+      "phase": "measured",
+      "repeat": 2,
+      "threads": 8,
+      "policy": "PASSIVE",
+      "command": [
+        "/mnt/c/se3082-a3-IT24103431/build/openmp",
+        "4000000"
+      ],
+      "stdout": "openmp checksum 196610760.913513\n",
+      "stderr": "openmp  n=4000000  threads=8  time=0.247776 s\n",
+      "omp_settings": {
+        "OMP_NUM_THREADS": "8",
+        "OMP_DYNAMIC": "FALSE",
+        "OMP_PROC_BIND": "FALSE",
+        "OMP_WAIT_POLICY": "PASSIVE",
+        "GOMP_SPINCOUNT": null
+      }
+    },
+    {
+      "phase": "measured",
+      "repeat": 2,
+      "threads": 4,
+      "policy": "PASSIVE",
+      "command": [
+        "/mnt/c/se3082-a3-IT24103431/build/openmp",
+        "4000000"
+      ],
+      "stdout": "openmp checksum 196610760.913513\n",
+      "stderr": "openmp  n=4000000  threads=4  time=0.276068 s\n",
+      "omp_settings": {
+        "OMP_NUM_THREADS": "4",
+        "OMP_DYNAMIC": "FALSE",
+        "OMP_PROC_BIND": "FALSE",
+        "OMP_WAIT_POLICY": "PASSIVE",
+        "GOMP_SPINCOUNT": null
+      }
+    },
+    {
+      "phase": "measured",
+      "repeat": 2,
+      "threads": 16,
+      "policy": "DEFAULT",
+      "command": [
+        "/mnt/c/se3082-a3-IT24103431/build/openmp",
+        "4000000"
+      ],
+      "stdout": "openmp checksum 196610760.913513\n",
+      "stderr": "openmp  n=4000000  threads=16  time=1.931672 s\n",
+      "omp_settings": {
+        "OMP_NUM_THREADS": "16",
+        "OMP_DYNAMIC": "FALSE",
+        "OMP_PROC_BIND": "FALSE",
+        "OMP_WAIT_POLICY": null,
+        "GOMP_SPINCOUNT": null
+      }
+    },
+    {
+      "phase": "measured",
+      "repeat": 2,
+      "threads": 8,
+      "policy": "DEFAULT",
+      "command": [
+        "/mnt/c/se3082-a3-IT24103431/build/openmp",
+        "4000000"
+      ],
+      "stdout": "openmp checksum 196610760.913513\n",
+      "stderr": "openmp  n=4000000  threads=8  time=0.809817 s\n",
+      "omp_settings": {
+        "OMP_NUM_THREADS": "8",
+        "OMP_DYNAMIC": "FALSE",
+        "OMP_PROC_BIND": "FALSE",
+        "OMP_WAIT_POLICY": null,
+        "GOMP_SPINCOUNT": null
+      }
+    },
+    {
+      "phase": "measured",
+      "repeat": 2,
+      "threads": 16,
+      "policy": "PASSIVE",
+      "command": [
+        "/mnt/c/se3082-a3-IT24103431/build/openmp",
+        "4000000"
+      ],
+      "stdout": "openmp checksum 196610760.913513\n",
+      "stderr": "openmp  n=4000000  threads=16  time=0.267455 s\n",
+      "omp_settings": {
+        "OMP_NUM_THREADS": "16",
+        "OMP_DYNAMIC": "FALSE",
+        "OMP_PROC_BIND": "FALSE",
+        "OMP_WAIT_POLICY": "PASSIVE",
+        "GOMP_SPINCOUNT": null
+      }
+    },
+    {
+      "phase": "measured",
+      "repeat": 2,
+      "threads": 4,
+      "policy": "DEFAULT",
+      "command": [
+        "/mnt/c/se3082-a3-IT24103431/build/openmp",
+        "4000000"
+      ],
+      "stdout": "openmp checksum 196610760.913513\n",
+      "stderr": "openmp  n=4000000  threads=4  time=0.279418 s\n",
+      "omp_settings": {
+        "OMP_NUM_THREADS": "4",
+        "OMP_DYNAMIC": "FALSE",
+        "OMP_PROC_BIND": "FALSE",
+        "OMP_WAIT_POLICY": null,
+        "GOMP_SPINCOUNT": null
+      }
+    },
+    {
+      "phase": "measured",
+      "repeat": 3,
+      "threads": 8,
+      "policy": "DEFAULT",
+      "command": [
+        "/mnt/c/se3082-a3-IT24103431/build/openmp",
+        "4000000"
+      ],
+      "stdout": "openmp checksum 196610760.913513\n",
+      "stderr": "openmp  n=4000000  threads=8  time=0.329907 s\n",
+      "omp_settings": {
+        "OMP_NUM_THREADS": "8",
+        "OMP_DYNAMIC": "FALSE",
+        "OMP_PROC_BIND": "FALSE",
+        "OMP_WAIT_POLICY": null,
+        "GOMP_SPINCOUNT": null
+      }
+    },
+    {
+      "phase": "measured",
+      "repeat": 3,
+      "threads": 8,
+      "policy": "PASSIVE",
+      "command": [
+        "/mnt/c/se3082-a3-IT24103431/build/openmp",
+        "4000000"
+      ],
+      "stdout": "openmp checksum 196610760.913513\n",
+      "stderr": "openmp  n=4000000  threads=8  time=0.380155 s\n",
+      "omp_settings": {
+        "OMP_NUM_THREADS": "8",
+        "OMP_DYNAMIC": "FALSE",
+        "OMP_PROC_BIND": "FALSE",
+        "OMP_WAIT_POLICY": "PASSIVE",
+        "GOMP_SPINCOUNT": null
+      }
+    },
+    {
+      "phase": "measured",
+      "repeat": 3,
+      "threads": 16,
+      "policy": "PASSIVE",
+      "command": [
+        "/mnt/c/se3082-a3-IT24103431/build/openmp",
+        "4000000"
+      ],
+      "stdout": "openmp checksum 196610760.913513\n",
+      "stderr": "openmp  n=4000000  threads=16  time=0.391667 s\n",
+      "omp_settings": {
+        "OMP_NUM_THREADS": "16",
+        "OMP_DYNAMIC": "FALSE",
+        "OMP_PROC_BIND": "FALSE",
+        "OMP_WAIT_POLICY": "PASSIVE",
+        "GOMP_SPINCOUNT": null
+      }
+    },
+    {
+      "phase": "measured",
+      "repeat": 3,
+      "threads": 16,
+      "policy": "DEFAULT",
+      "command": [
+        "/mnt/c/se3082-a3-IT24103431/build/openmp",
+        "4000000"
+      ],
+      "stdout": "openmp checksum 196610760.913513\n",
+      "stderr": "openmp  n=4000000  threads=16  time=1.954328 s\n",
+      "omp_settings": {
+        "OMP_NUM_THREADS": "16",
+        "OMP_DYNAMIC": "FALSE",
+        "OMP_PROC_BIND": "FALSE",
+        "OMP_WAIT_POLICY": null,
+        "GOMP_SPINCOUNT": null
+      }
+    },
+    {
+      "phase": "measured",
+      "repeat": 3,
+      "threads": 4,
+      "policy": "PASSIVE",
+      "command": [
+        "/mnt/c/se3082-a3-IT24103431/build/openmp",
+        "4000000"
+      ],
+      "stdout": "openmp checksum 196610760.913513\n",
+      "stderr": "openmp  n=4000000  threads=4  time=0.282883 s\n",
+      "omp_settings": {
+        "OMP_NUM_THREADS": "4",
+        "OMP_DYNAMIC": "FALSE",
+        "OMP_PROC_BIND": "FALSE",
+        "OMP_WAIT_POLICY": "PASSIVE",
+        "GOMP_SPINCOUNT": null
+      }
+    },
+    {
+      "phase": "measured",
+      "repeat": 3,
+      "threads": 4,
+      "policy": "DEFAULT",
+      "command": [
+        "/mnt/c/se3082-a3-IT24103431/build/openmp",
+        "4000000"
+      ],
+      "stdout": "openmp checksum 196610760.913513\n",
+      "stderr": "openmp  n=4000000  threads=4  time=0.280547 s\n",
+      "omp_settings": {
+        "OMP_NUM_THREADS": "4",
+        "OMP_DYNAMIC": "FALSE",
+        "OMP_PROC_BIND": "FALSE",
+        "OMP_WAIT_POLICY": null,
+        "GOMP_SPINCOUNT": null
+      }
+    },
+    {
+      "phase": "measured",
+      "repeat": 4,
+      "threads": 8,
+      "policy": "DEFAULT",
+      "command": [
+        "/mnt/c/se3082-a3-IT24103431/build/openmp",
+        "4000000"
+      ],
+      "stdout": "openmp checksum 196610760.913513\n",
+      "stderr": "openmp  n=4000000  threads=8  time=0.209720 s\n",
+      "omp_settings": {
+        "OMP_NUM_THREADS": "8",
+        "OMP_DYNAMIC": "FALSE",
+        "OMP_PROC_BIND": "FALSE",
+        "OMP_WAIT_POLICY": null,
+        "GOMP_SPINCOUNT": null
+      }
+    },
+    {
+      "phase": "measured",
+      "repeat": 4,
+      "threads": 16,
+      "policy": "PASSIVE",
+      "command": [
+        "/mnt/c/se3082-a3-IT24103431/build/openmp",
+        "4000000"
+      ],
+      "stdout": "openmp checksum 196610760.913513\n",
+      "stderr": "openmp  n=4000000  threads=16  time=0.262902 s\n",
+      "omp_settings": {
+        "OMP_NUM_THREADS": "16",
+        "OMP_DYNAMIC": "FALSE",
+        "OMP_PROC_BIND": "FALSE",
+        "OMP_WAIT_POLICY": "PASSIVE",
+        "GOMP_SPINCOUNT": null
+      }
+    },
+    {
+      "phase": "measured",
+      "repeat": 4,
+      "threads": 4,
+      "policy": "DEFAULT",
+      "command": [
+        "/mnt/c/se3082-a3-IT24103431/build/openmp",
+        "4000000"
+      ],
+      "stdout": "openmp checksum 196610760.913513\n",
+      "stderr": "openmp  n=4000000  threads=4  time=0.259307 s\n",
+      "omp_settings": {
+        "OMP_NUM_THREADS": "4",
+        "OMP_DYNAMIC": "FALSE",
+        "OMP_PROC_BIND": "FALSE",
+        "OMP_WAIT_POLICY": null,
+        "GOMP_SPINCOUNT": null
+      }
+    },
+    {
+      "phase": "measured",
+      "repeat": 4,
+      "threads": 8,
+      "policy": "PASSIVE",
+      "command": [
+        "/mnt/c/se3082-a3-IT24103431/build/openmp",
+        "4000000"
+      ],
+      "stdout": "openmp checksum 196610760.913513\n",
+      "stderr": "openmp  n=4000000  threads=8  time=0.249150 s\n",
+      "omp_settings": {
+        "OMP_NUM_THREADS": "8",
+        "OMP_DYNAMIC": "FALSE",
+        "OMP_PROC_BIND": "FALSE",
+        "OMP_WAIT_POLICY": "PASSIVE",
+        "GOMP_SPINCOUNT": null
+      }
+    },
+    {
+      "phase": "measured",
+      "repeat": 4,
+      "threads": 16,
+      "policy": "DEFAULT",
+      "command": [
+        "/mnt/c/se3082-a3-IT24103431/build/openmp",
+        "4000000"
+      ],
+      "stdout": "openmp checksum 196610760.913513\n",
+      "stderr": "openmp  n=4000000  threads=16  time=1.338779 s\n",
+      "omp_settings": {
+        "OMP_NUM_THREADS": "16",
+        "OMP_DYNAMIC": "FALSE",
+        "OMP_PROC_BIND": "FALSE",
+        "OMP_WAIT_POLICY": null,
+        "GOMP_SPINCOUNT": null
+      }
+    },
+    {
+      "phase": "measured",
+      "repeat": 4,
+      "threads": 4,
+      "policy": "PASSIVE",
+      "command": [
+        "/mnt/c/se3082-a3-IT24103431/build/openmp",
+        "4000000"
+      ],
+      "stdout": "openmp checksum 196610760.913513\n",
+      "stderr": "openmp  n=4000000  threads=4  time=0.293091 s\n",
+      "omp_settings": {
+        "OMP_NUM_THREADS": "4",
+        "OMP_DYNAMIC": "FALSE",
+        "OMP_PROC_BIND": "FALSE",
+        "OMP_WAIT_POLICY": "PASSIVE",
+        "GOMP_SPINCOUNT": null
+      }
+    },
+    {
+      "phase": "measured",
+      "repeat": 5,
+      "threads": 16,
+      "policy": "PASSIVE",
+      "command": [
+        "/mnt/c/se3082-a3-IT24103431/build/openmp",
+        "4000000"
+      ],
+      "stdout": "openmp checksum 196610760.913513\n",
+      "stderr": "openmp  n=4000000  threads=16  time=0.234574 s\n",
+      "omp_settings": {
+        "OMP_NUM_THREADS": "16",
+        "OMP_DYNAMIC": "FALSE",
+        "OMP_PROC_BIND": "FALSE",
+        "OMP_WAIT_POLICY": "PASSIVE",
+        "GOMP_SPINCOUNT": null
+      }
+    },
+    {
+      "phase": "measured",
+      "repeat": 5,
+      "threads": 16,
+      "policy": "DEFAULT",
+      "command": [
+        "/mnt/c/se3082-a3-IT24103431/build/openmp",
+        "4000000"
+      ],
+      "stdout": "openmp checksum 196610760.913513\n",
+      "stderr": "openmp  n=4000000  threads=16  time=1.564995 s\n",
+      "omp_settings": {
+        "OMP_NUM_THREADS": "16",
+        "OMP_DYNAMIC": "FALSE",
+        "OMP_PROC_BIND": "FALSE",
+        "OMP_WAIT_POLICY": null,
+        "GOMP_SPINCOUNT": null
+      }
+    },
+    {
+      "phase": "measured",
+      "repeat": 5,
+      "threads": 4,
+      "policy": "DEFAULT",
+      "command": [
+        "/mnt/c/se3082-a3-IT24103431/build/openmp",
+        "4000000"
+      ],
+      "stdout": "openmp checksum 196610760.913513\n",
+      "stderr": "openmp  n=4000000  threads=4  time=0.285607 s\n",
+      "omp_settings": {
+        "OMP_NUM_THREADS": "4",
+        "OMP_DYNAMIC": "FALSE",
+        "OMP_PROC_BIND": "FALSE",
+        "OMP_WAIT_POLICY": null,
+        "GOMP_SPINCOUNT": null
+      }
+    },
+    {
+      "phase": "measured",
+      "repeat": 5,
+      "threads": 4,
+      "policy": "PASSIVE",
+      "command": [
+        "/mnt/c/se3082-a3-IT24103431/build/openmp",
+        "4000000"
+      ],
+      "stdout": "openmp checksum 196610760.913513\n",
+      "stderr": "openmp  n=4000000  threads=4  time=0.270277 s\n",
+      "omp_settings": {
+        "OMP_NUM_THREADS": "4",
+        "OMP_DYNAMIC": "FALSE",
+        "OMP_PROC_BIND": "FALSE",
+        "OMP_WAIT_POLICY": "PASSIVE",
+        "GOMP_SPINCOUNT": null
+      }
+    },
+    {
+      "phase": "measured",
+      "repeat": 5,
+      "threads": 8,
+      "policy": "DEFAULT",
+      "command": [
+        "/mnt/c/se3082-a3-IT24103431/build/openmp",
+        "4000000"
+      ],
+      "stdout": "openmp checksum 196610760.913513\n",
+      "stderr": "openmp  n=4000000  threads=8  time=0.194744 s\n",
+      "omp_settings": {
+        "OMP_NUM_THREADS": "8",
+        "OMP_DYNAMIC": "FALSE",
+        "OMP_PROC_BIND": "FALSE",
+        "OMP_WAIT_POLICY": null,
+        "GOMP_SPINCOUNT": null
+      }
+    },
+    {
+      "phase": "measured",
+      "repeat": 5,
+      "threads": 8,
+      "policy": "PASSIVE",
+      "command": [
+        "/mnt/c/se3082-a3-IT24103431/build/openmp",
+        "4000000"
+      ],
+      "stdout": "openmp checksum 196610760.913513\n",
+      "stderr": "openmp  n=4000000  threads=8  time=0.221142 s\n",
+      "omp_settings": {
+        "OMP_NUM_THREADS": "8",
+        "OMP_DYNAMIC": "FALSE",
+        "OMP_PROC_BIND": "FALSE",
+        "OMP_WAIT_POLICY": "PASSIVE",
+        "GOMP_SPINCOUNT": null
+      }
+    }
+  ],
+  "source_sha256": {
+    "src/openmp/main.c": "2414a17af88a7893c6b3a3bca42c7829d791dadf28ba916800ac4b1c2fa49a3d",
+    "src/heat.h": "e91451c0a9c878cba08c9256dd3bfe146ce00fc48310b86a933bda51b242e669",
+    "src/common.h": "d82ae2ca2efac581eb75d0ee4bbc5b7c3b6f74f8b92c8995b7a4c32a17fe6cc5",
+    "bench/benchmark_cpu.py": "e13aa94be829520d8abb162d17a792ae7f664d70e5824aceab8acd1c05035eef",
+    "bench/benchmark_omp_wait.py": "2bf7fb7b58ec90c11c6676abcd3bcacff124d25fa89c87cc2a747f5dbb5a428d"
+  },
+  "binary_sha256": "8e11e9775165d10b7a54aa33b1b1b22998a0b50b06464134e5b7d6a3300c06fd",
+  "protocol": "one serial reference; interleaved default/passive configurations; GOMP_SPINCOUNT unset; same unbound placement and dynamic teams disabled",
+  "reference": {
+    "command": [
+      "/mnt/c/se3082-a3-IT24103431/build/serial",
+      "4000000"
+    ],
+    "stdout": "serial checksum 196610760.913513\n",
+    "stderr": "serial  n=4000000  time=0.760990 s\n",
+    "omp_settings": {
+      "OMP_NUM_THREADS": null,
+      "OMP_DYNAMIC": "FALSE",
+      "OMP_PROC_BIND": "FALSE",
+      "OMP_WAIT_POLICY": null,
+      "GOMP_SPINCOUNT": null
+    }
+  },
+  "finished_utc": "2026-11-19T17:45:54.295091+00:00"
+}
