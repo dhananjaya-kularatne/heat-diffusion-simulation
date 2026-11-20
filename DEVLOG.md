@@ -152,4 +152,12 @@
 
 **Fix:** Validate a successful serial reference and exactly one numeric, correctly tagged stdout line; require success and exact checksum output from every built implementation. Run checks in a temporary working directory so generated timing rows are discarded. Added REQUIRE_ALL=1 to fail on any missing implementation while retaining optional skips for CPU-only CI. CI now runs the checker regression suite.
 
-**Verification:** All seven new checker groups and all twelve MPI/entrypoint groups passed. With real CPU binaries, make check N=200000 passed OpenMP/MPI, while strict mode correctly failed because CUDA is not built on the laptop. The captured results CSV hash remained unchanged after both checks. The combined real-GPU run remains pending.
+**Verification:** All seven new checker groups and all twelve MPI/entrypoint groups passed. With real CPU binaries, make check N=200000 passed OpenMP/MPI, while strict mode correctly failed because CUDA is not built on the laptop. The captured results CSV hash remained unchanged after both checks. The combined real-GPU verification is recorded below.
+
+### Combined Colab verification and profiling
+
+**Verification:** Imported the returned Colab record for source commit aac0405 and independently reconciled every packaged source hash after LF normalization. All 24 recorded commands succeeded. Strict make check REQUIRE_ALL=1 passed at n=200000 and n=4000000, with all three parallel implementations matching serial and no skips. Ten suite invocations passed 76 unittest methods, including 155 MPI field subcases and, per CUDA variant, 186 complete-field cases and 48 exact serial comparisons. Tiled memcheck and synccheck each reported zero errors for n=1023, block=256. The captured 90-row timing CSV remained byte-identical.
+
+**Finding:** The optional Nsight Compute sample succeeded. One global-kernel launch at n=4000000 and block=256 reported Compute (SM) Throughput 83.19%, versus memory/DRAM throughput 42.01%, with duration 621600 ns. This points to compute-resource pressure in that sample rather than proving memory-bandwidth saturation. Pipeline-specific counters and controlled repeat profiling are still needed to identify the limiting pipeline. Profiler/smoke times are excluded from performance CSVs.
+
+**Evidence:** Stored the returned JSON, execution log, source manifest and raw profiler summary under results/, with reproduction settings and limitations in docs/VALIDATION.md. The T4 runtime query reported compute capability 7.5, 40 SMs and warp size 32. No ARM64 or multi-node run is claimed.

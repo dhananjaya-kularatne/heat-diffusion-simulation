@@ -1,0 +1,28 @@
+{
+  "source_commit": "aac0405517d2237a40e0fbe9f77e38ab461473ff",
+  "sha256": {
+    "Makefile": "fb21183b073303acdbe9bb1dea8ece3bd23ea41a9785d76f81e50bf5375780bc",
+    "src/common.h": "6c39b4208b0630bee4a654ae2fcbea65d94123ddcea443cd9108970b1eae8f14",
+    "src/heat.h": "e91451c0a9c878cba08c9256dd3bfe146ce00fc48310b86a933bda51b242e669",
+    "src/serial/main.c": "cbe7ceed1c8e710643546e75851c6da699d8fc7fd50ef5fad61bbdd78fd2bb95",
+    "src/openmp/main.c": "2414a17af88a7893c6b3a3bca42c7829d791dadf28ba916800ac4b1c2fa49a3d",
+    "src/mpi/main.c": "34f2413709d9fc67ba7fea0265611151f28739545f731c4557992691e5043bb6",
+    "src/cuda/main.cu": "0b39d58b6f1398d0d678347cfb23bb67b1753eed03c7e4a23bb55683417ccadc",
+    "bench/run_benchmarks.sh": "1e8708119e508199ac85e0bdaeb1d38c94f364834800d5565749bda2c95459cc",
+    "bench/benchmark_cpu.py": "e13aa94be829520d8abb162d17a792ae7f664d70e5824aceab8acd1c05035eef",
+    "bench/benchmark_cuda.py": "c2b688f5c16b4291d791fa19d173b591ac271fe34fb55f24a1389c3267d22344",
+    "bench/assemble_results.py": "ab128a5e494e1bb234ca02605d83df0a43e0f3fa3d1fb99dc45740d1defcf4fc",
+    "results/timings.csv": "b4abd1c530bc74f14ebd3891122e9ae5c89ca5783b4f6273e7bfd75197b2e5b8",
+    "results/timings.metadata.json": "16f7c041a6f114d10f81407e6070c0e0f9baadf3697e9651e185cac096de9297",
+    "tests/test_check.py": "2d5922c537ab479e6bb3034f3461dbff54d6f3b0bfe9ce281ad6e4bb4946feb2",
+    "tests/test_cpu_benchmark.py": "d78bebc3e317c951a8d2da71381c88fcb506138ee52cbd5b94bdff50f5c62083",
+    "tests/test_cuda.py": "453562989238bb8743e24de9f9aa57ff0fd2c74c30759284f8d85aa9fd09e669",
+    "tests/test_cuda_benchmark.py": "257fc21ebf62ecaf3db187d0c45184c6ffee1e02d57c48c04ef99fabc6d6ce1c",
+    "tests/test_mpi.py": "c85e1f6b3845a692ce8e8e8422b423377a4ab749ee2e17fbe27ccd5578d9d116",
+    "tests/test_mpi_fields.py": "a1ce4deef6b9c651e718e2954abeeff9028928f145894303971f852f89b6e42c",
+    "tests/test_mpi_launch.py": "9fa41a51109cf09976d36324c3b15dd8318e91dc939ac1e63de52cb752d96ba2",
+    "tests/test_openmp.py": "6255e49627f3fc6ec98a2580370f3613e0799b9830f2266838a4fcf314fe32a1",
+    "tests/test_serial.py": "17cf72a789519fda2fef6033f2239cb41df935404cd4745aca49bd35bf799193",
+    "RUN_COLAB.py": "85abfa87f380c332c9269049a949b534adb591d116cc5041cc3333c1e9d57a4a"
+  }
+}

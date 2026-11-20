@@ -1,0 +1,279 @@
+
+Running: apt-get update -qq
+W: Skipping acquire of configured file 'main/source/Sources' as repository 'https://r2u.stat.illinois.edu/ubuntu noble InRelease' does not seem to provide it (sources.list entry misspelt?)
+
+Running: apt-get install -y -qq build-essential openmpi-bin libopenmpi-dev
+
+Running: nvidia-smi
+Fri Nov 20 17:33:05 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.82.07              Driver Version: 580.82.07      CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |
+| N/A   48C    P8              9W /   70W |       0MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+
+Running: nvcc --version
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2025 NVIDIA Corporation
+Built on Wed_Aug_20_01:58:59_PM_PDT_2025
+Cuda compilation tools, release 13.0, V13.0.88
+Build cuda_13.0.r13.0/compiler.36424714_0
+
+Running: mpicc.openmpi --showme:version
+mpicc.openmpi: Open MPI 4.1.6 (Language: C)
+
+Running: mpirun.openmpi --version
+mpirun.openmpi (OpenRTE) 4.1.6
+
+Report bugs to http://www.open-mpi.org/community/help/
+
+Running: lscpu
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           46 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  2
+On-line CPU(s) list:                     0,1
+Vendor ID:                               GenuineIntel
+Model name:                              Intel(R) Xeon(R) CPU @ 2.00GHz
+CPU family:                              6
+Model:                                   85
+Thread(s) per core:                      2
+Core(s) per socket:                      1
+Socket(s):                               1
+Stepping:                                3
+BogoMIPS:                                4000.40
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch ssbd ibrs ibpb stibp fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm mpx avx512f avx512dq rdseed adx smap clflushopt clwb avx512cd avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves arat md_clear arch_capabilities
+Hypervisor vendor:                       KVM
+Virtualization type:                     full
+L1d cache:                               32 KiB (1 instance)
+L1i cache:                               32 KiB (1 instance)
+L2 cache:                                1 MiB (1 instance)
+L3 cache:                                38.5 MiB (1 instance)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0,1
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Indirect target selection: Vulnerable
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Mitigation; PTE Inversion
+Vulnerability Mds:                       Vulnerable; SMT Host state unknown
+Vulnerability Meltdown:                  Vulnerable
+Vulnerability Mmio stale data:           Vulnerable
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Vulnerable
+Vulnerability Spec rstack overflow:      Not affected
+Vulnerability Spec store bypass:         Vulnerable
+Vulnerability Spectre v1:                Vulnerable: __user pointer sanitization and usercopy barriers only; no swapgs barriers
+Vulnerability Spectre v2:                Vulnerable; IBPB: disabled; STIBP: disabled; PBRSB-eIBRS: Not affected; BHI: Vulnerable
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Vulnerable
+Vulnerability Vmscape:                   Not affected
+
+Running: make serial openmp mpi cuda cuda-tiled MPICC=mpicc.openmpi CUDA_ARCH=native
+cc -O2 -Wall src/serial/main.c -o build/serial -lm
+cc -O2 -Wall -fopenmp src/openmp/main.c -o build/openmp -lm
+mpicc.openmpi -O2 -Wall src/mpi/main.c -o build/mpi -lm
+nvcc -O2 --fmad=false -arch=native src/cuda/main.cu -o build/cuda
+nvcc -O2 --fmad=false -arch=native -DHEAT_CUDA_TILED=1 src/cuda/main.cu -o build/cuda_tiled
+
+Running: nvcc -O2 /content/se3082-combined-check-20nov/build/device_probe.cu -o /content/se3082-combined-check-20nov/build/device_probe
+
+Running: /content/se3082-combined-check-20nov/build/device_probe
+{"name":"Tesla T4","major":7,"minor":5,"sm_count":40,"global_bytes":15637086208,"warp_size":32}
+
+Running: make check N=200000 REQUIRE_ALL=1 MPIEXEC=mpirun.openmpi MPIEXEC_FLAGS=--oversubscribe --bind-to none
+== correctness check (n=200000) ==
+serial  n=200000  time=0.049094 s
+serial reference: 9589310.345386
+openmp  n=200000  threads=4  time=0.054630 s
+  PASS openmp
+cuda    n=200000  block=256 (32x8)  kernel=global  time=0.008027 s
+  PASS cuda
+  MPI launcher: mpirun.openmpi --oversubscribe --bind-to none
+mpi     n=200000  procs=4  active=4  time=0.055205 s
+  PASS mpi
+
+Running: make check N=4000000 REQUIRE_ALL=1 MPIEXEC=mpirun.openmpi MPIEXEC_FLAGS=--oversubscribe --bind-to none
+== correctness check (n=4000000) ==
+serial  n=4000000  time=1.067165 s
+serial reference: 196610760.913513
+openmp  n=4000000  threads=4  time=0.613998 s
+  PASS openmp
+cuda    n=4000000  block=256 (32x8)  kernel=global  time=0.098196 s
+  PASS cuda
+  MPI launcher: mpirun.openmpi --oversubscribe --bind-to none
+mpi     n=4000000  procs=4  active=4  time=0.706382 s
+  PASS mpi
+
+Running: python3 tests/test_check.py
+test_check_preserves_final_benchmark_csv (__main__.CorrectnessCheckTests.test_check_preserves_final_benchmark_csv) ... ok
+test_failed_parallel_program_cannot_pass_with_matching_output (__main__.CorrectnessCheckTests.test_failed_parallel_program_cannot_pass_with_matching_output) ... ok
+test_failed_serial_is_not_a_valid_reference (__main__.CorrectnessCheckTests.test_failed_serial_is_not_a_valid_reference) ... ok
+test_parallel_output_requires_exact_tag_and_one_line (__main__.CorrectnessCheckTests.test_parallel_output_requires_exact_tag_and_one_line) ... ok
+test_reference_requires_one_well_formed_numeric_line (__main__.CorrectnessCheckTests.test_reference_requires_one_well_formed_numeric_line) ... ok
+test_strict_mode_cannot_silently_skip_cuda (__main__.CorrectnessCheckTests.test_strict_mode_cannot_silently_skip_cuda) ... ok
+test_strict_mode_passes_with_every_matching_implementation (__main__.CorrectnessCheckTests.test_strict_mode_passes_with_every_matching_implementation) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 5.286s
+
+OK
+
+Running: python3 tests/test_mpi_launch.py
+test_assembly_requires_both_source_files (__main__.MPILaunchTests.test_assembly_requires_both_source_files) ... ok
+test_benchmark_launches_both_runtime_families (__main__.MPILaunchTests.test_benchmark_launches_both_runtime_families) ... ok
+test_benchmark_preserves_assembled_results (__main__.MPILaunchTests.test_benchmark_preserves_assembled_results) ... ok
+test_benchmark_stops_after_mpi_failure (__main__.MPILaunchTests.test_benchmark_stops_after_mpi_failure) ... ok
+test_mpich_check_omits_openmpi_option (__main__.MPILaunchTests.test_mpich_check_omits_openmpi_option) ... ok
+test_multiple_singleton_results_fail (__main__.MPILaunchTests.test_multiple_singleton_results_fail) ... ok
+test_nonzero_mpi_exit_fails_even_with_matching_output (__main__.MPILaunchTests.test_nonzero_mpi_exit_fails_even_with_matching_output) ... ok
+test_openmpi_check_uses_oversubscribe (__main__.MPILaunchTests.test_openmpi_check_uses_oversubscribe) ... ok
+test_openrte_alias_uses_oversubscribe (__main__.MPILaunchTests.test_openrte_alias_uses_oversubscribe) ... ok
+test_prrte_alias_uses_oversubscribe (__main__.MPILaunchTests.test_prrte_alias_uses_oversubscribe) ... ok
+test_python_launcher_detects_all_runtime_banners (__main__.MPILaunchTests.test_python_launcher_detects_all_runtime_banners) ... ok
+test_stderr_version_banner_is_detected (__main__.MPILaunchTests.test_stderr_version_banner_is_detected) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 4.978s
+
+OK
+
+Running: python3 tests/test_serial.py
+test_cli_shape_initialization_and_checksum (__main__.SerialHeatTests.test_cli_shape_initialization_and_checksum) ... ok
+test_complete_grids_and_fixed_boundaries (__main__.SerialHeatTests.test_complete_grids_and_fixed_boundaries) ... ok
+test_hand_calculated_single_cell (__main__.SerialHeatTests.test_hand_calculated_single_cell) ... ok
+test_invalid_inputs_fail_without_checksum (__main__.SerialHeatTests.test_invalid_inputs_fail_without_checksum) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.358s
+
+OK
+
+Running: python3 tests/test_openmp.py
+test_cli_shape_initialization_and_checksum (__main__.OpenMP16Threads.test_cli_shape_initialization_and_checksum) ... ok
+test_complete_grids_and_fixed_boundaries (__main__.OpenMP16Threads.test_complete_grids_and_fixed_boundaries) ... ok
+test_hand_calculated_single_cell (__main__.OpenMP16Threads.test_hand_calculated_single_cell) ... ok
+test_invalid_inputs_fail_without_checksum (__main__.OpenMP16Threads.test_invalid_inputs_fail_without_checksum) ... ok
+test_cli_shape_initialization_and_checksum (__main__.OpenMP1Threads.test_cli_shape_initialization_and_checksum) ... ok
+test_complete_grids_and_fixed_boundaries (__main__.OpenMP1Threads.test_complete_grids_and_fixed_boundaries) ... ok
+test_hand_calculated_single_cell (__main__.OpenMP1Threads.test_hand_calculated_single_cell) ... ok
+test_invalid_inputs_fail_without_checksum (__main__.OpenMP1Threads.test_invalid_inputs_fail_without_checksum) ... ok
+test_cli_shape_initialization_and_checksum (__main__.OpenMP2Threads.test_cli_shape_initialization_and_checksum) ... ok
+test_complete_grids_and_fixed_boundaries (__main__.OpenMP2Threads.test_complete_grids_and_fixed_boundaries) ... ok
+test_hand_calculated_single_cell (__main__.OpenMP2Threads.test_hand_calculated_single_cell) ... ok
+test_invalid_inputs_fail_without_checksum (__main__.OpenMP2Threads.test_invalid_inputs_fail_without_checksum) ... ok
+test_cli_shape_initialization_and_checksum (__main__.OpenMP4Threads.test_cli_shape_initialization_and_checksum) ... ok
+test_complete_grids_and_fixed_boundaries (__main__.OpenMP4Threads.test_complete_grids_and_fixed_boundaries) ... ok
+test_hand_calculated_single_cell (__main__.OpenMP4Threads.test_hand_calculated_single_cell) ... ok
+test_invalid_inputs_fail_without_checksum (__main__.OpenMP4Threads.test_invalid_inputs_fail_without_checksum) ... ok
+test_cli_shape_initialization_and_checksum (__main__.OpenMP8Threads.test_cli_shape_initialization_and_checksum) ... ok
+test_complete_grids_and_fixed_boundaries (__main__.OpenMP8Threads.test_complete_grids_and_fixed_boundaries) ... ok
+test_hand_calculated_single_cell (__main__.OpenMP8Threads.test_hand_calculated_single_cell) ... ok
+test_invalid_inputs_fail_without_checksum (__main__.OpenMP8Threads.test_invalid_inputs_fail_without_checksum) ... ok
+test_exact_checksum_and_actual_team_across_thread_counts (__main__.OpenMPSerialAgreementTests.test_exact_checksum_and_actual_team_across_thread_counts) ... ok
+test_reports_actual_team_when_runtime_limits_threads (__main__.OpenMPSerialAgreementTests.test_reports_actual_team_when_runtime_limits_threads) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 3.711s
+
+OK
+
+Running: python3 tests/test_mpi.py
+test_invalid_inputs_exit_without_checksum_or_hang (__main__.MPIBaselineTests.test_invalid_inputs_exit_without_checksum_or_hang) ... ok
+test_more_processes_than_interior_rows (__main__.MPIBaselineTests.test_more_processes_than_interior_rows) ... ok
+test_rank_zero_writes_one_finite_timing_record (__main__.MPIBaselineTests.test_rank_zero_writes_one_finite_timing_record) ... ok
+test_serial_agreement_at_all_required_process_counts (__main__.MPIBaselineTests.test_serial_agreement_at_all_required_process_counts) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 29.123s
+
+OK
+
+Running: python3 tests/test_mpi_fields.py
+test_every_cell_and_fixed_boundary_at_all_process_counts (__main__.MPIFieldTests.test_every_cell_and_fixed_boundary_at_all_process_counts) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 3.017s
+
+OK
+
+Running: python3 tests/test_cpu_benchmark.py
+test_actual_team_or_process_count_must_match_request (__main__.CPUBenchmarkTests.test_actual_team_or_process_count_must_match_request) ... ok
+test_existing_results_are_not_overwritten (__main__.CPUBenchmarkTests.test_existing_results_are_not_overwritten) ... ok
+test_measured_counts_exclude_warmups_and_preserve_course_csv (__main__.CPUBenchmarkTests.test_measured_counts_exclude_warmups_and_preserve_course_csv) ... ok
+test_mpich_does_not_receive_openmpi_flags (__main__.CPUBenchmarkTests.test_mpich_does_not_receive_openmpi_flags) ... ok
+test_nonpositive_timing_is_rejected (__main__.CPUBenchmarkTests.test_nonpositive_timing_is_rejected) ... ok
+test_nonzero_exit_cannot_be_a_sample (__main__.CPUBenchmarkTests.test_nonzero_exit_cannot_be_a_sample) ... ok
+test_wrong_checksum_and_duplicate_output_cannot_be_samples (__main__.CPUBenchmarkTests.test_wrong_checksum_and_duplicate_output_cannot_be_samples) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 5.448s
+
+OK
+
+Running: python3 tests/test_cuda_benchmark.py
+test_baseline_can_be_measured_without_device_profile (__main__.CUDABenchmarkTests.test_baseline_can_be_measured_without_device_profile) ... ok
+test_checksum_mismatch_and_duplicate_output_are_rejected (__main__.CUDABenchmarkTests.test_checksum_mismatch_and_duplicate_output_are_rejected) ... ok
+test_existing_results_are_preserved (__main__.CUDABenchmarkTests.test_existing_results_are_preserved) ... ok
+test_nonzero_exit_never_becomes_a_timing_sample (__main__.CUDABenchmarkTests.test_nonzero_exit_never_becomes_a_timing_sample) ... ok
+test_required_device_timing_cannot_be_silently_missing (__main__.CUDABenchmarkTests.test_required_device_timing_cannot_be_silently_missing) ... ok
+test_warmups_repetitions_metadata_and_trial_csv_are_separate (__main__.CUDABenchmarkTests.test_warmups_repetitions_metadata_and_trial_csv_are_separate) ... ok
+test_wrong_kernel_cannot_be_mislabeled_as_tiled (__main__.CUDABenchmarkTests.test_wrong_kernel_cannot_be_mislabeled_as_tiled) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 3.741s
+
+OK
+
+Running: python3 tests/test_cuda.py
+test_complete_fields_and_fixed_boundaries (__main__.CUDAHeatTests.test_complete_fields_and_fixed_boundaries) ... ok
+test_default_problem_and_block_size (__main__.CUDAHeatTests.test_default_problem_and_block_size) ... ok
+test_device_profile_preserves_answer (__main__.CUDAHeatTests.test_device_profile_preserves_answer) ... ok
+test_exact_serial_checksums_at_all_block_sizes (__main__.CUDAHeatTests.test_exact_serial_checksums_at_all_block_sizes) ... ok
+test_invalid_inputs_fail_without_checksum (__main__.CUDAHeatTests.test_invalid_inputs_fail_without_checksum) ... ok
+test_one_finite_timing_record (__main__.CUDAHeatTests.test_one_finite_timing_record) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 17.807s
+
+OK
+
+Running: python3 tests/test_cuda.py
+test_complete_fields_and_fixed_boundaries (__main__.CUDAHeatTests.test_complete_fields_and_fixed_boundaries) ... ok
+test_default_problem_and_block_size (__main__.CUDAHeatTests.test_default_problem_and_block_size) ... ok
+test_device_profile_preserves_answer (__main__.CUDAHeatTests.test_device_profile_preserves_answer) ... ok
+test_exact_serial_checksums_at_all_block_sizes (__main__.CUDAHeatTests.test_exact_serial_checksums_at_all_block_sizes) ... ok
+test_invalid_inputs_fail_without_checksum (__main__.CUDAHeatTests.test_invalid_inputs_fail_without_checksum) ... ok
+test_one_finite_timing_record (__main__.CUDAHeatTests.test_one_finite_timing_record) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 16.909s
+
+OK
+
+Running: compute-sanitizer --tool memcheck --error-exitcode 86 /content/se3082-combined-check-20nov/build/cuda_tiled 1023 256
+========= COMPUTE-SANITIZER
+cuda    n=1023  block=256 (32x8)  kernel=tiled  time=0.011218 s
+cuda checksum 29515.817258
+========= ERROR SUMMARY: 0 errors
+
+Running: compute-sanitizer --tool synccheck --error-exitcode 86 /content/se3082-combined-check-20nov/build/cuda_tiled 1023 256
+========= COMPUTE-SANITIZER
+cuda    n=1023  block=256 (32x8)  kernel=tiled  time=0.004966 s
+cuda checksum 29515.817258
+========= ERROR SUMMARY: 0 errors

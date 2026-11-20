@@ -10,7 +10,7 @@ Tick every box before 27 November 2026. The automated pre-screen checks the star
 - [x] * `src/cuda/main.cu` is committed as a real source file, not only a notebook
 - [x] No x86-only code: no `-march=native`, no `<immintrin.h>`, no AVX intrinsics
       (your code is compiled on an ARM64 machine)
-- [ ] * `make check` passes — all implementations match the serial checksum
+- [x] * `make check` passes — all implementations match the serial checksum
 - [x] No build artefacts committed (`build/` is gitignored)
 
 ## Results
@@ -22,7 +22,7 @@ Tick every box before 27 November 2026. The automated pre-screen checks the star
 
 ## Documents
 - [ ] * `STUDENT.md` complete, including the demo video link
-- [ ] * `PROPOSAL.md` complete (was due 17 Nov)
+- [x] * `PROPOSAL.md` complete (approved; evaluated workload documented)
 - [ ] * `docs/REPORT.md` or `docs/REPORT.pdf` present, 3–4 pages
 - [x] * `DEVLOG.md` has entries on at least 8 distinct dates
 - [ ] * `AI_USAGE.md` completed (or explicitly states no AI was used)

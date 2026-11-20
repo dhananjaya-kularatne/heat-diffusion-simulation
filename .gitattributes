@@ -8,3 +8,6 @@ results/omp_wait_policy_*.csv -text whitespace=cr-at-eol
 results/omp_wait_policy_*.metadata.json text eol=lf
 results/timings.csv text eol=lf
 results/timings.metadata.json text eol=lf
+results/combined_verification_*.json text eol=lf
+results/combined_verification_*.log -text -whitespace
+results/ncu_summary_*.csv -text whitespace=cr-at-eol

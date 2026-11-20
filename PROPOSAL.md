@@ -18,7 +18,7 @@ Due: **17 November 2026**. Submitted by email: **11 November 2026**. Status: **a
 
 Domain 1 - Physics Simulation and Computational Modelling.
 
-The assigned size has not yet been confirmed. The template's Makefile defaults to n=1,000,000 while its benchmark harness defaults to n=4,000,000. I propose using n=4,000,000 interior cells (2000 x 2000) and 100 time steps for evaluation, subject to the coordinator confirming this is appropriate.
+The submitted proposal specified n=4,000,000 interior cells (2000 x 2000) and 100 time steps. The lecturer replied "APPROVE" without separately stating a numeric size; all performance evaluation uses that proposed workload. The template's Makefile and benchmark harness have different defaults, so evaluation commands specify n explicitly.
 
 The serial baseline accepts an exact positive interior-cell count n. The row count is the largest factor of n no greater than sqrt(n); columns equal n/rows. Thus n=1024 gives 32 x 32, n=200000 gives 400 x 500, and prime n gives a one-row interior. Each rectangle also has a one-cell fixed boundary on every side. Performance experiments will use the same approved n, dimensions, initialization and iteration count for every technology.
 
@@ -54,7 +54,7 @@ make serial
 # serial checksum 9589310.345386
 ```
 
-All four test groups passed: a hand-calculated single-cell case; full-grid reference comparisons including boundaries and zero/odd/even time steps; end-to-end initialization, shape and checksum checks; and invalid-input rejection. Test builds use -Wall -Wextra -Werror. These are serial correctness checks, not a completed performance evaluation. The OpenMP implementation has since been completed and validated against the serial baseline. MPI validation now covers serial agreement at 1, 2, 4, 8 and 16 processes and 155 complete-field reference cases. CUDA implementation remains pending.
+All four test groups passed: a hand-calculated single-cell case; full-grid reference comparisons including boundaries and zero/odd/even time steps; end-to-end initialization, shape and checksum checks; and invalid-input rejection. Test builds use -Wall -Wextra -Werror. These initial runs establish serial correctness rather than performance. Subsequent status on 20 November: OpenMP, MPI and both CUDA variants are implemented and tested. All four versions passed together on Colab at n=200000 and n=4000000 with no skips. MPI field validation covers 155 cases, and each CUDA variant covers 186 complete-field cases and 48 serial-checksum comparisons. The [validation record](docs/VALIDATION.md) preserves the source hashes and test logs; [CPU](docs/CPU_EXPERIMENT.md) and [CUDA](docs/CUDA_EXPERIMENT.md) notes document the completed performance experiments.
 
 Sources: the supplied course template for interfaces, ENCCS for the mathematical model and stability bound [1], and official parallel-programming documentation [2]-[5]. AI assistance is documented in AI_USAGE.md. The serial build, n=1024 output and all four test groups were also verified by the student.
 

@@ -9,7 +9,7 @@
 
 ## Project status
 
-The algorithm is approved, as confirmed by the student on 14 November 2026. The serial, OpenMP, MPI and CUDA solvers are implemented and tested. CPU checks used Ubuntu under WSL; CUDA checks used a Tesla T4 in Google Colab. The approval reply did not explicitly specify a benchmark size. CPU/GPU measurements and all four required figures are available. The final combined correctness audit, report and demonstration remain outstanding.
+The algorithm is approved, as confirmed by the student on 14 November 2026. The serial, OpenMP, MPI and CUDA solvers are implemented and tested. CPU checks used Ubuntu under WSL; CUDA checks used a Tesla T4 in Google Colab. The approval reply did not explicitly specify a benchmark size. CPU/GPU measurements and all four required figures are available. The strict combined four-version check passed on Colab on 20 November; the [validation record](docs/VALIDATION.md) includes source hashes, test logs and a GPU profiler sample. The final report and demonstration remain outstanding.
 
 ## Serial model
 
@@ -70,7 +70,7 @@ make check N=4000000 REQUIRE_ALL=1 MPIEXEC=mpirun.openmpi MPIEXEC_FLAGS=--oversu
 
 REQUIRE_ALL=1 turns missing executables into failures. The default permits missing optional toolchains, including CUDA on CPU-only CI. Seven checker regression groups cover output/exit handling, missing CUDA and dataset preservation.
 
-At n=200000, the supplied checker passed OpenMP and MPI against serial under WSL, and CUDA against serial on Colab, with checksum 9589310.345386. All four executables have not yet been checked together in one environment.
+On 20 November, all four executables passed together on Colab with REQUIRE_ALL=1 at n=200000 (checksum 9589310.345386) and n=4000000 (checksum 196610760.913513), without skips. Ten suite invocations passed 76 unittest methods, including both CUDA variants; tiled memcheck and synccheck reported zero errors for the tested n=1023, block=256 case. The source manifest matched and the measured timing CSV stayed unchanged. See [combined validation and profiling evidence](docs/VALIDATION.md).
 
 ## OpenMP implementation
 
@@ -199,9 +199,9 @@ results/timings.csv contains 90 measured rows: 55 from the selected WSL CPU swee
 
 The figures are results/openmp_scaling.png, results/mpi_scaling.png, results/cuda_blocksize.png and results/comparison.png. Each contains time and speedup panels, using the corresponding environment's serial median. Observed min/max whiskers describe variation; they are not confidence intervals. The comparison separates WSL and Colab groups, since different hardware and GPU profiling overhead prevent treating cross-group time differences as a controlled comparison of programming models. CUDA speedup is not divided by threads per block to claim CPU-style efficiency.
 
-The proposed benchmark workload is n=4000000 interior cells (2000 x 2000), with 100 time steps, subject to coordinator confirmation. The supplied Makefile and benchmark script have different default sizes.
+Evaluation uses the approved proposal workload: n=4000000 interior cells (2000 x 2000), with 100 time steps. The lecturer replied "APPROVE" without separately specifying a numeric size. Explicit N values avoid the different defaults in the supplied Makefile and benchmark script.
 
-The serial timing interval includes shape selection, allocation, initialization, stencil updates, checksum accumulation and deallocation. The CPU and CUDA experiment notes document the measured settings, speedup/efficiency, timing scopes and limitations. All required configuration sweeps and four figures are present. The final report, combined four-implementation correctness run and demonstration video remain outstanding.
+The serial timing interval includes shape selection, allocation, initialization, stencil updates, checksum accumulation and deallocation. The CPU and CUDA experiment notes document the measured settings, speedup/efficiency, timing scopes and limitations. All required configuration sweeps and four figures are present. The combined four-implementation correctness run is complete. The final report, execution screenshots, demonstration video, personal AI reflection and final submission audit remain outstanding.
 
 ## Submission files
 
