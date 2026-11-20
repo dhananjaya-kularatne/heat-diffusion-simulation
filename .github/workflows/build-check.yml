@@ -62,8 +62,10 @@ jobs:
           make openmp
           make mpi MPICC=mpicc.openmpi
 
-      - name: MPI launcher regression checks
-        run: python3 tests/test_mpi_launch.py
+      - name: Checker and MPI launcher regression checks
+        run: |
+          python3 tests/test_mpi_launch.py
+          python3 tests/test_check.py
 
       - name: Correctness against serial baseline
         run: make check N=200000 MPIEXEC=mpirun.openmpi MPIEXEC_FLAGS=--oversubscribe

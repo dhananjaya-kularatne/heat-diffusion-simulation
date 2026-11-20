@@ -143,3 +143,13 @@
 **Verification:** Reconciled all 90 assembled rows against the selected raw measurements and verified deterministic regeneration through bash bench/run_benchmarks.sh with explicit CPU_CSV/CUDA_CSV. Assembly rejects missing baselines, mixed workloads and raw-source output collisions. All twelve launcher/entrypoint regression groups passed, including protection of assembled files. Generated and visually inspected the four required PNG figures, with median time/speedup panels, observed min/max ranges and explicit hardware separation. The CUDA plot has no CPU-style ideal scaling/efficiency line. No compiled build files are tracked, and the source portability scan found no prohibited x86 patterns.
 
 **Remaining:** A combined all-four correctness run in one GPU-capable environment, the final report, demonstration/screenshots, personal AI reflection and final process/viva audit remain outstanding.
+
+## 2026-11-20 - Combined correctness and report preparation
+
+### Strict checker and timing-data preservation
+
+**Failure found:** The old serial/OpenMP/CUDA checker ignored exit status after piping stdout through awk. It could accept a correctly printed checksum from a failed program or output with the wrong tag. Normal solver execution also appended smoke rows to results/timings.csv. New tests exposed fourteen failing assertions against the old recipe, including missing-CUDA strict mode and data preservation.
+
+**Fix:** Validate a successful serial reference and exactly one numeric, correctly tagged stdout line; require success and exact checksum output from every built implementation. Run checks in a temporary working directory so generated timing rows are discarded. Added REQUIRE_ALL=1 to fail on any missing implementation while retaining optional skips for CPU-only CI. CI now runs the checker regression suite.
+
+**Verification:** All seven new checker groups and all twelve MPI/entrypoint groups passed. With real CPU binaries, make check N=200000 passed OpenMP/MPI, while strict mode correctly failed because CUDA is not built on the laptop. The captured results CSV hash remained unchanged after both checks. The combined real-GPU run remains pending.

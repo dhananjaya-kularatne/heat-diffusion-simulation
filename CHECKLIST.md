@@ -24,7 +24,7 @@ Tick every box before 27 November 2026. The automated pre-screen checks the star
 - [ ] * `STUDENT.md` complete, including the demo video link
 - [ ] * `PROPOSAL.md` complete (was due 17 Nov)
 - [ ] * `docs/REPORT.md` or `docs/REPORT.pdf` present, 3–4 pages
-- [ ] * `DEVLOG.md` has entries on at least 8 distinct dates
+- [x] * `DEVLOG.md` has entries on at least 8 distinct dates
 - [ ] * `AI_USAGE.md` completed (or explicitly states no AI was used)
 
 ## Process

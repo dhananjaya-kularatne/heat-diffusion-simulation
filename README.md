@@ -51,6 +51,7 @@ python3 tests/test_openmp.py
 python3 tests/test_mpi.py
 python3 tests/test_mpi_fields.py
 python3 tests/test_mpi_launch.py
+python3 tests/test_check.py
 ```
 
 The serial test suite checks complete fields against a separate Python reference, a hand-calculated cell, fixed boundaries, zero/odd/even iteration counts, square and non-square inputs, initialization, checksum output and invalid-input rejection. All four test groups passed. Test binaries run in temporary directories and do not append to the benchmark CSV.
@@ -60,6 +61,14 @@ The supplied cross-implementation check is:
 ```bash
 make check
 ```
+
+The checker requires a successful serial reference and one correctly tagged numeric checksum line from each executable it runs. Nonzero exits and extra stdout lines fail even when a checksum matches. Executables run in a temporary working directory, so smoke timings cannot append to the captured results CSV. On a GPU-capable machine, require every implementation with:
+
+```bash
+make check N=4000000 REQUIRE_ALL=1 MPIEXEC=mpirun.openmpi MPIEXEC_FLAGS=--oversubscribe
+```
+
+REQUIRE_ALL=1 turns missing executables into failures. The default permits missing optional toolchains, including CUDA on CPU-only CI. Seven checker regression groups cover output/exit handling, missing CUDA and dataset preservation.
 
 At n=200000, the supplied checker passed OpenMP and MPI against serial under WSL, and CUDA against serial on Colab, with checksum 9589310.345386. All four executables have not yet been checked together in one environment.
 
