@@ -161,3 +161,11 @@
 **Finding:** The optional Nsight Compute sample succeeded. One global-kernel launch at n=4000000 and block=256 reported Compute (SM) Throughput 83.19%, versus memory/DRAM throughput 42.01%, with duration 621600 ns. This points to compute-resource pressure in that sample rather than proving memory-bandwidth saturation. Pipeline-specific counters and controlled repeat profiling are still needed to identify the limiting pipeline. Profiler/smoke times are excluded from performance CSVs.
 
 **Evidence:** Stored the returned JSON, execution log, source manifest and raw profiler summary under results/, with reproduction settings and limitations in docs/VALIDATION.md. The T4 runtime query reported compute capability 7.5, 40 SMs and warp size 32. No ARM64 or multi-node run is claimed.
+
+### Performance report
+
+**Report:** Added docs/REPORT.md and its paginated PDF with four single-spaced text pages and four separate landscape graph pages. The report describes the stencil and all three parallel strategies, recorded hardware/software/settings, repeated measurement protocol and timing scopes, same-environment speedup/CPU efficiency, and numerical correctness coverage. It retains close-configuration uncertainty and the failed shared-memory optimization rather than claiming a universal best configuration.
+
+**Analysis:** Included the successful 20 November profiler sample as separate evidence. The observed compute/DRAM utilization prevents inferring a memory-bound T4 kernel solely from source arithmetic intensity. Described the wait-policy improvement and wall/device timing gap without equating that gap with PCIe transfer cost. Future work distinguishes measurable experiments from predicted gains; an illustrative device-only ceiling is explicitly conditional.
+
+**QA:** Recomputed the best-configuration table directly from the frozen 90-row dataset and verified its SHA-256 remained unchanged. The report PDF has four portrait text pages and four landscape graph pages; all eight rendered pages were visually inspected for clipping, table alignment and legibility. Source evidence and figure paths resolve. Execution screenshots, demo recording/link, the student's reviewed AI reflection, remaining genuine work dates and final viva/access checks remain outstanding. No push was performed in this session.

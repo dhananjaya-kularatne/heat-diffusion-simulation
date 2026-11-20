@@ -9,7 +9,7 @@
 
 ## Project status
 
-The algorithm is approved, as confirmed by the student on 14 November 2026. The serial, OpenMP, MPI and CUDA solvers are implemented and tested. CPU checks used Ubuntu under WSL; CUDA checks used a Tesla T4 in Google Colab. The approval reply did not explicitly specify a benchmark size. CPU/GPU measurements and all four required figures are available. The strict combined four-version check passed on Colab on 20 November; the [validation record](docs/VALIDATION.md) includes source hashes, test logs and a GPU profiler sample. The final report and demonstration remain outstanding.
+The algorithm is approved, as confirmed by the student on 14 November 2026. The serial, OpenMP, MPI and CUDA solvers are implemented and tested. CPU checks used Ubuntu under WSL; CUDA checks used a Tesla T4 in Google Colab. The approval reply did not explicitly specify a benchmark size. CPU/GPU measurements and all four required figures are available. The strict combined four-version check passed on Colab on 20 November; the [validation record](docs/VALIDATION.md) includes source hashes, test logs and a GPU profiler sample. The [report](docs/REPORT.md) and [paginated PDF](docs/REPORT.pdf) are complete: four single-spaced text pages plus four graph pages, with measured performance, timing scopes, IEEE references and the separate profiler observation. Execution screenshots, the demonstration video, personal AI reflection and final submission/process checks remain outstanding.
 
 ## Serial model
 
@@ -201,7 +201,7 @@ The figures are results/openmp_scaling.png, results/mpi_scaling.png, results/cud
 
 Evaluation uses the approved proposal workload: n=4000000 interior cells (2000 x 2000), with 100 time steps. The lecturer replied "APPROVE" without separately specifying a numeric size. Explicit N values avoid the different defaults in the supplied Makefile and benchmark script.
 
-The serial timing interval includes shape selection, allocation, initialization, stencil updates, checksum accumulation and deallocation. The CPU and CUDA experiment notes document the measured settings, speedup/efficiency, timing scopes and limitations. All required configuration sweeps and four figures are present. The combined four-implementation correctness run is complete. The final report, execution screenshots, demonstration video, personal AI reflection and final submission audit remain outstanding.
+The serial timing interval includes shape selection, allocation, initialization, stencil updates, checksum accumulation and deallocation. The CPU and CUDA experiment notes document the measured settings, speedup/efficiency, timing scopes and limitations. All required configuration sweeps and four figures are present. The combined four-implementation correctness run and report are complete. The report distinguishes the WSL/Colab baselines, whole-program versus device intervals, and measured profiler evidence versus bottleneck hypotheses. Execution screenshots, the demonstration video, personal AI reflection and final submission audit remain outstanding.
 
 ## Submission files
 
