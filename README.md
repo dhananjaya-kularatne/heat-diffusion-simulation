@@ -206,3 +206,15 @@ The serial timing interval includes shape selection, allocation, initialization,
 ## Submission files
 
 Student information is recorded in STUDENT.md, the algorithm proposal in PROPOSAL.md, development sessions in DEVLOG.md, and AI assistance in AI_USAGE.md. Source code is under src/. Final benchmark data and graphs belong in results/, and the report belongs in docs/.
+
+## Execution capture
+
+```bash
+OMP_WAIT_POLICY=PASSIVE MPIEXEC=mpirun.openmpi python3 bench/capture_runs.py --impl cpu --output results/execution_new_cpu
+python3 bench/capture_runs.py --impl cuda --output results/execution_new_cuda
+python3 tests/test_capture_runs.py
+```
+
+Run in Ubuntu/WSL, or a GPU-capable Linux environment for CUDA. The capture runner prints the actual commands, solver outputs and validated checksums for OpenMP/MPI counts 1, 2, 4, 8 and 16, and six CUDA block sizes. It checks one serial reference in the same environment, rejects a failed solver or incorrect actual configuration, and saves execution.log plus execution.json in a new directory. Existing evidence directories are never overwritten. A failed capture remains marked incomplete.
+
+These single executions support screenshots and demonstrations; they are not replacement benchmark medians. Solvers execute in temporary directories, and the runner verifies that the course timing dataset stays unchanged. CUDA capture enables the existing device-event profiler and retains that interval separately. No screenshot is generated from text logs: actual on-screen captures remain distinct evidence. Four integrity tests use fake executables; real local CPU execution is indexed in [execution evidence](docs/EXECUTION_EVIDENCE.md).
