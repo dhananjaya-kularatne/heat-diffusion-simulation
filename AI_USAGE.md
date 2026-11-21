@@ -10,6 +10,7 @@
 | 2026-11-18 | ChatGPT/Codex | CUDA experiments and MPI compatibility. | GPU measurements, validation and MPI launcher fixes. |
 | 2026-11-19 | ChatGPT/Codex | CPU performance evaluation. | CPU measurements, wait-policy study and graphs. |
 | 2026-11-20 | ChatGPT/Codex | Final verification and reporting. | Checker fixes, validation preparation and report drafting. |
+| 2026-11-21 | ChatGPT/Codex | Execution evidence capture. | Capture runner, integrity tests and CPU execution records. |
 
 ## Reflection
 

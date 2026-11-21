@@ -11,3 +11,5 @@ results/timings.metadata.json text eol=lf
 results/combined_verification_*.json text eol=lf
 results/combined_verification_*.log -text -whitespace
 results/ncu_summary_*.csv -text whitespace=cr-at-eol
+results/execution_*/execution.json text eol=lf
+results/execution_*/execution.log -text -whitespace

@@ -1,0 +1,386 @@
+{
+  "started_utc": "2026-11-21T18:00:39.751164+00:00",
+  "purpose": "execution evidence; not benchmark samples",
+  "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "n": 4000000,
+  "steps": 100,
+  "implementations": [
+    "openmp",
+    "mpi"
+  ],
+  "source_sha256": {
+    "src/common.h": "d82ae2ca2efac581eb75d0ee4bbc5b7c3b6f74f8b92c8995b7a4c32a17fe6cc5",
+    "src/heat.h": "e91451c0a9c878cba08c9256dd3bfe146ce00fc48310b86a933bda51b242e669",
+    "src/serial/main.c": "cbe7ceed1c8e710643546e75851c6da699d8fc7fd50ef5fad61bbdd78fd2bb95",
+    "Makefile": "fb21183b073303acdbe9bb1dea8ece3bd23ea41a9785d76f81e50bf5375780bc",
+    "bench/capture_runs.py": "aa2fa4118f4d99e69f2ad9b4876669d5309afe05d0a0b064e15be59197483ba3",
+    "bench/benchmark_cpu.py": "e13aa94be829520d8abb162d17a792ae7f664d70e5824aceab8acd1c05035eef",
+    "bench/benchmark_cuda.py": "c2b688f5c16b4291d791fa19d173b591ac271fe34fb55f24a1389c3267d22344",
+    "src/openmp/main.c": "2414a17af88a7893c6b3a3bca42c7829d791dadf28ba916800ac4b1c2fa49a3d",
+    "src/mpi/main.c": "34f2413709d9fc67ba7fea0265611151f28739545f731c4557992691e5043bb6"
+  },
+  "binary_sha256": {
+    "serial": "a300dcab0416efa48cb15379d20bbffa2ba571db76d161cc571aedb3abd37ae2",
+    "openmp": "8e11e9775165d10b7a54aa33b1b1b22998a0b50b06464134e5b7d6a3300c06fd",
+    "mpi": "2307de5ffe46566e8136f833ad7878a91cdf0c21ac8ef830691186b69ecfc5f9"
+  },
+  "environment": {
+    "OMP_WAIT_POLICY": "PASSIVE",
+    "GOMP_SPINCOUNT": null,
+    "MPIEXEC": "mpirun.openmpi",
+    "MPIEXEC_FLAGS": null
+  },
+  "hardware": [
+    {
+      "command": [
+        "uname",
+        "-a"
+      ],
+      "returncode": 0,
+      "stdout": "Linux Dhananjaya 6.18.33.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun 18 21:54:43 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lscpu"
+      ],
+      "returncode": 0,
+      "stdout": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           46 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  18\nOn-line CPU(s) list:                     0-17\nVendor ID:                               GenuineIntel\nModel name:                              Intel(R) Core(TM) Ultra 5 125H\nCPU family:                              6\nModel:                                   170\nThread(s) per core:                      2\nCore(s) per socket:                      9\nSocket(s):                               1\nStepping:                                4\nBogoMIPS:                                5990.39\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology tsc_reliable nonstop_tsc cpuid tsc_known_freq pni pclmulqdq vmx ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves avx_vnni vnmi umip waitpkg gfni vaes vpclmulqdq rdpid movdiri movdir64b fsrm md_clear serialize ibt flush_l1d arch_capabilities\nVirtualization:                          VT-x\nHypervisor vendor:                       Microsoft\nVirtualization type:                     full\nL1d cache:                               432 KiB (9 instances)\nL1i cache:                               576 KiB (9 instances)\nL2 cache:                                18 MiB (9 instances)\nL3 cache:                                18 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-17\nVulnerability Gather data sampling:      Not affected\nVulnerability Ghostwrite:                Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Old microcode:             Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Mitigation; Enhanced IBRS\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI BHI_DIS_S\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "cc",
+        "--version"
+      ],
+      "returncode": 0,
+      "stdout": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "mpirun.openmpi",
+        "--version"
+      ],
+      "returncode": 0,
+      "stdout": "mpirun.openmpi (OpenRTE) 4.1.6\n\nReport bugs to http://www.open-mpi.org/community/help/\n",
+      "stderr": ""
+    }
+  ],
+  "runs": [
+    {
+      "sample": {
+        "impl": "serial",
+        "config": 1,
+        "n": 4000000,
+        "seconds": 0.55396,
+        "environment": "execution",
+        "repeat": 1,
+        "checksum": "196610760.913513",
+        "active_ranks": ""
+      },
+      "command": [
+        "/mnt/c/se3082-a3-IT24103431/build/serial",
+        "4000000"
+      ],
+      "stdout": "serial checksum 196610760.913513\n",
+      "stderr": "serial  n=4000000  time=0.553960 s\n",
+      "omp_settings": {
+        "OMP_NUM_THREADS": null,
+        "OMP_DYNAMIC": "FALSE",
+        "OMP_PROC_BIND": "FALSE",
+        "OMP_WAIT_POLICY": "PASSIVE",
+        "GOMP_SPINCOUNT": null
+      }
+    },
+    {
+      "sample": {
+        "impl": "openmp",
+        "config": 1,
+        "n": 4000000,
+        "seconds": 0.523952,
+        "environment": "execution",
+        "repeat": 1,
+        "checksum": "196610760.913513",
+        "active_ranks": ""
+      },
+      "command": [
+        "/mnt/c/se3082-a3-IT24103431/build/openmp",
+        "4000000"
+      ],
+      "stdout": "openmp checksum 196610760.913513\n",
+      "stderr": "openmp  n=4000000  threads=1  time=0.523952 s\n",
+      "omp_settings": {
+        "OMP_NUM_THREADS": "1",
+        "OMP_DYNAMIC": "FALSE",
+        "OMP_PROC_BIND": "FALSE",
+        "OMP_WAIT_POLICY": "PASSIVE",
+        "GOMP_SPINCOUNT": null
+      }
+    },
+    {
+      "sample": {
+        "impl": "openmp",
+        "config": 2,
+        "n": 4000000,
+        "seconds": 0.347211,
+        "environment": "execution",
+        "repeat": 1,
+        "checksum": "196610760.913513",
+        "active_ranks": ""
+      },
+      "command": [
+        "/mnt/c/se3082-a3-IT24103431/build/openmp",
+        "4000000"
+      ],
+      "stdout": "openmp checksum 196610760.913513\n",
+      "stderr": "openmp  n=4000000  threads=2  time=0.347211 s\n",
+      "omp_settings": {
+        "OMP_NUM_THREADS": "2",
+        "OMP_DYNAMIC": "FALSE",
+        "OMP_PROC_BIND": "FALSE",
+        "OMP_WAIT_POLICY": "PASSIVE",
+        "GOMP_SPINCOUNT": null
+      }
+    },
+    {
+      "sample": {
+        "impl": "openmp",
+        "config": 4,
+        "n": 4000000,
+        "seconds": 0.261325,
+        "environment": "execution",
+        "repeat": 1,
+        "checksum": "196610760.913513",
+        "active_ranks": ""
+      },
+      "command": [
+        "/mnt/c/se3082-a3-IT24103431/build/openmp",
+        "4000000"
+      ],
+      "stdout": "openmp checksum 196610760.913513\n",
+      "stderr": "openmp  n=4000000  threads=4  time=0.261325 s\n",
+      "omp_settings": {
+        "OMP_NUM_THREADS": "4",
+        "OMP_DYNAMIC": "FALSE",
+        "OMP_PROC_BIND": "FALSE",
+        "OMP_WAIT_POLICY": "PASSIVE",
+        "GOMP_SPINCOUNT": null
+      }
+    },
+    {
+      "sample": {
+        "impl": "openmp",
+        "config": 8,
+        "n": 4000000,
+        "seconds": 0.20644,
+        "environment": "execution",
+        "repeat": 1,
+        "checksum": "196610760.913513",
+        "active_ranks": ""
+      },
+      "command": [
+        "/mnt/c/se3082-a3-IT24103431/build/openmp",
+        "4000000"
+      ],
+      "stdout": "openmp checksum 196610760.913513\n",
+      "stderr": "openmp  n=4000000  threads=8  time=0.206440 s\n",
+      "omp_settings": {
+        "OMP_NUM_THREADS": "8",
+        "OMP_DYNAMIC": "FALSE",
+        "OMP_PROC_BIND": "FALSE",
+        "OMP_WAIT_POLICY": "PASSIVE",
+        "GOMP_SPINCOUNT": null
+      }
+    },
+    {
+      "sample": {
+        "impl": "openmp",
+        "config": 16,
+        "n": 4000000,
+        "seconds": 0.187769,
+        "environment": "execution",
+        "repeat": 1,
+        "checksum": "196610760.913513",
+        "active_ranks": ""
+      },
+      "command": [
+        "/mnt/c/se3082-a3-IT24103431/build/openmp",
+        "4000000"
+      ],
+      "stdout": "openmp checksum 196610760.913513\n",
+      "stderr": "openmp  n=4000000  threads=16  time=0.187769 s\n",
+      "omp_settings": {
+        "OMP_NUM_THREADS": "16",
+        "OMP_DYNAMIC": "FALSE",
+        "OMP_PROC_BIND": "FALSE",
+        "OMP_WAIT_POLICY": "PASSIVE",
+        "GOMP_SPINCOUNT": null
+      }
+    },
+    {
+      "sample": {
+        "impl": "mpi",
+        "config": 1,
+        "n": 4000000,
+        "seconds": 0.574978,
+        "environment": "execution",
+        "repeat": 1,
+        "checksum": "196610760.913513",
+        "active_ranks": 1
+      },
+      "command": [
+        "mpirun.openmpi",
+        "--oversubscribe",
+        "--use-hwthread-cpus",
+        "--bind-to",
+        "none",
+        "-np",
+        "1",
+        "/mnt/c/se3082-a3-IT24103431/build/mpi",
+        "4000000"
+      ],
+      "stdout": "mpi checksum 196610760.913513\n",
+      "stderr": "mpi     n=4000000  procs=1  active=1  time=0.574978 s\n",
+      "omp_settings": {
+        "OMP_NUM_THREADS": null,
+        "OMP_DYNAMIC": "FALSE",
+        "OMP_PROC_BIND": "FALSE",
+        "OMP_WAIT_POLICY": "PASSIVE",
+        "GOMP_SPINCOUNT": null
+      }
+    },
+    {
+      "sample": {
+        "impl": "mpi",
+        "config": 2,
+        "n": 4000000,
+        "seconds": 0.377896,
+        "environment": "execution",
+        "repeat": 1,
+        "checksum": "196610760.913513",
+        "active_ranks": 2
+      },
+      "command": [
+        "mpirun.openmpi",
+        "--oversubscribe",
+        "--use-hwthread-cpus",
+        "--bind-to",
+        "none",
+        "-np",
+        "2",
+        "/mnt/c/se3082-a3-IT24103431/build/mpi",
+        "4000000"
+      ],
+      "stdout": "mpi checksum 196610760.913513\n",
+      "stderr": "mpi     n=4000000  procs=2  active=2  time=0.377896 s\n",
+      "omp_settings": {
+        "OMP_NUM_THREADS": null,
+        "OMP_DYNAMIC": "FALSE",
+        "OMP_PROC_BIND": "FALSE",
+        "OMP_WAIT_POLICY": "PASSIVE",
+        "GOMP_SPINCOUNT": null
+      }
+    },
+    {
+      "sample": {
+        "impl": "mpi",
+        "config": 4,
+        "n": 4000000,
+        "seconds": 0.384467,
+        "environment": "execution",
+        "repeat": 1,
+        "checksum": "196610760.913513",
+        "active_ranks": 4
+      },
+      "command": [
+        "mpirun.openmpi",
+        "--oversubscribe",
+        "--use-hwthread-cpus",
+        "--bind-to",
+        "none",
+        "-np",
+        "4",
+        "/mnt/c/se3082-a3-IT24103431/build/mpi",
+        "4000000"
+      ],
+      "stdout": "mpi checksum 196610760.913513\n",
+      "stderr": "mpi     n=4000000  procs=4  active=4  time=0.384467 s\n",
+      "omp_settings": {
+        "OMP_NUM_THREADS": null,
+        "OMP_DYNAMIC": "FALSE",
+        "OMP_PROC_BIND": "FALSE",
+        "OMP_WAIT_POLICY": "PASSIVE",
+        "GOMP_SPINCOUNT": null
+      }
+    },
+    {
+      "sample": {
+        "impl": "mpi",
+        "config": 8,
+        "n": 4000000,
+        "seconds": 0.775515,
+        "environment": "execution",
+        "repeat": 1,
+        "checksum": "196610760.913513",
+        "active_ranks": 8
+      },
+      "command": [
+        "mpirun.openmpi",
+        "--oversubscribe",
+        "--use-hwthread-cpus",
+        "--bind-to",
+        "none",
+        "-np",
+        "8",
+        "/mnt/c/se3082-a3-IT24103431/build/mpi",
+        "4000000"
+      ],
+      "stdout": "mpi checksum 196610760.913513\n",
+      "stderr": "mpi     n=4000000  procs=8  active=8  time=0.775515 s\n",
+      "omp_settings": {
+        "OMP_NUM_THREADS": null,
+        "OMP_DYNAMIC": "FALSE",
+        "OMP_PROC_BIND": "FALSE",
+        "OMP_WAIT_POLICY": "PASSIVE",
+        "GOMP_SPINCOUNT": null
+      }
+    },
+    {
+      "sample": {
+        "impl": "mpi",
+        "config": 16,
+        "n": 4000000,
+        "seconds": 0.943327,
+        "environment": "execution",
+        "repeat": 1,
+        "checksum": "196610760.913513",
+        "active_ranks": 16
+      },
+      "command": [
+        "mpirun.openmpi",
+        "--oversubscribe",
+        "--use-hwthread-cpus",
+        "--bind-to",
+        "none",
+        "-np",
+        "16",
+        "/mnt/c/se3082-a3-IT24103431/build/mpi",
+        "4000000"
+      ],
+      "stdout": "mpi checksum 196610760.913513\n",
+      "stderr": "mpi     n=4000000  procs=16  active=16  time=0.943327 s\n",
+      "omp_settings": {
+        "OMP_NUM_THREADS": null,
+        "OMP_DYNAMIC": "FALSE",
+        "OMP_PROC_BIND": "FALSE",
+        "OMP_WAIT_POLICY": "PASSIVE",
+        "GOMP_SPINCOUNT": null
+      }
+    }
+  ],
+  "complete": true,
+  "course_csv_unchanged": true,
+  "course_csv_sha256": "b4abd1c530bc74f14ebd3891122e9ae5c89ca5783b4f6273e7bfd75197b2e5b8",
+  "finished_utc": "2026-11-21T18:00:48.035179+00:00"
+}

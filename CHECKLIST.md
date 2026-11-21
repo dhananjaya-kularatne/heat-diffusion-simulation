@@ -19,6 +19,7 @@ Tick every box before 27 November 2026. The automated pre-screen checks the star
 - [x] MPI swept over 1, 2, 4, 8, 16 processes
 - [x] CUDA swept over at least 4 block sizes
 - [x] * All four PNG graphs present in `results/`
+- [ ] Actual execution screenshots included for different OpenMP/MPI counts and CUDA configurations
 
 ## Documents
 - [ ] * `STUDENT.md` complete, including the demo video link
