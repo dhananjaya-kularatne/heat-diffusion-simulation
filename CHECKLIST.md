@@ -19,7 +19,9 @@ Tick every box before 27 November 2026. The automated pre-screen checks the star
 - [x] MPI swept over 1, 2, 4, 8, 16 processes
 - [x] CUDA swept over at least 4 block sizes
 - [x] * All four PNG graphs present in `results/`
-- [ ] Actual execution screenshots included for different OpenMP/MPI counts and CUDA configurations
+- [x] Actual OpenMP execution screenshots cover 1, 2, 4, 8, 16 threads
+- [x] Actual MPI execution screenshots cover 1, 2, 4, 8, 16 processes
+- [ ] Actual CUDA execution screenshots cover at least four configurations
 
 ## Documents
 - [ ] * `STUDENT.md` complete, including the demo video link
@@ -29,7 +31,7 @@ Tick every box before 27 November 2026. The automated pre-screen checks the star
 - [ ] * `AI_USAGE.md` completed (or explicitly states no AI was used)
 
 ## Process
-- [ ] * At least 15 commits, spread over at least 10 distinct days
+- [x] * At least 15 commits, spread over at least 10 distinct days
 - [ ] Commit messages describe what changed, not "update"
 - [ ] History never force-pushed
 - [ ] The `instructors` team still has Read access to this repository
