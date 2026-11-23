@@ -1,0 +1,214 @@
+{
+  "started_utc": "2026-11-23T17:01:20.862627+00:00",
+  "purpose": "execution evidence; not benchmark samples",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "n": 4000000,
+  "steps": 100,
+  "implementations": [
+    "openmp"
+  ],
+  "source_sha256": {
+    "src/common.h": "6c39b4208b0630bee4a654ae2fcbea65d94123ddcea443cd9108970b1eae8f14",
+    "src/heat.h": "e91451c0a9c878cba08c9256dd3bfe146ce00fc48310b86a933bda51b242e669",
+    "src/serial/main.c": "cbe7ceed1c8e710643546e75851c6da699d8fc7fd50ef5fad61bbdd78fd2bb95",
+    "Makefile": "fb21183b073303acdbe9bb1dea8ece3bd23ea41a9785d76f81e50bf5375780bc",
+    "bench/capture_runs.py": "aa2fa4118f4d99e69f2ad9b4876669d5309afe05d0a0b064e15be59197483ba3",
+    "bench/benchmark_cpu.py": "e13aa94be829520d8abb162d17a792ae7f664d70e5824aceab8acd1c05035eef",
+    "bench/benchmark_cuda.py": "c2b688f5c16b4291d791fa19d173b591ac271fe34fb55f24a1389c3267d22344",
+    "src/openmp/main.c": "2414a17af88a7893c6b3a3bca42c7829d791dadf28ba916800ac4b1c2fa49a3d"
+  },
+  "binary_sha256": {
+    "serial": "a300dcab0416efa48cb15379d20bbffa2ba571db76d161cc571aedb3abd37ae2",
+    "openmp": "8e11e9775165d10b7a54aa33b1b1b22998a0b50b06464134e5b7d6a3300c06fd"
+  },
+  "environment": {
+    "OMP_WAIT_POLICY": "PASSIVE",
+    "GOMP_SPINCOUNT": null,
+    "MPIEXEC": "mpirun.openmpi",
+    "MPIEXEC_FLAGS": null
+  },
+  "hardware": [
+    {
+      "command": [
+        "uname",
+        "-a"
+      ],
+      "returncode": 0,
+      "stdout": "Linux 7d3d9ad45f94 6.6.159+ #1 SMP Thu Oct 22 03:07:54 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lscpu"
+      ],
+      "returncode": 0,
+      "stdout": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           46 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  2\nOn-line CPU(s) list:                     0,1\nVendor ID:                               GenuineIntel\nModel name:                              Intel(R) Xeon(R) CPU @ 2.20GHz\nCPU family:                              6\nModel:                                   79\nThread(s) per core:                      2\nCore(s) per socket:                      1\nSocket(s):                               1\nStepping:                                0\nBogoMIPS:                                4399.99\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch ssbd ibrs ibpb stibp fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm rdseed adx smap xsaveopt arat md_clear arch_capabilities\nHypervisor vendor:                       KVM\nVirtualization type:                     full\nL1d cache:                               32 KiB (1 instance)\nL1i cache:                               32 KiB (1 instance)\nL2 cache:                                256 KiB (1 instance)\nL3 cache:                                55 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0,1\nVulnerability Gather data sampling:      Not affected\nVulnerability Indirect target selection: Vulnerable\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Mitigation; PTE Inversion\nVulnerability Mds:                       Vulnerable; SMT Host state unknown\nVulnerability Meltdown:                  Vulnerable\nVulnerability Mmio stale data:           Vulnerable\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Vulnerable\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Vulnerable\nVulnerability Spectre v1:                Vulnerable: __user pointer sanitization and usercopy barriers only; no swapgs barriers\nVulnerability Spectre v2:                Vulnerable; IBPB: disabled; STIBP: disabled; PBRSB-eIBRS: Not affected; BHI: Vulnerable\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Vulnerable\nVulnerability Vmscape:                   Not affected\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "cc",
+        "--version"
+      ],
+      "returncode": 0,
+      "stdout": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "stderr": ""
+    }
+  ],
+  "runs": [
+    {
+      "sample": {
+        "impl": "serial",
+        "config": 1,
+        "n": 4000000,
+        "seconds": 0.895527,
+        "environment": "execution",
+        "repeat": 1,
+        "checksum": "196610760.913513",
+        "active_ranks": ""
+      },
+      "command": [
+        "/content/se3082-execution-23nov/build/serial",
+        "4000000"
+      ],
+      "stdout": "serial checksum 196610760.913513\n",
+      "stderr": "serial  n=4000000  time=0.895527 s\n",
+      "omp_settings": {
+        "OMP_NUM_THREADS": null,
+        "OMP_DYNAMIC": "FALSE",
+        "OMP_PROC_BIND": "FALSE",
+        "OMP_WAIT_POLICY": "PASSIVE",
+        "GOMP_SPINCOUNT": null
+      }
+    },
+    {
+      "sample": {
+        "impl": "openmp",
+        "config": 1,
+        "n": 4000000,
+        "seconds": 0.872827,
+        "environment": "execution",
+        "repeat": 1,
+        "checksum": "196610760.913513",
+        "active_ranks": ""
+      },
+      "command": [
+        "/content/se3082-execution-23nov/build/openmp",
+        "4000000"
+      ],
+      "stdout": "openmp checksum 196610760.913513\n",
+      "stderr": "openmp  n=4000000  threads=1  time=0.872827 s\n",
+      "omp_settings": {
+        "OMP_NUM_THREADS": "1",
+        "OMP_DYNAMIC": "FALSE",
+        "OMP_PROC_BIND": "FALSE",
+        "OMP_WAIT_POLICY": "PASSIVE",
+        "GOMP_SPINCOUNT": null
+      }
+    },
+    {
+      "sample": {
+        "impl": "openmp",
+        "config": 2,
+        "n": 4000000,
+        "seconds": 0.71083,
+        "environment": "execution",
+        "repeat": 1,
+        "checksum": "196610760.913513",
+        "active_ranks": ""
+      },
+      "command": [
+        "/content/se3082-execution-23nov/build/openmp",
+        "4000000"
+      ],
+      "stdout": "openmp checksum 196610760.913513\n",
+      "stderr": "openmp  n=4000000  threads=2  time=0.710830 s\n",
+      "omp_settings": {
+        "OMP_NUM_THREADS": "2",
+        "OMP_DYNAMIC": "FALSE",
+        "OMP_PROC_BIND": "FALSE",
+        "OMP_WAIT_POLICY": "PASSIVE",
+        "GOMP_SPINCOUNT": null
+      }
+    },
+    {
+      "sample": {
+        "impl": "openmp",
+        "config": 4,
+        "n": 4000000,
+        "seconds": 0.741664,
+        "environment": "execution",
+        "repeat": 1,
+        "checksum": "196610760.913513",
+        "active_ranks": ""
+      },
+      "command": [
+        "/content/se3082-execution-23nov/build/openmp",
+        "4000000"
+      ],
+      "stdout": "openmp checksum 196610760.913513\n",
+      "stderr": "openmp  n=4000000  threads=4  time=0.741664 s\n",
+      "omp_settings": {
+        "OMP_NUM_THREADS": "4",
+        "OMP_DYNAMIC": "FALSE",
+        "OMP_PROC_BIND": "FALSE",
+        "OMP_WAIT_POLICY": "PASSIVE",
+        "GOMP_SPINCOUNT": null
+      }
+    },
+    {
+      "sample": {
+        "impl": "openmp",
+        "config": 8,
+        "n": 4000000,
+        "seconds": 0.741706,
+        "environment": "execution",
+        "repeat": 1,
+        "checksum": "196610760.913513",
+        "active_ranks": ""
+      },
+      "command": [
+        "/content/se3082-execution-23nov/build/openmp",
+        "4000000"
+      ],
+      "stdout": "openmp checksum 196610760.913513\n",
+      "stderr": "openmp  n=4000000  threads=8  time=0.741706 s\n",
+      "omp_settings": {
+        "OMP_NUM_THREADS": "8",
+        "OMP_DYNAMIC": "FALSE",
+        "OMP_PROC_BIND": "FALSE",
+        "OMP_WAIT_POLICY": "PASSIVE",
+        "GOMP_SPINCOUNT": null
+      }
+    },
+    {
+      "sample": {
+        "impl": "openmp",
+        "config": 16,
+        "n": 4000000,
+        "seconds": 1.295852,
+        "environment": "execution",
+        "repeat": 1,
+        "checksum": "196610760.913513",
+        "active_ranks": ""
+      },
+      "command": [
+        "/content/se3082-execution-23nov/build/openmp",
+        "4000000"
+      ],
+      "stdout": "openmp checksum 196610760.913513\n",
+      "stderr": "openmp  n=4000000  threads=16  time=1.295852 s\n",
+      "omp_settings": {
+        "OMP_NUM_THREADS": "16",
+        "OMP_DYNAMIC": "FALSE",
+        "OMP_PROC_BIND": "FALSE",
+        "OMP_WAIT_POLICY": "PASSIVE",
+        "GOMP_SPINCOUNT": null
+      }
+    }
+  ],
+  "complete": true,
+  "course_csv_unchanged": true,
+  "course_csv_sha256": "b4abd1c530bc74f14ebd3891122e9ae5c89ca5783b4f6273e7bfd75197b2e5b8",
+  "finished_utc": "2026-11-23T17:01:26.152047+00:00"
+}

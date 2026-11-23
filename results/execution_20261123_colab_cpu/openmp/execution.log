@@ -1,0 +1,38 @@
+Execution evidence: n=4000000, steps=100; single runs, not benchmark medians.
+$ /content/se3082-execution-23nov/build/serial 4000000
+OpenMP settings: {"GOMP_SPINCOUNT": null, "OMP_DYNAMIC": "FALSE", "OMP_NUM_THREADS": null, "OMP_PROC_BIND": "FALSE", "OMP_WAIT_POLICY": "PASSIVE"}
+serial checksum 196610760.913513
+serial  n=4000000  time=0.895527 s
+PASS: serial checksum and requested configuration validated.
+
+=== OPENMP ===
+$ /content/se3082-execution-23nov/build/openmp 4000000
+OpenMP settings: {"GOMP_SPINCOUNT": null, "OMP_DYNAMIC": "FALSE", "OMP_NUM_THREADS": "1", "OMP_PROC_BIND": "FALSE", "OMP_WAIT_POLICY": "PASSIVE"}
+openmp checksum 196610760.913513
+openmp  n=4000000  threads=1  time=0.872827 s
+PASS: serial checksum and requested configuration validated.
+
+$ /content/se3082-execution-23nov/build/openmp 4000000
+OpenMP settings: {"GOMP_SPINCOUNT": null, "OMP_DYNAMIC": "FALSE", "OMP_NUM_THREADS": "2", "OMP_PROC_BIND": "FALSE", "OMP_WAIT_POLICY": "PASSIVE"}
+openmp checksum 196610760.913513
+openmp  n=4000000  threads=2  time=0.710830 s
+PASS: serial checksum and requested configuration validated.
+
+$ /content/se3082-execution-23nov/build/openmp 4000000
+OpenMP settings: {"GOMP_SPINCOUNT": null, "OMP_DYNAMIC": "FALSE", "OMP_NUM_THREADS": "4", "OMP_PROC_BIND": "FALSE", "OMP_WAIT_POLICY": "PASSIVE"}
+openmp checksum 196610760.913513
+openmp  n=4000000  threads=4  time=0.741664 s
+PASS: serial checksum and requested configuration validated.
+
+$ /content/se3082-execution-23nov/build/openmp 4000000
+OpenMP settings: {"GOMP_SPINCOUNT": null, "OMP_DYNAMIC": "FALSE", "OMP_NUM_THREADS": "8", "OMP_PROC_BIND": "FALSE", "OMP_WAIT_POLICY": "PASSIVE"}
+openmp checksum 196610760.913513
+openmp  n=4000000  threads=8  time=0.741706 s
+PASS: serial checksum and requested configuration validated.
+
+$ /content/se3082-execution-23nov/build/openmp 4000000
+OpenMP settings: {"GOMP_SPINCOUNT": null, "OMP_DYNAMIC": "FALSE", "OMP_NUM_THREADS": "16", "OMP_PROC_BIND": "FALSE", "OMP_WAIT_POLICY": "PASSIVE"}
+openmp checksum 196610760.913513
+openmp  n=4000000  threads=16  time=1.295852 s
+PASS: serial checksum and requested configuration validated.
+

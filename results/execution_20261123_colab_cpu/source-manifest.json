@@ -1,0 +1,13 @@
+{
+  "Makefile": "fb21183b073303acdbe9bb1dea8ece3bd23ea41a9785d76f81e50bf5375780bc",
+  "src/common.h": "6c39b4208b0630bee4a654ae2fcbea65d94123ddcea443cd9108970b1eae8f14",
+  "src/heat.h": "e91451c0a9c878cba08c9256dd3bfe146ce00fc48310b86a933bda51b242e669",
+  "src/serial/main.c": "cbe7ceed1c8e710643546e75851c6da699d8fc7fd50ef5fad61bbdd78fd2bb95",
+  "src/openmp/main.c": "2414a17af88a7893c6b3a3bca42c7829d791dadf28ba916800ac4b1c2fa49a3d",
+  "src/mpi/main.c": "34f2413709d9fc67ba7fea0265611151f28739545f731c4557992691e5043bb6",
+  "src/cuda/main.cu": "0b39d58b6f1398d0d678347cfb23bb67b1753eed03c7e4a23bb55683417ccadc",
+  "bench/capture_runs.py": "aa2fa4118f4d99e69f2ad9b4876669d5309afe05d0a0b064e15be59197483ba3",
+  "bench/benchmark_cpu.py": "e13aa94be829520d8abb162d17a792ae7f664d70e5824aceab8acd1c05035eef",
+  "bench/benchmark_cuda.py": "c2b688f5c16b4291d791fa19d173b591ac271fe34fb55f24a1389c3267d22344",
+  "results/timings.csv": "b4abd1c530bc74f14ebd3891122e9ae5c89ca5783b4f6273e7bfd75197b2e5b8"
+}
