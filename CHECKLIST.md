@@ -21,18 +21,18 @@ Tick every box before 27 November 2026. The automated pre-screen checks the star
 - [x] * All four PNG graphs present in `results/`
 - [x] Actual OpenMP execution screenshots cover 1, 2, 4, 8, 16 threads
 - [x] Actual MPI execution screenshots cover 1, 2, 4, 8, 16 processes
-- [ ] Actual CUDA execution screenshots cover at least four configurations
+- [x] Actual CUDA execution screenshots cover at least four configurations
 
 ## Documents
 - [ ] * `STUDENT.md` complete, including the demo video link
 - [x] * `PROPOSAL.md` complete (approved; evaluated workload documented)
 - [x] * `docs/REPORT.md` and `docs/REPORT.pdf` present: 4 text pages plus 4 figure pages
 - [x] * `DEVLOG.md` has entries on at least 8 distinct dates
-- [ ] * `AI_USAGE.md` completed (or explicitly states no AI was used)
+- [x] * `AI_USAGE.md` completed (or explicitly states no AI was used)
 
 ## Process
 - [x] * At least 15 commits, spread over at least 10 distinct days
-- [ ] Commit messages describe what changed, not "update"
+- [x] Commit messages describe what changed, not "update"
 - [ ] History never force-pushed
 - [ ] The `instructors` team still has Read access to this repository
 
@@ -40,4 +40,4 @@ Tick every box before 27 November 2026. The automated pre-screen checks the star
 - [ ] I can explain any line of my own code without notes
 - [ ] I can say why my speedup curve has the shape it has
 - [ ] I can name my single biggest bottleneck and the evidence for it
-- [ ] If I used Colab, my report says which results came from which machine
+- [x] If I used Colab, my report says which results came from which machine
