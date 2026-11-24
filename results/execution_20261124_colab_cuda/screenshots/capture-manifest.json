@@ -1,0 +1,14 @@
+[
+  {
+    "file": "cuda_32_64_128.jpg",
+    "captured_utc": "2026-11-24T14:29:40.731Z",
+    "description": "Actual Colab serial reference and CUDA block sizes 32, 64 and 128, with checksums and validation.",
+    "sha256": "7f0688ee7ee9ef354711bc0a966d50a473cbacb53afee34e68b77c09252eb25d"
+  },
+  {
+    "file": "cuda_256_512_1024.jpg",
+    "captured_utc": "2026-11-24T14:29:52.489Z",
+    "description": "Actual Colab CUDA block sizes 256, 512 and 1024, with overlap at 128; checksums and validation visible.",
+    "sha256": "2576d7412164581cb8d54b23a650096b81b2bd1d60d35f4f84047c74884d447e"
+  }
+]

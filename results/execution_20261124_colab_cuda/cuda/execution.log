@@ -1,0 +1,44 @@
+Execution evidence: n=4000000, steps=100; single runs, not benchmark medians.
+$ /content/se3082-cuda-execution-24nov/build/serial 4000000
+OpenMP settings: {"GOMP_SPINCOUNT": null, "OMP_DYNAMIC": "FALSE", "OMP_NUM_THREADS": null, "OMP_PROC_BIND": "FALSE", "OMP_WAIT_POLICY": null}
+serial checksum 196610760.913513
+serial  n=4000000  time=0.747527 s
+PASS: serial checksum and requested configuration validated.
+
+=== CUDA ===
+$ /content/se3082-cuda-execution-24nov/build/cuda 4000000 32
+cuda checksum 196610760.913513
+cuda    n=4000000  block=32 (32x1)  kernel=global  time=0.096966 s
+cuda_profile kernel_seconds=0.052987904
+PASS: serial checksum and requested configuration validated.
+
+$ /content/se3082-cuda-execution-24nov/build/cuda 4000000 64
+cuda checksum 196610760.913513
+cuda    n=4000000  block=64 (32x2)  kernel=global  time=0.076385 s
+cuda_profile kernel_seconds=0.034541855
+PASS: serial checksum and requested configuration validated.
+
+$ /content/se3082-cuda-execution-24nov/build/cuda 4000000 128
+cuda checksum 196610760.913513
+cuda    n=4000000  block=128 (32x4)  kernel=global  time=0.076454 s
+cuda_profile kernel_seconds=0.033796062
+PASS: serial checksum and requested configuration validated.
+
+$ /content/se3082-cuda-execution-24nov/build/cuda 4000000 256
+cuda checksum 196610760.913513
+cuda    n=4000000  block=256 (32x8)  kernel=global  time=0.075570 s
+cuda_profile kernel_seconds=0.033392639
+PASS: serial checksum and requested configuration validated.
+
+$ /content/se3082-cuda-execution-24nov/build/cuda 4000000 512
+cuda checksum 196610760.913513
+cuda    n=4000000  block=512 (32x16)  kernel=global  time=0.076568 s
+cuda_profile kernel_seconds=0.034246178
+PASS: serial checksum and requested configuration validated.
+
+$ /content/se3082-cuda-execution-24nov/build/cuda 4000000 1024
+cuda checksum 196610760.913513
+cuda    n=4000000  block=1024 (32x32)  kernel=global  time=0.089488 s
+cuda_profile kernel_seconds=0.043351040
+PASS: serial checksum and requested configuration validated.
+
