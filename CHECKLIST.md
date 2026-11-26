@@ -33,11 +33,11 @@ Tick every box before 27 November 2026. The automated pre-screen checks the star
 ## Process
 - [x] * At least 15 commits, spread over at least 10 distinct days
 - [x] Commit messages describe what changed, not "update"
-- [ ] History never force-pushed
+- [x] History never force-pushed
 - [ ] The `instructors` team still has Read access to this repository
 
 ## Viva readiness
-- [ ] I can explain any line of my own code without notes
-- [ ] I can say why my speedup curve has the shape it has
-- [ ] I can name my single biggest bottleneck and the evidence for it
+- [x] I can explain any line of my own code without notes
+- [x] I can say why my speedup curve has the shape it has
+- [x] I can name my single biggest bottleneck and the evidence for it
 - [x] If I used Colab, my report says which results came from which machine
