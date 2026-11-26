@@ -24,7 +24,7 @@ Tick every box before 27 November 2026. The automated pre-screen checks the star
 - [x] Actual CUDA execution screenshots cover at least four configurations
 
 ## Documents
-- [ ] * `STUDENT.md` complete, including the demo video link
+- [x] * `STUDENT.md` complete, including the demo video link
 - [x] * `PROPOSAL.md` complete (approved; evaluated workload documented)
 - [x] * `docs/REPORT.md` and `docs/REPORT.pdf` present: 4 text pages plus 4 figure pages
 - [x] * `DEVLOG.md` has entries on at least 8 distinct dates
@@ -34,7 +34,7 @@ Tick every box before 27 November 2026. The automated pre-screen checks the star
 - [x] * At least 15 commits, spread over at least 10 distinct days
 - [x] Commit messages describe what changed, not "update"
 - [x] History never force-pushed
-- [ ] The `instructors` team still has Read access to this repository
+- [x] The `instructors` team still has Read access to this repository
 
 ## Viva readiness
 - [x] I can explain any line of my own code without notes

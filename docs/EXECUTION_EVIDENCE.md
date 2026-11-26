@@ -55,4 +55,4 @@ The following two original Windows Computer Use screenshots cover all six actual
 
 ![Actual Colab CUDA output for blocks 256, 512 and 1024, overlapping block 128](../results/execution_20261124_colab_cuda/screenshots/cuda_256_512_1024.jpg)
 
-Execution screenshots now cover all required OpenMP/MPI counts and six CUDA block configurations. The demonstration video and its STUDENT.md link remain outstanding.
+Execution screenshots now cover all required OpenMP/MPI counts and six CUDA block configurations. The demonstration video is linked in [STUDENT.md](../STUDENT.md).
