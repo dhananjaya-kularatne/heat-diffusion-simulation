@@ -4,15 +4,14 @@ The selected CPU sweep uses passive OpenMP waiting. Its serial median was 0.7141
 
 ## Sources and protocol
 
-- [Initial default-policy sweep](../results/cpu_experiment_20261119T174057Z.csv) and its adjacent metadata: 55 measured samples, retained as collected.
-- [Interleaved wait-policy comparison](../results/omp_wait_policy_20261119.csv) and its adjacent metadata: 30 measured samples at 4, 8 and 16 threads.
-- [Selected passive-policy sweep](../results/cpu_experiment_20261119T174753Z.csv) and its adjacent metadata: 55 measured samples used in the final CPU figures.
+- [Interleaved wait-policy comparison](../results/omp_wait_policy_20261119.csv): 30 measured samples at 4, 8 and 16 threads.
+- [Selected passive-policy sweep](../results/cpu_experiment_20261119T174753Z.csv): 55 measured samples used in the final CPU figures.
 
 All runs used n=4,000,000 interior cells (2000 x 2000), double precision and 100 steps. Each configuration received one excluded warm-up and five measured repetitions. Orders within repetitions were shuffled with seed 3082. Every accepted run matched checksum 196610760.913513 and reported the requested actual team or process count. The audit matched every raw sample to its execution log. Source hashes were verified at import; initial and selected sweeps used identical binary hashes.
 
 ## Environment and timing
 
-The Windows host is Intel Core Ultra 5 125H with 14 physical cores and 18 logical processors. WSL 2 exposes 18 logical processors but reports a virtual nine-core/two-thread topology; this is not the physical host topology. WSL had approximately 7.4 GiB total memory. The software was Ubuntu 24.04 under WSL, GCC 13.3.0, Open MPI 4.1.6 and GNU OpenMP/libgomp. Build commands and Windows/WSL hardware observations are preserved in metadata. Builds used -O2 -Wall, with -fopenmp for OpenMP.
+The Windows host is Intel Core Ultra 5 125H with 14 physical cores and 18 logical processors. WSL 2 exposes 18 logical processors but reports a virtual nine-core/two-thread topology; this is not the physical host topology. WSL had approximately 7.4 GiB total memory. The software was Ubuntu 24.04 under WSL, GCC 13.3.0, Open MPI 4.1.6 and GNU OpenMP/libgomp. Builds used -O2 -Wall, with -fopenmp for OpenMP. Raw host-identifying logs and metadata are not included in this public project; the hardware and measurement settings needed to interpret the published results are summarized here.
 
 OpenMP used OMP_DYNAMIC=FALSE and OMP_PROC_BIND=FALSE. The selected sweep additionally used OMP_WAIT_POLICY=PASSIVE; GOMP_SPINCOUNT was unset. MPI used --oversubscribe --use-hwthread-cpus --bind-to none, allowing the 18 logical processors as slots without fixed process binding. All MPI runs were single-machine multiprocess experiments, not a distributed cluster. The requested maximum of 16 was below the exposed logical count, but did not represent 16 independent physical cores.
 

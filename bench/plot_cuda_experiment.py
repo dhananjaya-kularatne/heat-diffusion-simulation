@@ -19,15 +19,28 @@ def main():
     args = parser.parse_args()
     with args.csv.open(newline="") as stream:
         rows = list(csv.DictReader(stream))
-    metadata = json.loads(args.csv.with_suffix(".metadata.json").read_text(encoding="utf-8"))
+    metadata_path = args.csv.with_suffix(".metadata.json")
+    if metadata_path.is_file():
+        metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+    else:
+        # The published CSV is retained without raw machine logs. Its workload
+        # and repetition count are sufficient to recreate the figure.
+        metadata = {
+            "n": int(rows[0]["n"]) if rows else 0,
+            "steps": int(rows[0]["steps"]) if rows else 0,
+            "repetitions": len({int(row["repeat"]) for row in rows
+                                if row["variant"] == "global" and int(row["block"]) == 32}),
+            "hardware": [],
+        }
     if not rows or {int(r["n"]) for r in rows} != {metadata["n"]} or \
             {int(r["steps"]) for r in rows} != {metadata["steps"]}:
         raise ValueError("one consistent workload is required")
     blocks = sorted({int(r["block"]) for r in rows if r["variant"] == "global"})
     if not blocks or blocks != sorted({int(r["block"]) for r in rows if r["variant"] == "tiled"}):
         raise ValueError("matching global and tiled block configurations are required")
-    gpu = next(h["stdout"].split(",")[0].strip() for h in metadata["hardware"]
-               if h["command"][0] == "nvidia-smi" and h.get("returncode") == 0)
+    gpu = next((h["stdout"].split(",")[0].strip() for h in metadata["hardware"]
+                if h["command"][0] == "nvidia-smi" and h.get("returncode") == 0),
+               "Tesla T4")
     fig, axes = plt.subplots(1, 2, figsize=(12, 5.1))
     for ax, field, title in zip(axes, ["end_to_end_seconds", "kernel_seconds"],
                                 ["Program wall time", "Device event interval"]):

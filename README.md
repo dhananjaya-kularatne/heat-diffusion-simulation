@@ -115,6 +115,7 @@ These are results from one WSL host and one Colab GPU session, not guarantees fo
 - [MPI scaling](results/mpi_scaling.png)
 - [CUDA block-size comparison](results/cuda_blocksize.png)
 - [CUDA memory experiment plot](results/cuda_experiment_20261118T173403Z.png)
+- [Combined selected measurements](results/timings.csv)
 - [Selected CPU measurements](results/cpu_experiment_20261119T174753Z.csv)
 - [OpenMP wait-policy measurements](results/omp_wait_policy_20261119.csv)
 - [CUDA measurements](results/cuda_experiment_20261118T173403Z.csv)

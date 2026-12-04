@@ -5,7 +5,7 @@ The global-memory baseline remains the default. In this Colab run its best obser
 ## Data and protocol
 
 - [Raw samples](../results/cuda_experiment_20261118T173403Z.csv): 65 measured rows; retained unchanged from the Colab archive.
-- [Metadata](../results/cuda_experiment_20261118T173403Z.metadata.json): hardware, compiler versions, build environment, source/binary hashes and all 78 run logs, including 13 excluded warm-ups.
+- Hardware, compiler, build settings and the measurement protocol are summarized in this document. Raw host logs and metadata are not included in this public project.
 - [Timing figure](../results/cuda_experiment_20261118T173403Z.png): medians and observed minimum/maximum ranges.
 
 The workload was n=4,000,000 interior cells (2000 x 2000), double precision and 100 time steps. Each configuration received one warm-up and five measured repetitions. A recorded random seed of 3082 shuffled the order within each measured repetition. Every run matched the same serial checksum, 196610760.913513. The same-machine serial median was 0.698382 s.

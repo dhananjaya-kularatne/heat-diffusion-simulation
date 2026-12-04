@@ -5,6 +5,7 @@ import csv
 import json
 import math
 from pathlib import Path
+import re
 import statistics
 
 import matplotlib
@@ -21,11 +22,30 @@ def main():
     parser.add_argument('--csv', type=Path, default=ROOT/'results/timings.csv')
     parser.add_argument('--output-dir', type=Path, default=ROOT/'results')
     args = parser.parse_args()
-    metadata = json.loads(args.csv.with_suffix('.metadata.json').read_text(encoding='utf-8'))
-    if file_hash(args.csv) != metadata['csv_sha256']:
-        raise ValueError('CSV differs from its assembly metadata; regenerate the dataset')
     with args.csv.open(newline='') as stream:
         rows = list(csv.DictReader(stream))
+    metadata_path = args.csv.with_suffix('.metadata.json')
+    if metadata_path.is_file():
+        metadata = json.loads(metadata_path.read_text(encoding='utf-8'))
+        if file_hash(args.csv) != metadata['csv_sha256']:
+            raise ValueError('CSV differs from its assembly metadata; regenerate the dataset')
+    else:
+        # Public result bundles omit raw host metadata; recover plot labels from
+        # the selected CSV and the documented model configuration.
+        model = (ROOT/'src/heat.h').read_text(encoding='utf-8')
+        steps_match = re.search(r'^#define\s+HEAT_STEPS\s+(\d+)', model, re.MULTILINE)
+        if not steps_match:
+            raise ValueError('cannot determine the configured number of heat steps')
+        environments = {row['environment'] for row in rows}
+        metadata = {
+            'n': int(rows[0]['n']) if rows else 0,
+            'steps': int(steps_match.group(1)),
+            'environment_descriptions': {
+                env: {'wsl_cpu': 'WSL CPU', 'colab_t4': 'Google Colab Tesla T4'}.get(env, env)
+                for env in environments
+            },
+            'cpu_omp_wait_policy': ['PASSIVE'],
+        }
     if not rows or {int(r['n']) for r in rows} != {metadata['n']}:
         raise ValueError('one consistent workload is required')
     groups = {}
