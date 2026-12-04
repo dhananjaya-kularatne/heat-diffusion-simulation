@@ -14,6 +14,10 @@ next = 0.5 * current + 0.125 * (above + below + left + right)
 
 The simulation stores the grid in two arrays. During each time step it reads the completed current grid and writes the next values into the other grid. The arrays swap roles after the full step, so no cell reads a partly updated grid. The default simulation runs for 100 steps. The input `n` gives the exact number of interior cells; the program arranges them in a near-square grid where possible.
 
+![A sample plate showing the fixed zero-temperature boundary and the four neighbours used to update one interior cell](docs/images/heat-grid-boundary.png)
+
+*The interior values are illustrative. Every outer boundary cell remains at 0.0.*
+
 ## Implementations
 
 | Version | How work is divided |
@@ -22,6 +26,8 @@ The simulation stores the grid in two arrays. During each time step it reads the
 | OpenMP | CPU threads share rows in one process, with a barrier between time steps. |
 | MPI | Separate processes own row blocks and exchange neighbouring edge rows through halo cells. |
 | CUDA | GPU threads update cells in parallel. The default kernel uses global memory; an optional tiled kernel uses shared memory. |
+
+![Illustration of how Serial, OpenMP, MPI, and CUDA divide work on the same grid](docs/images/parallel-methods.png)
 
 ## Build and run
 
@@ -101,16 +107,19 @@ The measurements below used 4,000,000 interior cells (2,000 x 2,000), 100 steps,
 
 These are results from one WSL host and one Colab GPU session, not guarantees for other hardware. The CUDA timing includes transfers and whole-program work, not just kernel execution.
 
+![Measured CPU and GPU performance comparisons, using a separate serial baseline for each environment](results/comparison.png)
+
 ### Figures and data
 
 - [OpenMP scaling](results/openmp_scaling.png)
 - [MPI scaling](results/mpi_scaling.png)
 - [CUDA block-size comparison](results/cuda_blocksize.png)
-- [Cross-environment comparison](results/comparison.png)
 - [CUDA memory experiment plot](results/cuda_experiment_20261118T173403Z.png)
 - [Selected CPU measurements](results/cpu_experiment_20261119T174753Z.csv)
 - [OpenMP wait-policy measurements](results/omp_wait_policy_20261119.csv)
 - [CUDA measurements](results/cuda_experiment_20261118T173403Z.csv)
+- [CPU scaling and wait-policy analysis](docs/CPU_EXPERIMENT.md)
+- [CUDA block-size experiment analysis](docs/CUDA_EXPERIMENT.md)
 
 Benchmark scripts in `bench/` collect repeated runs, validate checksums, and record configurations. CPU data was collected in Ubuntu under WSL; CUDA data was collected on a Tesla T4 in Colab. Plots show observed variation and are not confidence intervals.
 
@@ -119,8 +128,9 @@ Benchmark scripts in `bench/` collect repeated runs, validate checksums, and rec
 ```text
 src/       Serial, OpenMP, MPI, and CUDA solvers plus shared model helpers
 tests/     Numerical reference, input, MPI, CUDA, and benchmark tests
-bench/     Benchmark collection, execution capture, and plotting tools
+bench/     Benchmark collection and plotting tools
 results/   Selected measurement data and generated figures
+docs/      CPU and CUDA experiment methodology and analysis
 Makefile   Build and cross-version correctness targets
 ```
 
