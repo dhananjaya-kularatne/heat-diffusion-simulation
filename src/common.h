@@ -1,5 +1,4 @@
-/* SE3082 - shared helpers. You may extend this file, but keep timer_now()
- * and write_result() so the automated checker can read your output. */
+/* Shared timing and output helpers used by all solver versions. */
 #ifndef SE3082_COMMON_H
 #define SE3082_COMMON_H
 

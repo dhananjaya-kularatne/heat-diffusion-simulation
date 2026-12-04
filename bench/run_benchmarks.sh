@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# SE3082 Assignment 03 - benchmark sweep
-# Produces results/timings.csv. Interpreting it is your job, not this script's.
+# Benchmark sweep for the heat-diffusion implementations.
+# Produces results/timings.csv for analysis.
 set -u
 
-# Rebuild the course CSV from captured sources while preserving machine labels.
+# Rebuild the aggregate CSV from selected sources while preserving machine labels.
 if [ -n "${CPU_CSV:-}" ] || [ -n "${CUDA_CSV:-}" ]; then
   if [ -z "${CPU_CSV:-}" ] || [ -z "${CUDA_CSV:-}" ]; then
     echo "Set both CPU_CSV and CUDA_CSV to captured measurement files." >&2

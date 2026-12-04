@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create the four course figures with environment-matched serial baselines."""
+"""Create performance figures with environment-matched serial baselines."""
 import argparse
 import csv
 import json

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Assemble course timings while keeping each machine's serial baseline."""
+"""Assemble timing data while keeping each machine's serial baseline."""
 import argparse
 import csv
 import io

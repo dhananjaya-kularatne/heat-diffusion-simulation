@@ -2,7 +2,7 @@
 """Compare CUDA variants with a serial baseline on the same machine.
 
 Correctness-checked warm-ups and shuffled repetitions are kept apart from the
-course CSV. Optional device-event measurements come from HEAT_CUDA_PROFILE=1.
+timing CSV. Optional device-event measurements come from HEAT_CUDA_PROFILE=1.
 """
 import argparse
 import csv
@@ -148,7 +148,7 @@ def main(argv=None):
     expected = None
     with tempfile.TemporaryDirectory(prefix="se3082-cuda-bench-") as folder:
         work = Path(folder)
-        # Program-written timing rows stay here, apart from the final course CSV.
+        # Program-written timing rows stay here, apart from the final timing CSV.
         (work / "results").mkdir()
         for variant, block in configs:
             for warmup in range(args.warmups):

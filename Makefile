@@ -1,4 +1,4 @@
-# SE3082 Assignment 03 - top-level build
+# Top-level build for the heat-diffusion solvers
 # Targets degrade gracefully: `make all` builds whatever this machine supports.
 
 CC      ?= cc
